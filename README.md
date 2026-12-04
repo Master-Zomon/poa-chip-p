@@ -32,7 +32,7 @@ This page is a concept showcase. It is not an official PoA property, and it does
 - The locked **32×32** primary mark (1px rim, P set left) and the native **16×16** companion
 - A highlighted 12-frame native animation (32×32, plus a 1120×1120 / 35× upscale), shown at a whole-number nearest-neighbor size
 - Native-grid animations (coin flip, rim scan, pins power-on, P build, glitch reveal, power shine, glitch loop, heartbeat, block found, data rain, coin drop, CRT boot), plus 8× nearest-neighbor GIFs
-- Photoreal concept mockups (cap, tee, hoodie, tote, stickers, phone wallet) and a small row of generic ticker/favicon UI
+- A masonry photo gallery that stays hidden until Digivatar’s images are prepared (lossless PNG and WebP, long edge capped at 1920 / 3840)
 - The official native-scaling statement and a live whole-number zoom
 - The eight-color palette
 - Downloads in every section: every mark size (PNG and SVG, native through 1024, nearest-neighbor), every animation as GIFs at 32 / ×8 / ×16 / ×32, the brand guide as SVG, PNG and PDF, plus a zip per section and a download-everything zip

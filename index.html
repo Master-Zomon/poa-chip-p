@@ -43,8 +43,7 @@
         <a href="#mark">The Mark</a>
         <a href="#scaling">Native Scaling</a>
         <a href="#animations">Animations</a>
-        <a href="#wild">In the Wild</a>
-        <a href="#merch">Merch</a>
+        <a href="#gallery" hidden>Gallery</a>
         <a href="#palette">Palette</a>
         <a href="#downloads">Downloads</a>
       </nav>
@@ -389,158 +388,17 @@
       </div>
     </section>
 
-    <section id="wild">
+    <section id="gallery" hidden>
       <div class="wrap">
         <div class="sec-head">
           <p class="kicker">04</p>
-          <h2>In the Wild</h2>
-          <p>Concept mockups only — how Chip P could sit on a phone, a ticker, a tab, and an avatar. Not affiliated with any exchange, wallet, or network. Figures are samples, not live prices.</p>
+          <h2>Gallery</h2>
+          <p>Photographs and renders of Chip P.</p>
         </div>
-        <p class="concept-note">Concept mockups</p>
-        <figure class="photo-card wide">
-          <img src="./assets/mockups/phone-wallet.jpg" alt="Concept mockup of a generic crypto wallet on a phone, with the Chip P token icon">
-          <figcaption>Wallet token list  ·  concept mockup  ·  fictional VAULTLY app, no real brands</figcaption>
-        </figure>
-        <div class="wild-grid">
-
-          <div class="mock">
-            <div class="mock-label">Exchange ticker  ·  mockup</div>
-            <div class="exchange">
-              <div class="ex-head"><span class="ex-name">AETHER DESK</span><span>SPOT  ·  SAMPLE</span></div>
-              <div class="row"><img class="pix" src="./assets/marks/POA-round-32.png" width="32" height="32" alt=""><span>POA  ·  Chip P</span><span>1.0000</span><span class="up">+0.00</span></div>
-              <div class="row"><span></span><span>AEON</span><span>0.4120</span><span class="up">+1.20</span></div>
-              <div class="row"><span></span><span>LUM</span><span>2.1800</span><span style="color:#FF2BB0">−0.40</span></div>
-              <p class="note">Sample layout only. Not live market data.</p>
-            </div>
-          </div>
-
-          <div class="mock">
-            <div class="mock-label">Wallet token list  ·  mockup</div>
-            <div class="wallet">
-              <div class="wal-head"><span class="ex-name">LUMEN WALLET</span><span>ASSETS</span></div>
-              <div class="row"><img class="pix" src="./assets/marks/POA-round-32.png" width="32" height="32" alt=""><span>PoA</span><span>250.00</span><span></span></div>
-              <div class="row"><span></span><span>AEON</span><span>12.50</span><span></span></div>
-              <div class="row"><span></span><span>LUM</span><span>3.00</span><span></span></div>
-              <p class="note">Fictional wallet chrome. No real product.</p>
-            </div>
-          </div>
-
-          <div class="pair">
-            <div class="mock">
-              <div class="mock-label">Coin list  ·  dark</div>
-              <div class="coins">
-                <div class="row"><img class="pix" src="./assets/marks/POA-round-32.png" width="32" height="32" alt=""><span>POA</span><span>PoA</span><span></span></div>
-                <div class="row"><span></span><span>AEON</span><span>Aeon</span><span></span></div>
-              </div>
-            </div>
-            <div class="mock coins light">
-              <div class="mock-label" style="color:#555">Coin list  ·  light</div>
-              <div class="row"><img class="pix" src="./assets/marks/POA-round-32.png" width="32" height="32" alt=""><span>POA</span><span>PoA</span><span></span></div>
-              <div class="row"><span></span><span>AEON</span><span>Aeon</span><span></span></div>
-            </div>
-          </div>
-
-          <div class="pair">
-            <div class="mock">
-              <div class="mock-label">Favicon  ·  browser tab  ·  mockup</div>
-              <div class="browser">
-                <div class="browser-bar">
-                  <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <div class="tab">
-                    <img class="pix" src="./assets/marks/favicon-16.png" width="16" height="16" alt="">
-                    Chip P  ·  PoA
-                  </div>
-                </div>
-                <div class="browser-body">
-                  <p class="url">https://example.invalid/chip-p</p>
-                  <img class="pix" src="./assets/marks/POA-round-32.png" width="64" height="64" alt="Chip P in a generic browser page" style="width:64px;height:64px;margin-top:16px">
-                </div>
-              </div>
-            </div>
-            <div class="mock">
-              <div class="mock-label">Mobile app icon  ·  mockup</div>
-              <div class="phone-wrap">
-                <div class="phone">
-                  <div class="phone-notch"></div>
-                  <div class="phone-screen">
-                    <img class="pix app-icon" src="./assets/marks/POA-round-32.png" width="32" height="32" alt="Chip P as a mobile app icon">
-                    <span>PoA</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="mock">
-            <div class="mock-label">Social avatar  ·  mockup</div>
-            <div class="social">
-              <img class="pix avatar" src="./assets/marks/POA-round-32.png" width="32" height="32" alt="Chip P used as a social avatar">
-              <div>
-                <div class="name">Chip P</div>
-                <div class="handle">@chip-p  ·  a PoA mark as an avatar</div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-        <div class="section-dl">
+        <div class="masonry" id="gallery-grid"></div>
+        <div class="section-dl" id="gallery-dl" hidden>
           <h3>Downloads</h3>
-          <a class="zip-btn" href="./assets/downloads/POA-chip-p-in-the-wild.zip" target="_blank" rel="noopener">In the Wild mockups  ·  zip</a>
-          <div class="dl">
-            <a href="./assets/mockups/phone-wallet.jpg" target="_blank" rel="noopener">phone-wallet.jpg <small>Wallet concept mockup  ·  JPG</small></a>
-            <a href="./assets/mockups/phone-wallet.webp" target="_blank" rel="noopener">phone-wallet.webp <small>Wallet concept mockup  ·  WebP</small></a>
-            <a href="./assets/marks/favicon-16.png" target="_blank" rel="noopener">favicon-16.png <small>Native 16 favicon</small></a>
-            <a href="./assets/marks/favicon-32.png" target="_blank" rel="noopener">favicon-32.png <small>Native 32 favicon</small></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="merch">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="kicker">05</p>
-          <h2>Merch</h2>
-          <p>Concept mockups. Photoreal product shots of the locked Chip P mark on generic garments and goods. The logo stays on the official pixel grid, in the official colors. Not real merchandise, and no real-brand trademarks.</p>
-        </div>
-        <p class="concept-note">Concept mockups</p>
-        <div class="photo-grid">
-          <figure class="photo-card">
-            <img src="./assets/mockups/cap.jpg" alt="Concept mockup of Chip P as raised embroidery on a black structured cap">
-            <figcaption>Structured cap  ·  raised satin-stitch  ·  concept mockup</figcaption>
-          </figure>
-          <figure class="photo-card">
-            <img src="./assets/mockups/tee-chest.jpg" alt="Concept mockup of Chip P embroidered on a black t-shirt chest">
-            <figcaption>Heavyweight tee  ·  chest patch  ·  concept mockup</figcaption>
-          </figure>
-          <figure class="photo-card">
-            <img src="./assets/mockups/hoodie-chest.jpg" alt="Concept mockup of Chip P embroidered on a black hoodie chest">
-            <figcaption>Pullover hoodie  ·  chest patch  ·  concept mockup</figcaption>
-          </figure>
-          <figure class="photo-card">
-            <img src="./assets/mockups/hoodie-back.jpg" alt="Concept mockup of a large Chip P back print on a black hoodie">
-            <figcaption>Hoodie  ·  large back print  ·  concept mockup</figcaption>
-          </figure>
-          <figure class="photo-card">
-            <img src="./assets/mockups/tote.jpg" alt="Concept mockup of Chip P embroidered on a canvas tote bag">
-            <figcaption>Canvas tote  ·  embroidered front  ·  concept mockup</figcaption>
-          </figure>
-          <figure class="photo-card">
-            <img src="./assets/mockups/stickers-laptop.jpg" alt="Concept mockup of die-cut Chip P vinyl stickers on a laptop">
-            <figcaption>Die-cut vinyl stickers  ·  concept mockup</figcaption>
-          </figure>
-        </div>
-        <div class="section-dl">
-          <h3>Downloads</h3>
-          <a class="zip-btn" href="./assets/downloads/POA-chip-p-merch.zip" target="_blank" rel="noopener">All merch mockups  ·  zip</a>
-          <div class="dl">
-            <a href="./assets/mockups/cap.jpg" target="_blank" rel="noopener">cap.jpg <small>Structured cap  ·  also .webp</small></a>
-            <a href="./assets/mockups/tee-chest.jpg" target="_blank" rel="noopener">tee-chest.jpg <small>Heavyweight tee  ·  also .webp</small></a>
-            <a href="./assets/mockups/hoodie-chest.jpg" target="_blank" rel="noopener">hoodie-chest.jpg <small>Hoodie chest  ·  also .webp</small></a>
-            <a href="./assets/mockups/hoodie-back.jpg" target="_blank" rel="noopener">hoodie-back.jpg <small>Hoodie back print  ·  also .webp</small></a>
-            <a href="./assets/mockups/tote.jpg" target="_blank" rel="noopener">tote.jpg <small>Canvas tote  ·  also .webp</small></a>
-            <a href="./assets/mockups/stickers-laptop.jpg" target="_blank" rel="noopener">stickers-laptop.jpg <small>Die-cut stickers  ·  also .webp</small></a>
-          </div>
+          <a class="zip-btn" id="gallery-zip" href="#" hidden>Gallery  ·  zip</a>
         </div>
       </div>
     </section>
@@ -548,7 +406,7 @@
     <section id="palette">
       <div class="wrap">
         <div class="sec-head">
-          <p class="kicker">06</p>
+          <p class="kicker">05</p>
           <h2>Palette</h2>
           <p>Eight flat opaque colors. Every alpha is 0 or 255. Do not add, mix, or replace these.</p>
         </div>
@@ -577,7 +435,7 @@
         <section id="downloads">
       <div class="wrap">
         <div class="sec-head">
-          <p class="kicker">07</p>
+          <p class="kicker">06</p>
           <h2>Downloads</h2>
           <p>Every section on this page has its own downloads. This hub collects the zips, the brand guide, and the native marks. Pixel assets use nearest-neighbor only.</p>
         </div>
@@ -585,11 +443,9 @@
           <a class="zip-btn" href="./assets/downloads/POA-chip-p-all.zip" target="_blank" rel="noopener">Download everything  ·  zip</a>
           <p class="dl-sub">Section zips</p>
           <div class="dl">
-            <a href="./assets/downloads/POA-chip-p-all.zip" target="_blank" rel="noopener">POA-chip-p-all.zip <small>Every mark, animation, mockup, palette, and the brand guide</small></a>
+            <a href="./assets/downloads/POA-chip-p-all.zip" target="_blank" rel="noopener">POA-chip-p-all.zip <small>Every mark, animation, palette, and the brand guide</small></a>
             <a href="./assets/downloads/POA-chip-p-marks.zip" target="_blank" rel="noopener">POA-chip-p-marks.zip <small>Native 16 and 32 plus every ×2… upscale, PNG and SVG</small></a>
             <a href="./assets/downloads/POA-chip-p-animations.zip" target="_blank" rel="noopener">POA-chip-p-animations.zip <small>Every animation at 32, ×8, ×16, and ×32 / 1024</small></a>
-            <a href="./assets/downloads/POA-chip-p-merch.zip" target="_blank" rel="noopener">POA-chip-p-merch.zip <small>Concept merch mockups, JPG and WebP</small></a>
-            <a href="./assets/downloads/POA-chip-p-in-the-wild.zip" target="_blank" rel="noopener">POA-chip-p-in-the-wild.zip <small>Phone wallet mockup and favicons</small></a>
             <a href="./assets/downloads/POA-chip-p-palette.zip" target="_blank" rel="noopener">POA-chip-p-palette.zip <small>Official 8-color palette</small></a>
             <a href="./assets/downloads/POA-chip-p-brand-guide.zip" target="_blank" rel="noopener">POA-chip-p-brand-guide.zip <small>Brand guide SVG, PNG, and PDF</small></a>
           </div>
@@ -607,7 +463,7 @@
             <a href="./assets/marks/POA-round-16.svg" target="_blank" rel="noopener">POA-round-16.svg <small>Companion, crispEdges SVG</small></a>
             <a href="./assets/marks/POA-round-1024.png" target="_blank" rel="noopener">POA-round-1024.png <small>32× nearest-neighbor of the 32</small></a>
           </div>
-          <p>Single files for every mark size, every animation size, and the mockups are in the sections above. Scale pixel assets only by whole numbers, nearest-neighbor. This page is a concept showcase for the PoA logo call — it is not an official PoA property, and it does not speak for the contest result.</p>
+          <p>Single files for every mark size and every animation size are in the sections above. Scale pixel assets only by whole numbers, nearest-neighbor. This page is a concept showcase for the PoA logo call — it is not an official PoA property, and it does not speak for the contest result.</p>
         </div>
       </div>
     </section>

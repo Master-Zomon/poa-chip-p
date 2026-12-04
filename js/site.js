@@ -42,6 +42,50 @@
       a.setAttribute('rel', 'noopener');
     }
   };
+  // Masonry gallery: hidden until gallery.json lists real images. No placeholders.
+  const gallery = document.getElementById('gallery');
+  const grid = document.getElementById('gallery-grid');
+  const navGal = document.querySelector('.nav-links a[href="#gallery"]');
+  const galDl = document.getElementById('gallery-dl');
+  const galZip = document.getElementById('gallery-zip');
+  if (gallery && grid) {
+    fetch('./assets/gallery/gallery.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const items = (data && (data.images || (Array.isArray(data) ? data : []))) || [];
+        if (!items.length) return;
+        items.forEach((item) => {
+          const a = document.createElement('a');
+          a.className = 'masonry-item';
+          a.href = item.full || item.src;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          const img = document.createElement('img');
+          img.src = item.src;
+          img.alt = item.alt || '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          if (item.width) img.width = item.width;
+          if (item.height) img.height = item.height;
+          a.appendChild(img);
+          if (item.caption) {
+            const cap = document.createElement('span');
+            cap.className = 'masonry-cap';
+            cap.textContent = item.caption;
+            a.appendChild(cap);
+          }
+          grid.appendChild(a);
+        });
+        gallery.hidden = false;
+        if (navGal) navGal.hidden = false;
+        if (data && data.zip && galDl && galZip) {
+          galZip.href = data.zip;
+          galDl.hidden = false;
+        }
+      })
+      .catch(() => {});
+  }
+
   document.querySelectorAll('a[href]').forEach(markDownload);
   const mo = new MutationObserver((recs) => {
     recs.forEach((r) => r.addedNodes.forEach((n) => {
