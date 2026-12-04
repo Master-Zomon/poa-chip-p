@@ -1,0 +1,26 @@
+PoA CHIP P — PRINT (CMYK) SPEC
+Pixel art by Digivatar, executed by DigiStarX.
+
+Profile : Coated FOGRA39 (ISO 12647-2:2004)
+Intent  : Relative colorimetric + black point compensation
+Method  : each RGB pixel colour converted once; every pixel is then a flat CMYK fill (no resampling, no anti-aliasing).
+
+Transparent pixels = no ink (paper). TIFFs are flat CMYK on paper (no alpha); PDF/EPS keep transparency (no object where there is no pixel).
+Mono white = C0 M0 Y0 K0 (paper / knockout). Mono black = C0 M0 Y0 K100 (single ink; deliberately NOT the ICC rich black).
+Out of CMYK gamut: #39FF14 and #FF2BB0 (and #C4FFB0, #139A24, #021A06 shift visibly). Soft-proof shows what print will look like; they cannot be matched in 4-colour process.
+Consider a spot ink (e.g. a Pantone neon green/pink) if the exact neon is required.
+
+Name                       Hex          C%     M%     Y%     K%   TAC  Proof       dE  Gamut
+Mono black                 #000000     0.0    0.0    0.0  100.0  100%  #1D1D1B   10.8  K100 single ink
+Base / coin fill           #020502    86.3   75.3   63.1   94.9  320%  #040505    1.3  in gamut
+Inner counter              #021A06    84.7   64.3   74.1   84.3  307%  #0E1912    7.6  OUT of gamut
+Chip die                   #0B170B    81.2   65.5   71.4   86.3  304%  #101610    3.9  in gamut
+P extrusion                #139A24    81.6    9.0  100.0    0.8  191%  #199B38    7.9  OUT of gamut
+P face                     #39FF14    62.0    0.0  100.0    0.0  162%  #70B62C   49.3  OUT of gamut
+Pins / traces              #9C1C78    44.3   99.2   10.2    2.4  156%  #9D1D78    0.5  in gamut
+P highlight                #C4FFB0    28.2    0.0   45.1    0.0   73%  #C7DEA5   18.8  OUT of gamut
+Neon rim                   #FF2BB0     9.4   83.5    0.0    0.0   93%  #DB4693   22.2  OUT of gamut
+Mono white                 #FFFFFF     0.0    0.0    0.0    0.0    0%  #FFFFFF    0.0  paper (no ink)
+
+Files: tif/ = CMYK TIFF, LZW, ICC embedded, 300 dpi tag, nearest-neighbor whole-number upscales; pdf/ and eps/ = vector (8 pt per pixel, one path per colour).
+Print sizes at 300 dpi: 32 mark x32 = 1024 px = 86.7 mm; 16 mark x64 = 1024 px = 86.7 mm; full logo A x16 = 3904 x 1024 px = 330 x 87 mm; wordmark one-line x16 = 2688 x 224 px; stacked x16 = 1056 x 736 px.

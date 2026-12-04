@@ -650,7 +650,7 @@
           <div class="guide-fold" id="guide-fold">
             <span class="fold-seg" data-seg="0"></span><span class="fold-seg" data-seg="1"></span><span class="fold-seg" data-seg="2"></span><span class="fold-seg" data-seg="3"></span>
           </div>
-          <img class="guide-static" src="./assets/guide/POA-brand-guide.png" width="2400" height="5678" alt="Chip P brand guide: primary lockup, wordmarks, P icon, palette and monochrome versions" loading="lazy">
+          <img class="guide-static" src="./assets/guide/POA-brand-guide.png" width="2400" height="5864" alt="Chip P brand guide: primary lockup, wordmarks, P icon, palette and monochrome versions" loading="lazy">
         </a>
       </div>
       <div class="wrap">
@@ -693,6 +693,163 @@
             <a href="./assets/palette/POA-palette.txt" target="_blank" rel="noopener">POA-palette.txt <small>Hex values and names</small></a>
           </div>
         </div>
+                    <!--print-cmyk:start-->
+        <div class="section-dl" id="print-cmyk">
+                  <h3>Print (CMYK)</h3>
+                  <p>Print-ready CMYK for the 16 and 32 marks (full color and the four one-color versions), the full logo A and both wordmarks. Profile: <strong>Coated FOGRA39 (ISO 12647-2:2004)</strong>, relative colorimetric with black point compensation. Every pixel is a flat CMYK fill on the exact pixel grid: TIFF (LZW, ICC embedded, 300 dpi tag, whole-number nearest-neighbor sizes) plus vector PDF and EPS. Eight colors stay eight; the one-color marks stay one. Mono white is paper, mono black is pure K100.</p>
+                  <div class="cmyk-table" id="cmyk-spec"><table><thead><tr><th></th><th>Color</th><th>RGB</th><th>C%</th><th>M%</th><th>Y%</th><th>K%</th><th>Ink</th><th>Soft-proof</th><th>Gamut</th></tr></thead><tbody><tr><td><i style="background:#000000"></i></td><td>Mono black</td><td><code>#000000</code></td><td>0.0</td><td>0.0</td><td>0.0</td><td>100.0</td><td>100%</td><td><i style="background:#1D1D1B"></i><code>#1D1D1B</code></td><td class="ok">K100 single ink</td></tr><tr><td><i style="background:#020502"></i></td><td>Base / coin fill</td><td><code>#020502</code></td><td>86.3</td><td>75.3</td><td>63.1</td><td>94.9</td><td>320%</td><td><i style="background:#040505"></i><code>#040505</code></td><td class="ok">in gamut</td></tr><tr><td><i style="background:#021A06"></i></td><td>Inner counter</td><td><code>#021A06</code></td><td>84.7</td><td>64.3</td><td>74.1</td><td>84.3</td><td>307%</td><td><i style="background:#0E1912"></i><code>#0E1912</code></td><td class="out">out of gamut</td></tr><tr><td><i style="background:#0B170B"></i></td><td>Chip die</td><td><code>#0B170B</code></td><td>81.2</td><td>65.5</td><td>71.4</td><td>86.3</td><td>304%</td><td><i style="background:#101610"></i><code>#101610</code></td><td class="ok">in gamut</td></tr><tr><td><i style="background:#139A24"></i></td><td>P extrusion</td><td><code>#139A24</code></td><td>81.6</td><td>9.0</td><td>100.0</td><td>0.8</td><td>191%</td><td><i style="background:#199B38"></i><code>#199B38</code></td><td class="out">out of gamut</td></tr><tr><td><i style="background:#39FF14"></i></td><td>P face</td><td><code>#39FF14</code></td><td>62.0</td><td>0.0</td><td>100.0</td><td>0.0</td><td>162%</td><td><i style="background:#70B62C"></i><code>#70B62C</code></td><td class="out">out of gamut</td></tr><tr><td><i style="background:#9C1C78"></i></td><td>Pins / traces</td><td><code>#9C1C78</code></td><td>44.3</td><td>99.2</td><td>10.2</td><td>2.4</td><td>156%</td><td><i style="background:#9D1D78"></i><code>#9D1D78</code></td><td class="ok">in gamut</td></tr><tr><td><i style="background:#C4FFB0"></i></td><td>P highlight</td><td><code>#C4FFB0</code></td><td>28.2</td><td>0.0</td><td>45.1</td><td>0.0</td><td>73%</td><td><i style="background:#C7DEA5"></i><code>#C7DEA5</code></td><td class="out">out of gamut</td></tr><tr><td><i style="background:#FF2BB0"></i></td><td>Neon rim</td><td><code>#FF2BB0</code></td><td>9.4</td><td>83.5</td><td>0.0</td><td>0.0</td><td>93%</td><td><i style="background:#DB4693"></i><code>#DB4693</code></td><td class="out">out of gamut</td></tr><tr><td><i style="background:#FFFFFF"></i></td><td>Mono white</td><td><code>#FFFFFF</code></td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0%</td><td><i style="background:#FFFFFF"></i><code>#FFFFFF</code></td><td class="ok">paper (no ink)</td></tr></tbody></table></div>
+                  <p class="cmyk-note">#39FF14 and #FF2BB0 are outside the CMYK gamut: print will show a duller green and pink (see the soft-proof). Use a spot ink if the exact neon is required.</p>
+                  <a class="zip-btn" href="./assets/downloads/POA-chip-p-print-cmyk.zip" target="_blank" rel="noopener">All print CMYK files  ·  zip</a>
+                  <a class="zip-btn" href="./assets/print/POA-chip-p-CMYK-spec.txt" target="_blank" rel="noopener">CMYK spec  ·  txt</a>
+                  <a class="zip-btn" href="./assets/print/POA-chip-p-CMYK-spec.pdf" target="_blank" rel="noopener">CMYK spec  ·  pdf</a>
+                  <a class="zip-btn" href="./assets/print/POA-chip-p-CMYK-softproof.png" target="_blank" rel="noopener">Soft-proof  ·  png</a>
+                  <p class="dl-sub">Chip P  ·  32×32  ·  full color</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-32-x1-32x32.tif" target="_blank" rel="noopener">POA-chip-p-32-x1-32x32.tif <small>32 × 32 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-32-x2-64x64.tif" target="_blank" rel="noopener">POA-chip-p-32-x2-64x64.tif <small>32 × 32 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-32-x4-128x128.tif" target="_blank" rel="noopener">POA-chip-p-32-x4-128x128.tif <small>32 × 32 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-32-x8-256x256.tif" target="_blank" rel="noopener">POA-chip-p-32-x8-256x256.tif <small>32 × 32 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-32-x16-512x512.tif" target="_blank" rel="noopener">POA-chip-p-32-x16-512x512.tif <small>32 × 32 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-32-x32-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-32-x32-1024x1024.tif <small>32 × 32 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-32.pdf" target="_blank" rel="noopener">POA-chip-p-32.pdf <small>Vector PDF · CMYK · 32×32 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-32.eps" target="_blank" rel="noopener">POA-chip-p-32.eps <small>Vector EPS · CMYK · 32×32 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">Chip P  ·  16×16  ·  full color</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-16-x1-16x16.tif" target="_blank" rel="noopener">POA-chip-p-16-x1-16x16.tif <small>16 × 16 = 16×16 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-16-x2-32x32.tif" target="_blank" rel="noopener">POA-chip-p-16-x2-32x32.tif <small>16 × 16 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-16-x4-64x64.tif" target="_blank" rel="noopener">POA-chip-p-16-x4-64x64.tif <small>16 × 16 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-16-x8-128x128.tif" target="_blank" rel="noopener">POA-chip-p-16-x8-128x128.tif <small>16 × 16 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-16-x16-256x256.tif" target="_blank" rel="noopener">POA-chip-p-16-x16-256x256.tif <small>16 × 16 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-16-x32-512x512.tif" target="_blank" rel="noopener">POA-chip-p-16-x32-512x512.tif <small>16 × 16 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-16-x64-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-16-x64-1024x1024.tif <small>16 × 16 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-16.pdf" target="_blank" rel="noopener">POA-chip-p-16.pdf <small>Vector PDF · CMYK · 16×16 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-16.eps" target="_blank" rel="noopener">POA-chip-p-16.eps <small>Vector EPS · CMYK · 16×16 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 32  ·  white</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-white-x1-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x1-32x32.tif <small>32 × 32 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-white-x2-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x2-64x64.tif <small>32 × 32 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-white-x4-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x4-128x128.tif <small>32 × 32 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-white-x8-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x8-256x256.tif <small>32 × 32 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-white-x16-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x16-512x512.tif <small>32 × 32 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-white-x32-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x32-1024x1024.tif <small>32 × 32 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-32-white.pdf" target="_blank" rel="noopener">POA-chip-p-mono-32-white.pdf <small>Vector PDF · CMYK · 32×32 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-32-white.eps" target="_blank" rel="noopener">POA-chip-p-mono-32-white.eps <small>Vector EPS · CMYK · 32×32 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 16  ·  white</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-white-x1-16x16.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x1-16x16.tif <small>16 × 16 = 16×16 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-white-x2-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x2-32x32.tif <small>16 × 16 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-white-x4-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x4-64x64.tif <small>16 × 16 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-white-x8-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x8-128x128.tif <small>16 × 16 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-white-x16-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x16-256x256.tif <small>16 × 16 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-white-x32-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x32-512x512.tif <small>16 × 16 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-white-x64-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x64-1024x1024.tif <small>16 × 16 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-16-white.pdf" target="_blank" rel="noopener">POA-chip-p-mono-16-white.pdf <small>Vector PDF · CMYK · 16×16 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-16-white.eps" target="_blank" rel="noopener">POA-chip-p-mono-16-white.eps <small>Vector EPS · CMYK · 16×16 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 32  ·  black</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-black-x1-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x1-32x32.tif <small>32 × 32 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-black-x2-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x2-64x64.tif <small>32 × 32 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-black-x4-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x4-128x128.tif <small>32 × 32 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-black-x8-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x8-256x256.tif <small>32 × 32 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-black-x16-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x16-512x512.tif <small>32 × 32 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-black-x32-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x32-1024x1024.tif <small>32 × 32 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-32-black.pdf" target="_blank" rel="noopener">POA-chip-p-mono-32-black.pdf <small>Vector PDF · CMYK · 32×32 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-32-black.eps" target="_blank" rel="noopener">POA-chip-p-mono-32-black.eps <small>Vector EPS · CMYK · 32×32 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 16  ·  black</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-black-x1-16x16.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x1-16x16.tif <small>16 × 16 = 16×16 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-black-x2-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x2-32x32.tif <small>16 × 16 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-black-x4-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x4-64x64.tif <small>16 × 16 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-black-x8-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x8-128x128.tif <small>16 × 16 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-black-x16-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x16-256x256.tif <small>16 × 16 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-black-x32-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x32-512x512.tif <small>16 × 16 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-black-x64-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x64-1024x1024.tif <small>16 × 16 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-16-black.pdf" target="_blank" rel="noopener">POA-chip-p-mono-16-black.pdf <small>Vector PDF · CMYK · 16×16 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-16-black.eps" target="_blank" rel="noopener">POA-chip-p-mono-16-black.eps <small>Vector EPS · CMYK · 16×16 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 32  ·  pink</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-pink-x1-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x1-32x32.tif <small>32 × 32 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-pink-x2-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x2-64x64.tif <small>32 × 32 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-pink-x4-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x4-128x128.tif <small>32 × 32 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-pink-x8-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x8-256x256.tif <small>32 × 32 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-pink-x16-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x16-512x512.tif <small>32 × 32 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-pink-x32-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x32-1024x1024.tif <small>32 × 32 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-32-pink.pdf" target="_blank" rel="noopener">POA-chip-p-mono-32-pink.pdf <small>Vector PDF · CMYK · 32×32 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-32-pink.eps" target="_blank" rel="noopener">POA-chip-p-mono-32-pink.eps <small>Vector EPS · CMYK · 32×32 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 16  ·  pink</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-pink-x1-16x16.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x1-16x16.tif <small>16 × 16 = 16×16 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-pink-x2-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x2-32x32.tif <small>16 × 16 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-pink-x4-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x4-64x64.tif <small>16 × 16 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-pink-x8-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x8-128x128.tif <small>16 × 16 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-pink-x16-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x16-256x256.tif <small>16 × 16 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-pink-x32-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x32-512x512.tif <small>16 × 16 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-pink-x64-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x64-1024x1024.tif <small>16 × 16 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-16-pink.pdf" target="_blank" rel="noopener">POA-chip-p-mono-16-pink.pdf <small>Vector PDF · CMYK · 16×16 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-16-pink.eps" target="_blank" rel="noopener">POA-chip-p-mono-16-pink.eps <small>Vector EPS · CMYK · 16×16 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 32  ·  green</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-green-x1-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x1-32x32.tif <small>32 × 32 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-green-x2-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x2-64x64.tif <small>32 × 32 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-green-x4-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x4-128x128.tif <small>32 × 32 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-green-x8-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x8-256x256.tif <small>32 × 32 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-green-x16-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x16-512x512.tif <small>32 × 32 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-green-x32-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x32-1024x1024.tif <small>32 × 32 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-32-green.pdf" target="_blank" rel="noopener">POA-chip-p-mono-32-green.pdf <small>Vector PDF · CMYK · 32×32 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-32-green.eps" target="_blank" rel="noopener">POA-chip-p-mono-32-green.eps <small>Vector EPS · CMYK · 32×32 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 16  ·  green</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-green-x1-16x16.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x1-16x16.tif <small>16 × 16 = 16×16 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-green-x2-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x2-32x32.tif <small>16 × 16 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-green-x4-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x4-64x64.tif <small>16 × 16 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-green-x8-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x8-128x128.tif <small>16 × 16 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-green-x16-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x16-256x256.tif <small>16 × 16 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-green-x32-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x32-512x512.tif <small>16 × 16 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-green-x64-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x64-1024x1024.tif <small>16 × 16 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-16-green.pdf" target="_blank" rel="noopener">POA-chip-p-mono-16-green.pdf <small>Vector PDF · CMYK · 16×16 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-16-green.eps" target="_blank" rel="noopener">POA-chip-p-mono-16-green.eps <small>Vector EPS · CMYK · 16×16 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">Full logo A  ·  244×64</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-logo-lockup-a-x1-244x64.tif" target="_blank" rel="noopener">POA-logo-lockup-a-x1-244x64.tif <small>244 × 64 = 244×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-logo-lockup-a-x2-488x128.tif" target="_blank" rel="noopener">POA-logo-lockup-a-x2-488x128.tif <small>244 × 64 = 488×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-logo-lockup-a-x4-976x256.tif" target="_blank" rel="noopener">POA-logo-lockup-a-x4-976x256.tif <small>244 × 64 = 976×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-logo-lockup-a-x8-1952x512.tif" target="_blank" rel="noopener">POA-logo-lockup-a-x8-1952x512.tif <small>244 × 64 = 1952×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-logo-lockup-a-x16-3904x1024.tif" target="_blank" rel="noopener">POA-logo-lockup-a-x16-3904x1024.tif <small>244 × 64 = 3904×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-logo-lockup-a.pdf" target="_blank" rel="noopener">POA-logo-lockup-a.pdf <small>Vector PDF · CMYK · 244×64 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-logo-lockup-a.eps" target="_blank" rel="noopener">POA-logo-lockup-a.eps <small>Vector EPS · CMYK · 244×64 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">Wordmark one-line  ·  168×14</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-wordmark-oneline-x1-168x14.tif" target="_blank" rel="noopener">POA-wordmark-oneline-x1-168x14.tif <small>168 × 14 = 168×14 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-oneline-x2-336x28.tif" target="_blank" rel="noopener">POA-wordmark-oneline-x2-336x28.tif <small>168 × 14 = 336×28 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-oneline-x4-672x56.tif" target="_blank" rel="noopener">POA-wordmark-oneline-x4-672x56.tif <small>168 × 14 = 672×56 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-oneline-x8-1344x112.tif" target="_blank" rel="noopener">POA-wordmark-oneline-x8-1344x112.tif <small>168 × 14 = 1344×112 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-oneline-x16-2688x224.tif" target="_blank" rel="noopener">POA-wordmark-oneline-x16-2688x224.tif <small>168 × 14 = 2688×224 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-wordmark-oneline.pdf" target="_blank" rel="noopener">POA-wordmark-oneline.pdf <small>Vector PDF · CMYK · 168×14 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-wordmark-oneline.eps" target="_blank" rel="noopener">POA-wordmark-oneline.eps <small>Vector EPS · CMYK · 168×14 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">Wordmark stacked  ·  66×46</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-wordmark-stacked-x1-66x46.tif" target="_blank" rel="noopener">POA-wordmark-stacked-x1-66x46.tif <small>66 × 46 = 66×46 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-stacked-x2-132x92.tif" target="_blank" rel="noopener">POA-wordmark-stacked-x2-132x92.tif <small>66 × 46 = 132×92 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-stacked-x4-264x184.tif" target="_blank" rel="noopener">POA-wordmark-stacked-x4-264x184.tif <small>66 × 46 = 264×184 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-stacked-x8-528x368.tif" target="_blank" rel="noopener">POA-wordmark-stacked-x8-528x368.tif <small>66 × 46 = 528×368 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-stacked-x16-1056x736.tif" target="_blank" rel="noopener">POA-wordmark-stacked-x16-1056x736.tif <small>66 × 46 = 1056×736 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-wordmark-stacked.pdf" target="_blank" rel="noopener">POA-wordmark-stacked.pdf <small>Vector PDF · CMYK · 66×46 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-wordmark-stacked.eps" target="_blank" rel="noopener">POA-wordmark-stacked.eps <small>Vector EPS · CMYK · 66×46 pixel grid</small></a>
+                  </div>
+                </div>
+        <!--print-cmyk:end-->
       </div>
     </section>
     <section id="gallery" data-power hidden>
@@ -722,7 +879,7 @@
           <a class="zip-btn" href="./assets/downloads/POA-chip-p-all.zip" target="_blank" rel="noopener">Download everything  ·  zip</a>
           <p class="dl-sub">Section zips</p>
           <div class="dl" data-stagger>
-            <a data-fx="up" href="./assets/downloads/POA-chip-p-all.zip" target="_blank" rel="noopener">POA-chip-p-all.zip <small>Everything: logo, marks, one-color, animations, palette, guide, gallery</small></a>
+            <a data-fx="up" href="./assets/downloads/POA-chip-p-all.zip" target="_blank" rel="noopener">POA-chip-p-all.zip <small>Everything: logo, marks, one-color, animations, palette, guide, gallery, print PDF + EPS (CMYK)</small></a>
             <a data-fx="up" href="./assets/downloads/POA-chip-p-logo-lockup.zip" target="_blank" rel="noopener">POA-chip-p-logo-lockup.zip <small>Full logo A, native through ×16, PNG and SVG</small></a>
             <a data-fx="up" href="./assets/downloads/POA-chip-p-wordmark.zip" target="_blank" rel="noopener">POA-chip-p-wordmark.zip <small>Wordmark one-line and stacked, native through ×16</small></a>
             <a data-fx="up" href="./assets/downloads/POA-chip-p-marks.zip" target="_blank" rel="noopener">POA-chip-p-marks.zip <small>P chip icon: native 16 and 32 plus every ×2… upscale, PNG and SVG</small></a>
@@ -782,6 +939,7 @@
 
   <script src="./js/chip-data.js"></script>
   <script src="./js/site.js"></script>
+  <script src="./js/reveal.js"></script>
   <script src="./js/scroll.js"></script>
   <script>
 // If this codex helped you — donate to starving artist digivatar.eth
