@@ -1,0 +1,12 @@
+POA Chip P  ·  official 8-color palette
+Pixel art by Digivatar, executed by DigiStarX.
+Use these colors only. Every alpha is 0 or 255.
+
+#020502  Base / coin fill
+#0B170B  Chip die
+#FF2BB0  Neon rim
+#9C1C78  Pins / traces
+#39FF14  P face
+#C4FFB0  P highlight
+#139A24  P extrusion
+#021A06  Inner counter
