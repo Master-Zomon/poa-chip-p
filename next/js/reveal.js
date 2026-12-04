@@ -369,11 +369,16 @@
     VT.layout = function () {
       var W = VT.pin.clientWidth, H = VT.pin.clientHeight, U = clamp(Math.floor(Math.min(W * 0.92, H * 0.62) / 45), 4, 14); VT.U = U; VT.cxp = Math.round(W / 2); VT.cyp = Math.round(H * 0.47);
       var core = $('#vault-core', VT.pin); core.style.width = 44 * U + 'px'; core.style.height = 44 * U + 'px'; core.style.left = VT.cxp - 22 * U + 'px'; core.style.top = VT.cyp - 22 * U + 'px';
+      /* the door halves slide away, but the disc's centre column has no side and would sit on the heading and the zip button: leave a clear gap */
+      var h2 = $('h2', core), btn = $('.zip-btn', core), g = Math.max(12, 2 * U);
+      VT.cut = (h2 && btn) ? { l: core.offsetLeft + Math.min(h2.offsetLeft, btn.offsetLeft) - g, r: core.offsetLeft + Math.max(h2.offsetLeft + h2.offsetWidth, btn.offsetLeft + btn.offsetWidth) + g, t: core.offsetTop + $('p.kicker', core).offsetTop - g, b: core.offsetTop + btn.offsetTop + btn.offsetHeight + g } : null;
     };
     VT.draw = function (p) {
       var s = sizeCanvas(VT.cv), W = s[0], H = s[1], c = VT.cx, U = VT.U, cx = VT.cxp, cy = VT.cyp, i, ox = cx - 23 * U, oy = cy - 23 * U; clearCv(VT);
       var build = clamp(p / 0.12, 0, 1), open = easeInOut(clamp((p - 0.52) / 0.3, 0, 1)), slide = 2 * U * Math.round(open * (W / 2 + 4 * U) / (2 * U));
       var step = VT.step || 0, ox = cx - 22 * U, oy = cy - 22 * U;
+      var cut = (VT.cut && open > 0.15) ? VT.cut : null, paint = R;
+      if (cut) paint = function (ctx, x, y, w, h) { if (x < cut.r && x + w > cut.l && y < cut.b && y + h > cut.t) return; R(ctx, x, y, w, h); };
       // side pins: dot-matrix traces (every other cell), single-pixel signals stepping one dot at a time
       var np = 10, pinsOn = clamp((p - 0.58) / 0.3, 0, 1), side, k, gc = Math.floor(W / U);
       for (side = -1; side <= 1; side += 2) for (k = 0; k < np; k++) {
@@ -383,12 +388,12 @@
         for (n = 0; n < cnt; n++) {
           var cell = side < 0 ? ca + 2 * n : cb - 2 * n, col = n === 0 ? (lit ? '#39FF14' : '#9C1C78') : (lit ? '#0E3A14' : '#132016');
           if (lit && n > 0) { var hp = (step + k * 3) % (cnt + 3); if (cnt - hp === n) col = '#C4FFB0'; else if (cnt - hp === n - 1 || cnt - hp === n + 1) col = n % 2 ? '#139A24' : col; }
-          c.fillStyle = col; R(c, cell * U, row * U, U, U);
+          c.fillStyle = col; paint(c, cell * U, row * U, U, U);
         }
       }
       // the disc: pure dot matrix, turning in 15-degree steps snapped to the dot grid
       var th = Math.floor(clamp((p - 0.12) / 0.4, 0, 1) * 24) * Math.PI / 12;
-      window.POA_DISC(c, R, ox, oy, U, { th: th, step: step, build: build, slide: slide });
+      window.POA_DISC(c, paint, ox, oy, U, { th: th, step: step, build: build, slide: slide });
       var core = $('#vault-core', VT.pin), ce = smooth((open - 0.15) / 0.6); core.style.opacity = String(ce); core.style.transform = 'scale(' + (0.92 + 0.08 * ce).toFixed(3) + ')'; core.style.pointerEvents = ce > 0.8 ? 'auto' : 'none';
       var lab = p < 0.12 ? 'VAULT  ·  BUILDING' : p < 0.5 ? 'VAULT  ·  UNLOCKING BOLTS' : p < 0.85 ? 'VAULT  ·  OPENING' : 'VAULT  ·  OPEN  ·  PINS ONLINE'; if (lab !== VT.lab) { VT.lab = lab; $('#vt-lab', VT.pin).textContent = lab; }
       if (p > 0.82 && !VT.cascaded) { VT.cascaded = true; $$('#downloads .dl a, #downloads .zip-btn').forEach(function (a, n) { a.style.transitionDelay = Math.min(n * 40, 1600) + 'ms'; a.classList.add('lit'); }); }

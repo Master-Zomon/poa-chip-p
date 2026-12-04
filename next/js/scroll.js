@@ -507,17 +507,29 @@
       c.fillStyle = '#C4FFB0'; R(c, cx - 5, cy - 5, 10, 10);
       c.fillStyle = '#FFFFFF'; R(c, cx - 3, cy - 3, 6, 6);
     } else {
-      // phosphor afterglow: the dot fades to black through palette steps, no alpha
+      // phosphor afterglow, then the native 32x32 chip remains and pulses through palette steps
       var g = Math.floor(clamp((T - 0.8) / 0.9, 0, 0.999) * (GLOW.length + 1));
       if (g < GLOW.length) { var sz = g < 2 ? 6 : 4; c.fillStyle = GLOW[g]; R(c, cx - sz / 2, cy - sz / 2, sz, sz); }
+      else drawNativeChip(c, cx, cy);
     }
+  }
+  var CHIP_PULSE = [
+    { f: '#C4FFB0', h: '#C4FFB0', e: '#39FF14', r: '#FF2BB0', p: '#9C1C78' },
+    { f: '#39FF14', h: '#C4FFB0', e: '#139A24', r: '#FF2BB0', p: '#9C1C78' },
+    { f: '#139A24', h: '#39FF14', e: '#139A24', r: '#9C1C78', p: '#9C1C78' },
+    { f: '#39FF14', h: '#C4FFB0', e: '#139A24', r: '#FF2BB0', p: '#9C1C78' }
+  ];
+  function drawNativeChip(c, cx, cy) {
+    var step = Math.floor((performance.now() / 280) % CHIP_PULSE.length), map = CHIP_PULSE[step];
+    var left = Math.round(cx) - 16, top = Math.round(cy) - 16;
+    chipCells.forEach(function (q) { c.fillStyle = map[q.ch] || PAL[q.ch]; R(c, left + q.x, top + q.y, 1, 1); });
   }
   function crtLoop(now) {
     CRT.raf = 0; var dt = CRT.last ? Math.min(50, now - CRT.last) : 16; CRT.last = now;
-    if (CRT.want > CRT.u) CRT.u = Math.min(1, CRT.u + dt / 1700); else CRT.u = Math.max(0, CRT.u - dt / 900);
+    if (CRT.want > CRT.u) CRT.u = Math.min(1, CRT.u + dt / 1700); else if (CRT.want < CRT.u) CRT.u = Math.max(0, CRT.u - dt / 900);
     var s = sizeCanvas(ec); renderCRT(s[0], s[1], clamp(Math.floor((s[0] - 40) / 244), 1, 4));
     endCredit.style.opacity = String(clamp((CRT.u - 0.85) / 0.15, 0, 1));
-    if (CRT.u !== CRT.want) CRT.raf = requestAnimationFrame(crtLoop); else CRT.last = 0;
+    if (CRT.u !== CRT.want || CRT.want === 1) CRT.raf = requestAnimationFrame(crtLoop); else CRT.last = 0;
   }
   function drawEnd(p) {
     var s = sizeCanvas(ec), W = s[0], Hh = s[1], S = clamp(Math.floor((W - 40) / 244), 1, 4);
@@ -526,8 +538,7 @@
     endLog.style.opacity = String(1 - smooth((p - 0.3) / 0.12));
     var want = p > 0.36 ? 1 : p < 0.32 ? 0 : CRT.want;
     if (want !== CRT.want) { CRT.want = want; }
-    if (CRT.u !== CRT.want) { if (!CRT.raf) { CRT.last = 0; CRT.raf = requestAnimationFrame(crtLoop); } }
-    else { renderCRT(W, Hh, S); endCredit.style.opacity = String(clamp((CRT.u - 0.85) / 0.15, 0, 1)); }
+    if (!CRT.raf) { CRT.last = 0; CRT.raf = requestAnimationFrame(crtLoop); }
   }
 
   // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  L A Y O U T  A N D  S C R O L L  L O O P  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓

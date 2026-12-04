@@ -585,16 +585,21 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .js-motion .guide-static { display: none; }
 
 /* ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  E N D  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-   Collapse to one 16px chip. */
-.endstage { display: none; }
-.js-motion .endstage { display: block; height: calc(var(--vh) * 3.2); padding: 0; position: relative; border-top: 0; }
-.js-motion footer { display: none; }
-.end-pin { position: sticky; top: 0; height: var(--vh); overflow: hidden; background: #040604; }
-.end-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.end-log { position: absolute; left: max(20px, var(--rail-x, 0px)); bottom: 20px; font-family: var(--mono); font-size: 11px; color: var(--muted); line-height: 1.6; white-space: pre; opacity: .8; }
-@keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
-.end-credit { position: absolute; left: 0; right: 0; top: calc(50% + 40px); text-align: center; font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 0; opacity: 0; will-change: opacity; z-index: 2; }
+   CRT power-off, then the native 32x32 chip remains. */
+.endstage { display: block; padding: 56px 20px 40px; text-align: center; background: #040604; }
+.end-pin { position: relative; }
+.end-canvas, .end-log { display: none; }
+.end-chip { width: 32px; height: 32px; margin: 0 auto 18px; display: block; image-rendering: pixelated; image-rendering: crisp-edges; aspect-ratio: auto; max-width: none; }
+.end-credit { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .end-credit small { font-size: 10px; letter-spacing: .1em; }
+.js-motion .endstage { height: calc(var(--vh) * 3.2); padding: 0; position: relative; border-top: 0; text-align: left; }
+.js-motion footer { display: none; }
+.js-motion .end-pin { position: sticky; top: 0; height: var(--vh); overflow: hidden; background: #040604; }
+.js-motion .end-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.js-motion .end-log { display: block; position: absolute; left: max(20px, var(--rail-x, 0px)); bottom: 20px; font-family: var(--mono); font-size: 11px; color: var(--muted); line-height: 1.6; white-space: pre; opacity: .8; }
+.js-motion .end-chip { display: none; }
+.js-motion .end-credit { position: absolute; left: 0; right: 0; top: calc(42% + 32px); text-align: center; margin: 0; opacity: 0; will-change: opacity; z-index: 2; }
+@keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
 
 /* ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  R E D U C E D  M O T I O N  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
    Nothing moves, everything is visible. */
