@@ -1,9 +1,26 @@
 /*
- * ◈ DIGIVATAR — poa-chip-p — reveal.js
- * Signature entrances for every section after the hero and the X-ray. Vanilla JS, no libraries.
- * Pixel art is drawn on integer device-pixel cells (canvas) or shown with image-rendering: pixelated.
- * Animated CSS properties: transform and opacity only. Reduced motion / no-JS: this file does nothing.
- */
+ * ████████████████████████████████████████████████████████████████████
+ * ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+ * ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+ * ██████╗ ██╗ ██████╗ ██╗██╗   ██╗ █████╗ ████████╗ █████╗ ██████╗
+ * ██╔══██╗██║██╔════╝ ██║██║   ██║██╔══██╗╚══██╔══╝██╔══██╗██╔══██╗
+ * ██║  ██║██║██║  ███╗██║██║   ██║███████║   ██║   ███████║██████╔╝
+ * ██║  ██║██║██║   ██║██║╚██╗ ██╔╝██╔══██║   ██║   ██╔══██║██╔══██╗
+ * ██████╔╝██║╚██████╔╝██║ ╚████╔╝ ██║  ██║   ██║   ██║  ██║██║  ██║
+ * ╚═════╝ ╚═╝ ╚═════╝ ╚═╝  ╚═══╝  ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝
+ * ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+ * ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+ * ████████████████████████████████████████████████████████████████████
+ *
+ *  ◈ Another master codex from Digivatar
+ *  ◈ Avant-garde digital visual world-building and music artist
+ *  ◈ github.com/Master-Zomon  |  digivatar.com
+ * ─────────────────────────────────────────────────────────────────── */
+// ◈ DIGIVATAR — poa-chip-p — reveal.js
+// Signature entrances for every section after the hero and the X-ray. Vanilla JS, no libraries.
+// Pixel art is drawn on integer device-pixel cells (canvas) or shown with image-rendering: pixelated.
+// Animated CSS properties: transform and opacity only. Reduced motion / no-JS: this file does nothing.
+
 (function () {
   'use strict';
   var D = window.POA_CHIP, root = document.documentElement;
@@ -22,7 +39,7 @@
   var DPR = Math.min(2, Math.max(1, window.devicePixelRatio || 1)), vw = innerWidth, vh = window.POA_VH || innerHeight, SY = scrollY;
   var MOBILE = window.matchMedia('(max-width: 820px)').matches;
   // x where content may start, right of the desktop trace lines (+10px); mirrored on the right for symmetry
-  function railX() { if (vw <= 820) return 0; var wrapW = Math.min(1120, vw - 40), gx = Math.max(10, Math.round((vw - wrapW) / 2 - 40)); return gx + 31 + 12; }
+  function railX() { if (vw <= 820) return 0; if (window.POA_RAILX) return window.POA_RAILX; var wrapW = Math.min(1120, vw - 40), gx = Math.max(10, Math.round((vw - wrapW) / 2 - 40)); return gx + 31 + 12 + Math.ceil((innerWidth - document.documentElement.clientWidth) / 2); }
   function absTop(el) { var t = 0; while (el) { t += el.offsetTop || 0; el = el.offsetParent; } return t; }
   var PAL = D.pal, ROWS = D.rows, WORD = D.word;
   // the locked 32 as an SVG of merged rects with crispEdges: vector-sharp at any whole-number size, even rotated
@@ -88,7 +105,9 @@
     }
   }
 
-  /* ===== 01 THE LOGO: scanline press, letters slam in ===== */
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  T H E  L O G O  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // Scanline press, letters slam in.
+  //
   var LG = makeStage('logo', 'logo', 2.3, titleHTML('01', 'THE LOGO') + '<p class="sig-cap" id="lg-cap">Full logo A  ·  chip ×2 + wordmark ×1  ·  244 × 64 native</p>');
   if (LG) {
     canvasFor(LG);
@@ -119,7 +138,9 @@
     };
   }
 
-  /* ===== 02 THE MARK: dither wipe, then 32 and 16 assemble from scattered pixels ===== */
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  T H E  M A R K  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // Dither wipe, then 32 and 16 assemble from scattered pixels.
+  //
   var MK = makeStage('mark', 'mark', 3.2, titleHTML('02', 'THE MARK') + '<p class="sig-cap mk-l1">32 × 32  ·  primary</p><p class="sig-cap mk-l2">16 × 16  ·  native companion, not a downscale</p>');
   if (MK) {
     canvasFor(MK); var rm = rng(32016);
@@ -151,8 +172,9 @@
     };
   }
 
-  /* ===== 03 NATIVE SCALING: desktop = grow through every whole-number step, then one flight into a pixel and back.
-     Mobile = no scroll-jacking; the tap buttons in the section drive it (see fixes.js). ===== */
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  N A T I V E  S C A L I N G  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // Desktop = grow through every whole-number step, then one flight into a pixel and back. Mobile = no scroll-jacking; the tap buttons in the section drive it (see site.js).
+  //
   var ZM = MOBILE ? null : makeStage('scaling', 'zoom', 3.4, '<p class="sig-cap zm-lab" id="zm-lab">32 × 1  =  32 px</p><p class="sig-cap zm-hint">Scroll  ·  every whole-number step, then into a single pixel</p>' + titleHTML('03', 'NATIVE SCALING'));
   if (ZM) {
     canvasFor(ZM); ZM.steps = [1, 2, 4, 8, 16]; ZM.lab = '';
@@ -192,7 +214,9 @@
     };
   }
 
-  /* ===== 04 ANIMATIONS: a wall of CRT monitors powers on ===== */
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  A N I M A T I O N S  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // A wall of CRT monitors powers on.
+  //
   var CW = makeStage('animations', 'crt', 3.4, titleHTML('04', 'ANIMATIONS', 'Eight loops on the locked 32 grid  ·  hard edges  ·  eight colors'));
   if (CW) {
     canvasFor(CW); CW.pics = []; CW.variants = [{ u: null }, { u: './assets/mono/POA-chip-p-mono-32-white.png' }, { u: './assets/mono/POA-chip-p-mono-32-green.png' }, { u: './assets/marks/POA-round-16.png', k: 2 }, { u: './assets/mono/POA-chip-p-mono-32-pink.png' }, { u: null }];
@@ -242,31 +266,26 @@
     };
   }
 
-  /* ===== 05 BRAND GUIDE: a booklet that turns its pages ===== */
-  var BK = makeStage('guide', 'book', 4.4, '<div class="bk-scene" id="bk-scene"></div><div class="bk-bar"><span class="bk-ttl">05  ·  BRAND GUIDE</span><span class="bk-count" id="bk-count">PAGE 1 / 4</span><a class="zip-btn" href="./assets/guide/POA-brand-guide.png" target="_blank" rel="noopener">Open full size</a></div>');
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  B R A N D  G U I D E  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // A booklet that turns its pages.
+  //
+  var BK = !MOBILE ? null : makeStage('guide', 'book', 4.4, '<div class="bk-scene" id="bk-scene"></div><div class="bk-bar"><span class="bk-ttl">05  ·  BRAND GUIDE</span><span class="bk-count" id="bk-count">PAGE 1 / 4</span><a class="zip-btn" href="./assets/guide/POA-brand-guide.png" target="_blank" rel="noopener">Open full size</a></div>');
   if (BK) {
-    BK.leaves = []; var scene = $('#bk-scene', BK.pin), GU = './assets/guide/POA-brand-guide.png';
-    var cover = mk('div', 'bk-cover', '<span>POA  ·  CHIP P</span><b>BRAND GUIDE</b><small>scroll to turn the pages</small>'); scene.appendChild(cover);
-    var spine = mk('i', 'bk-spine'); scene.appendChild(spine);
+    BK.leaves = []; var scene = $('#bk-scene', BK.pin);
     for (var li = 0; li < 4; li++) {
       var lf = mk('div', 'lf'), fr = mk('div', 'lf-f'), bkf = mk('div', 'lf-b'), sh = mk('i', 'lf-sh'), sb = mk('i', 'lf-sh');
       fr.appendChild(sh); bkf.appendChild(sb); lf.appendChild(fr); lf.appendChild(bkf); scene.appendChild(lf); BK.leaves.push({ el: lf, fr: fr, bk: bkf, sh: sh, sb: sb, a: -1 });
     }
     BK.layout = function () {
-      var W = BK.pin.clientWidth, H = BK.pin.clientHeight, spread = W > 820, Wd = 300, ks = spread ? [4, 5, 6, 8, 12] : [8, 12, 16];
-      var availW = spread ? Math.min(1200, W - 2 * Math.max(24, railX())) / 2 : W - 40, availH = H - 170;
-      ks.some(function (k) { Wd = 2400 / k; return Wd <= availW && Wd * 5864 / 2400 / 4 <= availH; });
-      var T = Math.round(Wd * 5864 / 2400), st = [0, 1, 2, 3, 4].map(function (k) { return Math.round(T * k / 4); }), hmax = st[1] - st[0];
-      BK.spread = spread; BK.Wd = Wd; BK.top = Math.round(Math.max(vh * 0.14, (H - hmax) / 2 - 10));
-      var sw = spread ? 2 * Wd : Wd; scene.style.width = sw + 'px'; scene.style.height = hmax + 'px'; scene.style.top = BK.top + 'px'; scene.style.marginLeft = Math.round(-sw / 2) + 'px';
-      cover.style.display = spread ? '' : 'none'; cover.style.width = Wd + 'px'; spine.style.display = spread ? '' : 'none'; spine.style.left = (Wd - 2) + 'px';
+      /* mobile: whole guide pages (pre-cut at section breaks), sized to fit, never cropped */
+      var W = BK.pin.clientWidth, H = BK.pin.clientHeight, AR = 1800 / 2240, availH = H - 170;
+      var Wd = Math.floor(Math.min(W - 40, availH / AR)), hp = Math.round(Wd * AR);
+      BK.Wd = Wd; BK.top = Math.round(Math.max(vh * 0.14, (H - hp) / 2 - 10));
+      scene.style.width = Wd + 'px'; scene.style.height = hp + 'px'; scene.style.top = BK.top + 'px'; scene.style.marginLeft = Math.round(-Wd / 2) + 'px';
       BK.leaves.forEach(function (l, i) {
-        var h = st[i + 1] - st[i]; l.el.style.width = Wd + 'px'; l.el.style.height = h + 'px'; l.el.style.left = (spread ? Wd : 0) + 'px';
-        var bg = 'url(' + GU + ')', pos = '0 ' + (-st[i]) + 'px';
-        l.fr.style.backgroundImage = bg; l.fr.style.backgroundSize = Wd + 'px auto'; l.fr.style.backgroundPosition = pos;
-        if (spread) { l.bk.style.backgroundImage = bg; l.bk.style.backgroundSize = Wd + 'px auto'; l.bk.style.backgroundPosition = pos; l.bk.classList.add('img'); }
-        else { l.bk.style.backgroundImage = ''; l.bk.classList.remove('img'); }
-        l.a = -1;
+        l.el.style.width = Wd + 'px'; l.el.style.height = hp + 'px'; l.el.style.left = '0px';
+        l.fr.style.backgroundImage = 'url(./assets/guide/pages/POA-brand-guide-page-' + (i + 1) + '.png)'; l.fr.style.backgroundSize = Wd + 'px ' + hp + 'px'; l.fr.style.backgroundPosition = '0 0';
+        l.bk.style.backgroundImage = ''; l.bk.classList.remove('img'); l.a = -1;
       });
     };
     BK.draw = function (p) {
@@ -279,14 +298,16 @@
         // a page turning over the left spine: rotateY around the page's left edge, right page lands on the left
         l.el.style.transform = 'rotateY(' + ang + 'deg)';
         l.el.style.zIndex = String(f > 0 && f < 1 ? 40 : f >= 1 ? 10 + i : 20 - i);
-        l.el.style.opacity = (!BK.spread && f > 0.62) ? String(clamp(1 - (f - 0.62) / 0.2, 0, 1)) : '1';
+        l.el.style.opacity = (f > 0.62) ? String(clamp(1 - (f - 0.62) / 0.2, 0, 1)) : '1';
         var shade = Math.sin(f * Math.PI); l.sh.style.opacity = String(shade * 0.75); l.sb.style.opacity = String(shade * 0.55);
       });
-      var t = BK.spread ? 'PAGES ' + Math.max(1, pg - 1) + '–' + pg + ' / 4' : 'PAGE ' + Math.min(4, pg) + ' / 4'; if (pg === 1 && BK.spread) t = 'PAGE 1 / 4'; if (BK.ct !== t) { BK.ct = t; $('#bk-count', BK.pin).textContent = t; }
+      var t = 'PAGE ' + Math.min(4, pg) + ' / 4'; if (BK.ct !== t) { BK.ct = t; $('#bk-count', BK.pin).textContent = t; }
     };
   }
 
-  /* ===== 06 PALETTE: memory cards slot into a board, liquid pours in, hex types out ===== */
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  P A L E T T E  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // Memory cards slot into a board, liquid pours in, hex types out.
+  //
   var PL = makeStage('palette', 'pal', 3.4, '<div class="pal-board" id="pal-board"></div><div class="pal-prog"><i id="pal-prog"></i></div>');
   if (PL) {
     var psec = $('#palette'), phead = $('.sec-head', psec), pgrid = $('.swatches', psec), board = $('#pal-board', PL.pin);
@@ -310,7 +331,9 @@
     };
   }
 
-  /* ===== 07 GALLERY: a fanned 3D deck spreads, flips and slams ===== */
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  G A L L E R Y  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // A fanned 3D deck spreads, flips and slams.
+  //
   var DK = null;
   function buildDeck() {
     if (DK || !$('#gallery-grid .masonry-item')) return;
@@ -337,69 +360,44 @@
   document.addEventListener('poa:gallery', buildDeck);
   if ($('#gallery-grid .masonry-item')) buildDeck();
 
-  /* ===== 08 DOWNLOADS: a vault door opens, pins light the links in a cascade ===== */
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  D O W N L O A D S  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // A vault door opens, pins light the links in a cascade.
+  //
   var VT = makeStage('downloads', 'vault', 3.4, '<div class="vault-core" id="vault-core"><p class="kicker">08</p><h2>Downloads</h2><p>Every file on this page, one click away.</p><a class="zip-btn" href="./assets/downloads/POA-chip-p-all.zip" target="_blank" rel="noopener">Download everything  ·  zip</a></div><p class="sig-cap vt-lab" id="vt-lab">VAULT  ·  LOCKED</p>');
   if (VT) {
-    canvasFor(VT); VT.door = []; VT.cascaded = false;
+    canvasFor(VT); VT.cascaded = false;
     VT.layout = function () {
-      var W = VT.pin.clientWidth, H = VT.pin.clientHeight, U = clamp(Math.floor(Math.min(W * 0.92, H * 0.62) / 46), 4, 14); VT.U = U; VT.cxp = Math.round(W / 2); VT.cyp = Math.round(H * 0.47); VT.door = [];
-      for (var gy = 0; gy < 46; gy++) for (var gx = 0; gx < 46; gx++) { var dx = gx + 0.5 - 23, dy = gy + 0.5 - 23, r = Math.sqrt(dx * dx + dy * dy); if (r > 22.5) continue; var col = r >= 21.2 ? '#FF2BB0' : r >= 19.6 ? '#9C1C78' : (r >= 15.5 && r < 16.5) ? '#139A24' : '#0B170B'; VT.door.push({ x: gx, y: gy, col: col, side: gx < 23 ? -1 : 1 }); }
+      var W = VT.pin.clientWidth, H = VT.pin.clientHeight, U = clamp(Math.floor(Math.min(W * 0.92, H * 0.62) / 45), 4, 14); VT.U = U; VT.cxp = Math.round(W / 2); VT.cyp = Math.round(H * 0.47);
       var core = $('#vault-core', VT.pin); core.style.width = 44 * U + 'px'; core.style.height = 44 * U + 'px'; core.style.left = VT.cxp - 22 * U + 'px'; core.style.top = VT.cyp - 22 * U + 'px';
     };
     VT.draw = function (p) {
       var s = sizeCanvas(VT.cv), W = s[0], H = s[1], c = VT.cx, U = VT.U, cx = VT.cxp, cy = VT.cyp, i, ox = cx - 23 * U, oy = cy - 23 * U; clearCv(VT);
-      var build = clamp(p / 0.12, 0, 1), open = easeInOut(clamp((p - 0.52) / 0.3, 0, 1)), slide = Math.round(open * (W / 2 + 4 * U));
-      var jit = (p > 0.12 && p < 0.5) ? Math.round((hs(Math.floor(p * 70), 1) - 0.5) * U * 0.7) : 0;
-      // circuit: 1-cell traces from edge pins into the core; signals are single pixels with a 1-cell gap, on the door's own grid
-      var np = 10, pinsOn = clamp((p - 0.58) / 0.3, 0, 1), side, k, gc = Math.floor(W / U), mid = Math.floor(gc / 2);
+      var build = clamp(p / 0.12, 0, 1), open = easeInOut(clamp((p - 0.52) / 0.3, 0, 1)), slide = 2 * U * Math.round(open * (W / 2 + 4 * U) / (2 * U));
+      var step = VT.step || 0, ox = cx - 22 * U, oy = cy - 22 * U;
+      // side pins: dot-matrix traces (every other cell), single-pixel signals stepping one dot at a time
+      var np = 10, pinsOn = clamp((p - 0.58) / 0.3, 0, 1), side, k, gc = Math.floor(W / U);
       for (side = -1; side <= 1; side += 2) for (k = 0; k < np; k++) {
-        var row = Math.round((H * 0.1 + k * (H * 0.8 / (np - 1))) / U), lit = clamp(pinsOn * (np + 3) - k, 0, 1);
-        var c0 = side < 0 ? 0 : gc - 2, c1 = side < 0 ? Math.floor((cx - 17 * U) / U) : Math.ceil((cx + 17 * U) / U), ca = side < 0 ? 2 : c1, cb = side < 0 ? c1 : gc - 2;
-        c.fillStyle = lit > 0 ? '#39FF14' : '#9C1C78'; R(c, c0 * U, row * U, 2 * U, U);                       // pin: 2 x 1 cells
-        if (cb <= ca) continue;
-        c.fillStyle = lit > 0.05 ? '#0E3A14' : '#132016'; R(c, ca * U, row * U, (cb - ca) * U, U);           // trace: one cell high
-        if (lit <= 0.05) continue;
-        var len = cb - ca, head = Math.floor((p * 260 + k * 7) % (len + 8)), j;
-        for (j = 0; j < 3; j++) {                                                                       // packet: pixel, gap, pixel, gap, pixel
-          var pos = head - j * 2; if (pos < 0 || pos >= len) continue;
-          var cell = side < 0 ? ca + pos : cb - 1 - pos;
-          c.fillStyle = j === 0 ? '#C4FFB0' : '#39FF14'; R(c, cell * U, row * U, U, U);
+        var row = 2 * Math.round((H * 0.1 + k * (H * 0.8 / (np - 1))) / U / 2), lit = pinsOn * (np + 3) - k > 0;
+        var ca = side < 0 ? 0 : 2 * Math.ceil((cx + 24 * U) / U / 2), cb = side < 0 ? 2 * Math.floor((cx - 24 * U) / U / 2) : 2 * Math.floor(gc / 2) - 2, n, cnt = Math.floor((cb - ca) / 2) + 1;
+        if (cnt < 2) continue;
+        for (n = 0; n < cnt; n++) {
+          var cell = side < 0 ? ca + 2 * n : cb - 2 * n, col = n === 0 ? (lit ? '#39FF14' : '#9C1C78') : (lit ? '#0E3A14' : '#132016');
+          if (lit && n > 0) { var hp = (step + k * 3) % (cnt + 3); if (cnt - hp === n) col = '#C4FFB0'; else if (cnt - hp === n - 1 || cnt - hp === n + 1) col = n % 2 ? '#139A24' : col; }
+          c.fillStyle = col; R(c, cell * U, row * U, U, U);
         }
       }
-      // door
-      for (i = 0; i < VT.door.length; i++) {
-        var q = VT.door[i], thr = (bayer[q.y % 8][q.x % 8] + hs(q.x, q.y) * 14) / 78; if (build - thr < 0) continue;
-        var xx = ox + q.x * U + q.side * slide + jit; c.fillStyle = (build - thr < 0.08) ? '#C4FFB0' : q.col; R(c, xx, oy + q.y * U, U, U);
-      }
-      if (build > 0.95) {
-        // bolts: three single pixels with 1-cell gaps on the radius, retracting toward the hub
-        for (var jb = 0; jb < 12; jb++) {
-          var ang = jb / 12 * Math.PI * 2 + 0.26, bf = clamp((p - 0.2 - jb * 0.018) / 0.12, 0, 1), r0 = 19 - 5 * easeOut(bf), sd = Math.cos(ang) < 0 ? -1 : 1;
-          for (var bp = 0; bp < 3; bp++) {
-            var rr = r0 - bp * 2, bx = Math.floor(23 + rr * Math.cos(ang)), by = Math.floor(23 + rr * Math.sin(ang));
-            c.fillStyle = bf >= 1 ? '#139A24' : (bp === 0 ? '#C4FFB0' : '#39FF14'); R(c, ox + bx * U + sd * slide + jit, oy + by * U, U, U);
-          }
-        }
-        if (open < 0.05) {
-          // wheel: four spokes of single pixels with 1-cell gaps, a 1-cell hub ring
-          var th = easeInOut(clamp((p - 0.12) / 0.38, 0, 1)) * Math.PI * 2.5, kk;
-          for (kk = 0; kk < 4; kk++) {
-            var a2 = th + kk * Math.PI / 2, seen = {}, cells = [], rr2;
-            for (rr2 = 3.5; rr2 <= 13; rr2 += 0.25) { var wx = Math.floor(23 + rr2 * Math.cos(a2)), wy = Math.floor(23 + rr2 * Math.sin(a2)), key2 = wx + ',' + wy; if (!seen[key2]) { seen[key2] = 1; cells.push([wx, wy]); } }
-            cells.forEach(function (cc, n) { if (n % 2) return; c.fillStyle = n === cells.length - 1 || n === cells.length - 2 ? '#C4FFB0' : '#39FF14'; R(c, ox + cc[0] * U + jit, oy + cc[1] * U, U, U); });
-          }
-          c.fillStyle = '#C4FFB0';
-          for (var hx2 = 21; hx2 <= 25; hx2++) for (var hy2 = 21; hy2 <= 25; hy2++) { if (hx2 > 21 && hx2 < 25 && hy2 > 21 && hy2 < 25) continue; R(c, ox + hx2 * U + jit, oy + hy2 * U, U, U); }
-          c.fillStyle = '#39FF14'; R(c, ox + 23 * U + jit, oy + 23 * U, U, U);
-        }
-      }
+      // the disc: pure dot matrix, turning in 15-degree steps snapped to the dot grid
+      var th = Math.floor(clamp((p - 0.12) / 0.4, 0, 1) * 24) * Math.PI / 12;
+      window.POA_DISC(c, R, ox, oy, U, { th: th, step: step, build: build, slide: slide });
       var core = $('#vault-core', VT.pin), ce = smooth((open - 0.15) / 0.6); core.style.opacity = String(ce); core.style.transform = 'scale(' + (0.92 + 0.08 * ce).toFixed(3) + ')'; core.style.pointerEvents = ce > 0.8 ? 'auto' : 'none';
       var lab = p < 0.12 ? 'VAULT  ·  BUILDING' : p < 0.5 ? 'VAULT  ·  UNLOCKING BOLTS' : p < 0.85 ? 'VAULT  ·  OPENING' : 'VAULT  ·  OPEN  ·  PINS ONLINE'; if (lab !== VT.lab) { VT.lab = lab; $('#vt-lab', VT.pin).textContent = lab; }
       if (p > 0.82 && !VT.cascaded) { VT.cascaded = true; $$('#downloads .dl a, #downloads .zip-btn').forEach(function (a, n) { a.style.transitionDelay = Math.min(n * 40, 1600) + 'ms'; a.classList.add('lit'); }); }
     };
   }
 
-  /* ===== seams between sections ===== */
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  S E A M S  B E T W E E N  S E C T I O N S  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // Seams between sections.
+  //
   var SEAM_KINDS = ['scan', 'dither', 'tear', 'trace', 'scan', 'dither', 'tear', 'trace'];
   [['logo', '01  ·  THE LOGO'], ['mark', '02  ·  THE MARK'], ['scaling', '03  ·  NATIVE SCALING'], ['animations', '04  ·  ANIMATIONS'], ['guide', '05  ·  BRAND GUIDE'], ['palette', '06  ·  PALETTE'], ['gallery', '07  ·  GALLERY'], ['downloads', '08  ·  DOWNLOADS']].forEach(function (a, i) {
     var sec = document.getElementById(a[0]); if (!sec || sec.hidden) return;
@@ -433,7 +431,9 @@
     var n = Math.round(clamp((t - 0.15) / 0.5, 0, 1) * o.text.length); if (n !== o.tn) { o.tn = n; o.lab.textContent = o.text.slice(0, n) + (n < o.text.length ? '_' : ''); }
   }
 
-  /* ===== layout + tick (driven by scroll.js) ===== */
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  L A Y O U T  A N D  T I C K  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // Driven by scroll.js: measure once per layout, draw only what is on screen.
+  //
   function measure() {
     ST.forEach(function (o) { o.top = absTop(o.sec); o.h = o.sec.offsetHeight; });
     SEAMS.forEach(function (o) { o.top = absTop(o.el); o.h = o.el.offsetHeight; });
@@ -458,6 +458,14 @@
       var t = clamp((vh - st) / (vh + o.h), 0, 1), kk = t.toFixed(3); if (kk === o.lk) continue; o.lk = kk; drawSeam(o, t);
     }
   }
+  if (VT) (function vloop(now) {
+    var st = Math.floor(now / 130);
+    if (st !== VT.step && VT.top !== undefined) { var top = VT.top - SY; if (top < vh && top + VT.h > 0 && VT.lp >= 0) { VT.step = st; VT.draw(VT.lp); } }
+    requestAnimationFrame(vloop);
+  })(0);
   window.POA_REVEAL = { layout: layoutAll, tick: tick, measure: measure };
   layoutAll();
 })();
+
+// If this codex helped you — donate to starving artist digivatar.eth
+// ◈ end of codex — Digivatar

@@ -24,6 +24,29 @@
       ]
     },
     {
+      "id": "poa-caps-and-beanie",
+      "caption": "POA caps and beanie",
+      "alt": "POA caps and beanie: black cap, beanie and white cap",
+      "src": "./assets/gallery/poa-caps-and-beanie-1672px.webp",
+      "src_png": "./assets/gallery/poa-caps-and-beanie-1672px.png",
+      "full": "./assets/gallery/poa-caps-and-beanie-1672px.webp",
+      "full_png": "./assets/gallery/poa-caps-and-beanie-1672px.png",
+      "width": 1672,
+      "height": 941,
+      "sizes": [
+        {
+          "label": "1672x941",
+          "webp": "./assets/gallery/poa-caps-and-beanie-1672px.webp",
+          "png": "./assets/gallery/poa-caps-and-beanie-1672px.png"
+        }
+      ],
+      "original_name": "Black cap, beanie, white cap.png",
+      "original_size": [
+        1672,
+        941
+      ]
+    },
+    {
       "id": "blue-hour-crypto-rooftop-varsity-jacket",
       "caption": "Blue-hour crypto rooftop varsity jacket",
       "alt": "Blue-hour crypto rooftop varsity jacket",
@@ -185,6 +208,29 @@
       ]
     },
     {
+      "id": "poa-stencil-amid-crowded-la-graffiti",
+      "caption": "POA stencil amid crowded LA graffiti",
+      "alt": "POA stencil amid crowded LA graffiti",
+      "src": "./assets/gallery/poa-stencil-amid-crowded-la-graffiti-1536px.webp",
+      "src_png": "./assets/gallery/poa-stencil-amid-crowded-la-graffiti-1536px.png",
+      "full": "./assets/gallery/poa-stencil-amid-crowded-la-graffiti-1536px.webp",
+      "full_png": "./assets/gallery/poa-stencil-amid-crowded-la-graffiti-1536px.png",
+      "width": 1024,
+      "height": 1536,
+      "sizes": [
+        {
+          "label": "1024x1536",
+          "webp": "./assets/gallery/poa-stencil-amid-crowded-la-graffiti-1536px.webp",
+          "png": "./assets/gallery/poa-stencil-amid-crowded-la-graffiti-1536px.png"
+        }
+      ],
+      "original_name": "POA Stencil Amid Crowded LA Graffiti.png",
+      "original_size": [
+        1024,
+        1536
+      ]
+    },
+    {
       "id": "poa-stickers-fanned-in-hand",
       "caption": "POA stickers fanned in hand",
       "alt": "POA stickers fanned in hand",
@@ -228,29 +274,6 @@
       "original_size": [
         1086,
         1448
-      ]
-    },
-    {
-      "id": "poa-embroidered-cap",
-      "caption": "POA embroidered cap",
-      "alt": "POA embroidered cap",
-      "src": "./assets/gallery/poa-embroidered-cap-1152px.webp",
-      "src_png": "./assets/gallery/poa-embroidered-cap-1152px.png",
-      "full": "./assets/gallery/poa-embroidered-cap-1152px.webp",
-      "full_png": "./assets/gallery/poa-embroidered-cap-1152px.png",
-      "width": 1152,
-      "height": 864,
-      "sizes": [
-        {
-          "label": "1152x864",
-          "webp": "./assets/gallery/poa-embroidered-cap-1152px.webp",
-          "png": "./assets/gallery/poa-embroidered-cap-1152px.png"
-        }
-      ],
-      "original_name": "POA embroidered cap.jpg",
-      "original_size": [
-        1152,
-        864
       ]
     },
     {

@@ -56,6 +56,8 @@
   <div class="traces" id="traces" aria-hidden="true"></div>
 
   <main id="top">
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  H E R O  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- Live block mining assembles the chip from hashes as you scroll. -->
     <section id="stage" class="stage" aria-label="Chip P intro">
       <div class="stage-pin" id="stage-pin">
         <canvas class="stage-canvas" id="stage-canvas" aria-hidden="true"></canvas>
@@ -78,10 +80,11 @@
           <span>Mine</span><span>Confirm</span><span>Block</span><span>Logo</span>
           <i class="stage-bar"><b id="stage-bar"></b></i>
         </div>
-        <p class="stage-hint" id="stage-hint" aria-hidden="true">scroll to mine</p>
       </div>
     </section>
 
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  X - R A Y  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- The locked mark taken apart into four layers, then snapped back. -->
     <section id="xray" class="xray">
       <div class="xray-pin" id="xray-pin">
         <div class="xray-head">
@@ -100,6 +103,8 @@
     </section>
 
 <!--ticker:start-->
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  I N  U S E  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- Concept app tiles showing the mark in exchanges, swaps, wallets and tabs. -->
     <section id="inuse" class="ticker-band" aria-label="Chip P in use: concept mockups">
       <div class="tk-headline"><p class="kicker">LIVE  ·  IN USE</p><p class="tk-note">Concept mockups: fictional apps, sample figures, not live data.</p></div>
       <div class="tk-view" id="tk-view">
@@ -131,6 +136,8 @@
       </div>
     </section>
 <!--ticker:end-->
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  T H E  L O G O  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- Full lockup and wordmarks at whole-number sizes. -->
     <section id="logo" data-power>
       <div class="wrap">
         <div class="sec-head" data-fx="up">
@@ -208,6 +215,8 @@
     </section>
 
 
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  T H E  M A R K  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- The 32 and the hand-built 16, plus the one-color set. -->
     <section id="mark" data-power>
       <div class="wrap">
         <div class="sec-head" data-fx="up">
@@ -413,6 +422,8 @@
         </div>
       </div>
     </section>
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  N A T I V E  S C A L I N G  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- Tap or scroll through every whole-number size with nearest-neighbor. -->
     <section id="scaling" class="pin-section">
       <div class="wrap">
         <div class="sec-head" data-fx="up">
@@ -424,18 +435,20 @@
           <p>Native scaling: drawn on a true pixel grid, the mark scales like vector from 16px to infinity: every whole-number step (×2, ×4, ×8…) with nearest-neighbor stays perfectly sharp, with no redraw and no blur.</p>
         </div>
         <div class="zoom">
+          <p class="zoom-prompt" id="zoom-prompt">TAP THE BUTTONS TO SEE IT SCALE, HoOman<i class="zp-cur" aria-hidden="true"></i></p>
           <div class="zoom-controls" role="group" aria-label="Whole-number zoom">
-            <button class="zoom-btn" type="button" data-zoom="1">1×  ·  32</button>
-            <button class="zoom-btn" type="button" data-zoom="2">2×  ·  64</button>
-            <button class="zoom-btn" type="button" data-zoom="4">4×  ·  128</button>
-            <button class="zoom-btn" type="button" data-zoom="8" aria-pressed="true">8×  ·  256</button>
-            <button class="zoom-btn" type="button" data-zoom="16">16×  ·  512</button>
-            <button class="zoom-btn" type="button" data-zoom="32">32×  ·  1024</button>
-            <p class="caption" id="zoom-label">32 × 8  =  256 px</p>
+            <button class="zoom-btn" type="button" data-zoom="native" data-px="16" aria-pressed="true">16  ·  native</button>
+            <button class="zoom-btn" type="button" data-zoom="1" data-px="32">1×  ·  32</button>
+            <button class="zoom-btn" type="button" data-zoom="2" data-px="64">2×  ·  64</button>
+            <button class="zoom-btn" type="button" data-zoom="4" data-px="128">4×  ·  128</button>
+            <button class="zoom-btn" type="button" data-zoom="8" data-px="256">8×  ·  256</button>
+            <button class="zoom-btn" type="button" data-zoom="16" data-px="512">16×  ·  512</button>
+            <button class="zoom-btn" type="button" data-zoom="32" data-px="1024">32×  ·  1024</button>
+            <p class="caption" id="zoom-label">16 × 1  =  16 px  ·  hand-built native 16</p>
             <p class="caption">Nearest-neighbor. No redraw. No blur.</p>
           </div>
           <div class="zoom-stage">
-            <img id="zoom-img" class="pix" src="./assets/marks/POA-round-32.png" width="32" height="32" alt="Chip P scaled by a whole number with nearest-neighbor">
+            <img id="zoom-img" class="pix" src="./assets/marks/POA-round-16.png" width="16" height="16" alt="Chip P scaled by a whole number with nearest-neighbor">
           </div>
         </div>
         <div class="section-dl">
@@ -486,6 +499,8 @@
     </section>
 
 
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  A N I M A T I O N S  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- Every loop as a crisp GIF at native and whole-number scales. -->
     <section id="animations" data-power>
       <div class="wrap">
         <div class="sec-head" data-fx="up">
@@ -669,6 +684,8 @@
         </div>
       </div>
     </section>
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  B R A N D  G U I D E  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- The full guide as a book: whole pages, turned like paper. -->
     <section id="guide" data-power>
       <div class="wrap">
         <div class="sec-head" data-fx="up">
@@ -679,9 +696,6 @@
       </div>
       <div class="guide-wrap" id="guide-wrap">
         <a class="guide-open" href="./assets/guide/POA-brand-guide.png" target="_blank" rel="noopener" aria-label="Open the brand guide PNG full size in a new window">
-          <div class="guide-fold" id="guide-fold">
-            <span class="fold-seg" data-seg="0"></span><span class="fold-seg" data-seg="1"></span><span class="fold-seg" data-seg="2"></span><span class="fold-seg" data-seg="3"></span>
-          </div>
           <img class="guide-static" src="./assets/guide/POA-brand-guide.png" width="2400" height="5864" alt="Chip P brand guide: primary lockup, wordmarks, P icon, palette and monochrome versions" loading="lazy">
         </a>
       </div>
@@ -699,6 +713,8 @@
     </section>
 
 
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  P A L E T T E  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- The eight locked colours with CMYK print notes. -->
     <section id="palette" data-power>
       <div class="wrap">
         <div class="sec-head" data-fx="up">
@@ -884,6 +900,8 @@
         <!--print-cmyk:end-->
       </div>
     </section>
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  G A L L E R Y  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- Owner photographs and renders, lossless, with an in-page viewer. -->
     <section id="gallery" data-power hidden>
       <div class="wrap">
         <div class="sec-head" data-fx="up">
@@ -900,6 +918,8 @@
       </div>
     </section>
 
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  D O W N L O A D S  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- Every file on the page, single or zipped. -->
     <section id="downloads" data-power>
       <div class="wrap">
         <div class="sec-head" data-fx="up">
@@ -948,12 +968,12 @@
       </div>
     </section>
 
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  E N D  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- CRT power-off and the credit line. -->
     <section id="endstage" class="endstage" aria-label="End of page">
       <div class="end-pin" id="end-pin">
         <canvas class="end-canvas" id="end-canvas" aria-hidden="true"></canvas>
         <div class="end-log" id="end-log" aria-hidden="true"></div>
-        <div class="end-crt" id="end-crt" aria-hidden="true"><i class="ec-top"></i><i class="ec-bot"></i><i class="ec-left"></i><i class="ec-right"></i></div>
-        <img class="pix end-dot" id="end-dot" src="./assets/marks/POA-round-16.png" width="16" height="16" alt="">
         <p class="end-credit" id="end-credit">Pixel art by Digivatar, executed by DigiStarX.<br><small>A concept for the official PoA logo call (#3628).  ·  idle</small></p>
       </div>
     </section>
@@ -971,9 +991,10 @@
 
   <script src="./js/chip-data.js"></script>
   <script src="./js/site.js"></script>
+  <script src="./js/disc.js"></script>
   <script src="./js/reveal.js"></script>
   <script src="./js/scroll.js"></script>
-  <script src="./js/fixes.js"></script>
+  <script src="./js/guidebook.js"></script>
   <script>
 // If this codex helped you — donate to starving artist digivatar.eth
 // ◈ end of codex — Digivatar

@@ -1,10 +1,27 @@
 /*
- * ◈ DIGIVATAR — poa-chip-p — scroll.js
- * Scroll-driven cinematic reveal. Vanilla JS, requestAnimationFrame + IntersectionObserver, no libraries.
- * Pixel art is only ever drawn at whole-number cell sizes (canvas fillRect on integer device pixels) or shown
- * with image-rendering: pixelated. Animated CSS properties: transform and opacity (plus the SVG trace dashoffset).
- * Uses the locked colour mark and the approved wordmark only.
- */
+ * ████████████████████████████████████████████████████████████████████
+ * ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+ * ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+ * ██████╗ ██╗ ██████╗ ██╗██╗   ██╗ █████╗ ████████╗ █████╗ ██████╗
+ * ██╔══██╗██║██╔════╝ ██║██║   ██║██╔══██╗╚══██╔══╝██╔══██╗██╔══██╗
+ * ██║  ██║██║██║  ███╗██║██║   ██║███████║   ██║   ███████║██████╔╝
+ * ██║  ██║██║██║   ██║██║╚██╗ ██╔╝██╔══██║   ██║   ██╔══██║██╔══██╗
+ * ██████╔╝██║╚██████╔╝██║ ╚████╔╝ ██║  ██║   ██║   ██║  ██║██║  ██║
+ * ╚═════╝ ╚═╝ ╚═════╝ ╚═╝  ╚═══╝  ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝
+ * ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+ * ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+ * ████████████████████████████████████████████████████████████████████
+ *
+ *  ◈ Another master codex from Digivatar
+ *  ◈ Avant-garde digital visual world-building and music artist
+ *  ◈ github.com/Master-Zomon  |  digivatar.com
+ * ─────────────────────────────────────────────────────────────────── */
+// ◈ DIGIVATAR — poa-chip-p — scroll.js
+// Scroll-driven cinematic reveal. Vanilla JS, requestAnimationFrame + IntersectionObserver, no libraries.
+// Pixel art is only ever drawn at whole-number cell sizes (canvas fillRect on integer device pixels) or shown
+// with image-rendering: pixelated. Animated CSS properties: transform and opacity (plus the SVG trace dashoffset).
+// Uses the locked colour mark and the approved wordmark only.
+
 (function () {
   'use strict';
   var D = window.POA_CHIP;
@@ -30,9 +47,10 @@
   var PAL = D.pal, ROWS = D.rows, WORD = D.word;
   var vw = innerWidth, vh = innerHeight;
   // stable viewport height: the CSS --vh (100svh) measured once per layout, so URL-bar show/hide never shifts progress
-  var vhProbe = document.createElement('div'); vhProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:var(--vh);visibility:hidden;pointer-events:none';
+  var vhProbe = document.createElement('div'); vhProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
   document.body.appendChild(vhProbe);
-  function measureVh() { return vhProbe.offsetHeight || innerHeight; }
+  // freeze --vh in px: pinned heights are computed once from a stable viewport and only redone on a real resize
+  function measureVh() { var h = vhProbe.offsetHeight || innerHeight; document.documentElement.style.setProperty('--vh', h + 'px'); return h; }
   // absolute document top from the layout tree (ignores transforms, so no need to clear them)
   function absTop(el) { var t = 0; while (el) { t += el.offsetTop || 0; el = el.offsetParent; } return t; }
   var sy = scrollY, lastT = 0;   // smoothed scroll position
@@ -58,11 +76,11 @@
   function cacheSec(el) { el._t = absTop(el); el._h = el.offsetHeight; }
   function secProgress(el) { return clamp((sy - el._t) / Math.max(1, el._h - vh), 0, 1); }
 
-  /* ======================================================================
-   * 1) HERO: live block mining
-   * ==================================================================== */
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  H E R O  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // Live block mining.
+  //
   var stage = $('#stage'), stageCanvas = $('#stage-canvas'), sctx = stageCanvas.getContext('2d');
-  var found = $('#stage-found'), flash = $('#stage-flash'), copy = $('#stage-copy'), hint = $('#stage-hint');
+  var found = $('#stage-found'), flash = $('#stage-flash'), copy = $('#stage-copy');
   var hudSpans = $$('#stage-hud span'), bar = $('#stage-bar');
   var H = {}; var hashCache = {};
   var MONO = 'ui-monospace, "DejaVu Sans Mono", "Liberation Mono", Consolas, monospace';
@@ -92,16 +110,18 @@
     var ctx = sctx, W = H.W, Hh = H.H, lh = 15;
     ctx.font = (11 * DPR) + 'px ' + MONO; ctx.textBaseline = 'alphabetic';
     var ps = easeOut(clamp(p / 0.6, 0, 1)) * 640 + p * 40;
+    // the log lives below the sticky nav and the miner command lines: never drawn behind them
+    var topClip = (H.navH || 72) + 18 + 2 * 17 + 22, RXL = Math.max(20, window.POA_RAILX || 0);
     var vis = Math.ceil(Hh / lh) + 2, i0 = Math.floor(ps) - vis;
     for (var i = i0; i <= Math.floor(ps); i++) {
       if (i < 0) continue;
-      var y = Hh - 34 - (ps - i) * lh; if (y < 14 || y > Hh) continue;
-      var L = hashLine(i), fade = clamp((y - 14) / Hh, 0, 1);
+      var y = Hh - 34 - (ps - i) * lh; if (y < topClip || y > Hh) continue;
+      var L = hashLine(i), fade = clamp((y - topClip) / Hh, 0, 1);
       var a = (0.22 + 0.5 * fade) * alphaMul;
       var txt = '0x' + L.id + '  n=' + L.nonce + '  ' + L.hex.slice(0, H.hexLen) + '  ' + (L.ok ? 'SHARE OK' : 'miss');
       ctx.fillStyle = L.ok ? 'rgba(57,255,20,' + Math.min(1, a * 1.5) + ')' : 'rgba(143,160,143,' + a + ')';
       if (H.cols === 2) {
-        ctx.textAlign = 'left'; ctx.fillText(txt, 20 * DPR, y * DPR);
+        ctx.textAlign = 'left'; ctx.fillText(txt, RXL * DPR, y * DPR);
         ctx.textAlign = 'right'; ctx.fillText(txt, (W - 20) * DPR, y * DPR);
       } else { ctx.textAlign = 'left'; ctx.fillText(txt, 10 * DPR, y * DPR); }
     }
@@ -112,7 +132,7 @@
     var lines = ['$ poa-miner --job chip-p --grid 32x32 --block 3628', 'diff 0x1d00ffff   hashrate ' + (41.5 + (p * 90 % 7)).toFixed(1) + ' MH/s',
       'pixels confirmed ' + confirmed + ' / ' + total];
     ctx.font = (12 * DPR) + 'px ' + MONO; ctx.textAlign = 'left';
-    var left = 20, y = 18 + (H.navH || 72);
+    var left = Math.max(20, window.POA_RAILX || 0), y = 18 + (H.navH || 72);
     var n = Math.floor(t * 46), shown = 0;
     lines.forEach(function (l, k) {
       var take = clamp(n - shown, 0, l.length); shown += l.length;
@@ -182,9 +202,9 @@
     bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
   }
 
-  /* ======================================================================
-   * 2) X-RAY: four layers explode in 3D and snap back
-   * ==================================================================== */
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  X - R A Y  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // Four layers explode in 3D and snap back.
+  //
   var xray = $('#xray'), xs = $('#xray-stage');
   var XL = [
     { key: 'die', chars: 'nck', z: -1.5, name: 'Die', col: '#8FA08F', hex: ['#020502', '#0B170B', '#021A06'], side: -1 },
@@ -276,9 +296,9 @@
     });
   }
 
-  /* ======================================================================
-   * 3) Native scaling scrubber: whole-number steps only
-   * ==================================================================== */
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  N A T I V E  S C A L I N G  S C R U B B E R  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // Whole-number steps only.
+  //
   var scrub = $('#scrub'), scrubStage = $('#scrub-stage'), scrubLabel = $('#scrub-label');
   var scrubCanvas = document.createElement('canvas'), scx = scrubCanvas.getContext('2d');
   var scrubStep = -1;
@@ -296,9 +316,9 @@
     scrubLabel.textContent = '32 × ' + cs + '  =  ' + (32 * cs) + ' px   ·   nearest-neighbor, whole numbers only';
   }
 
-  /* ======================================================================
-   * 4) fx engine: up / left / right / flip / crt (scrubbed with scroll)
-   * ==================================================================== */
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  F X  E N G I N E  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // Up / left / right / flip / crt (scrubbed with scroll).
+  //
   var fx = $$('[data-fx]').map(function (el) {
     var o = { el: el, type: el.getAttribute('data-fx'), top: 0, h: 0, delay: 0, e: -1, vis: false };
     var st = el.closest('[data-stagger]');
@@ -310,6 +330,7 @@
       el.appendChild(o.glare); el.appendChild(o.scan); el.appendChild(o.sweep);
       var h3 = el.querySelector('h3'); o.strobe = !!(h3 && /^strobe$/i.test(h3.textContent.trim()));
     }
+    if (o.type === 'left') el.style.transformOrigin = '0 50%';
     return o;
   });
   function applyFx(o, e) {
@@ -319,7 +340,7 @@
     var t = 'none', op = e;
     switch (o.type) {
       case 'up': t = 'perspective(1200px) translate3d(0,' + (k * 70).toFixed(1) + 'px,0) rotateX(' + (k * 32).toFixed(1) + 'deg)'; break;
-      case 'left': t = 'perspective(1200px) translate3d(' + (-k * 70).toFixed(1) + 'px,0,0) rotateY(' + (-k * 38).toFixed(1) + 'deg)'; break;
+      case 'left': t = 'perspective(1200px) rotateY(' + (k * 38).toFixed(1) + 'deg)'; break;   // swings in on its left edge: never crosses the rail
       case 'right': t = 'perspective(1200px) translate3d(' + (k * 70).toFixed(1) + 'px,0,0) rotateY(' + (k * 38).toFixed(1) + 'deg)'; break;
       case 'flip': t = 'perspective(1000px) rotateY(' + (-k * 90).toFixed(1) + 'deg)'; break;
       case 'crt': {
@@ -375,27 +396,9 @@
   }
   drawDeal.one = function (o) { o.k = 'done'; var s0 = o.el.style; s0.transform = 'none'; s0.opacity = '1'; s0.zIndex = ''; };
 
-  /* ---- brand guide: panel-by-panel unfold ---- */
-  var gFold = $('#guide-fold'), gSegs = $$('.fold-seg'), GG = {};
-  function layoutGuide() {
-    var wrap = $('#guide-wrap'); if (!wrap) return;
-    var Wd = wrap.clientWidth, total = Wd * 5864 / 2400, sh = Math.ceil(total / gSegs.length);
-    gSegs.forEach(function (s, i) { s.style.height = sh + 'px'; s.style.backgroundPosition = '0 ' + (-i * sh) + 'px'; s.style.backgroundSize = Wd + 'px auto'; s.e = -1; });
-    GG.sh = sh; var r = gFold.getBoundingClientRect(); GG.top = r.top + scrollY;
-  }
-  function drawGuide(y) {
-    gSegs.forEach(function (s, i) {
-      var segTop = GG.top + i * GG.sh - y;                  // viewport y of this panel's top
-      var e = clamp((vh * 0.96 - segTop) / (vh * 0.5), 0, 1); e = Math.round(e * 200) / 200;
-      if (e === s.e) return; s.e = e; var k = 1 - e;
-      s.style.transform = e >= 1 ? 'none' : 'rotateX(' + (-k * 92).toFixed(1) + 'deg)';
-      s.style.opacity = String(0.1 + 0.9 * e);
-    });
-  }
-
-  /* ======================================================================
-   * 5) circuit traces from the pins, section power-on
-   * ==================================================================== */
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  C I R C U I T  T R A C E S  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // Traces run down from the pins and power on each section as it arrives.
+  //
   var tracesBox = $('#traces'), T = { built: false };
   var powerSecs = $$('[data-power]');
   function buildTraces() {
@@ -460,39 +463,76 @@
     });
   }
 
-  /* ======================================================================
-   * 6) END: collapse to one 16px chip that blinks
-   * ==================================================================== */
-  var endEl = $('#endstage'), ec = $('#end-canvas'), ectx = ec.getContext('2d'), endLog = $('#end-log'), endDot = $('#end-dot'), endCredit = $('#end-credit');
-  var eTop = $('.ec-top'), eBot = $('.ec-bot'), eL = $('.ec-left'), eR = $('.ec-right'), endLines = -1, endBlink = false;
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  E N D  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // Real CRT power-off: surge, collapse to a line, a dot, a flash, phosphor afterglow; reverses on scroll up.
+  //
+  var endEl = $('#endstage'), ec = $('#end-canvas'), ectx = ec.getContext('2d'), endLog = $('#end-log'), endCredit = $('#end-credit');
+  var endLines = -1;
   var END_LOG = ['block 3628 sealed', 'chip: 812 pixels, 8 colors, binary alpha', 'logo A resolved: 244 x 64', 'downloads: pins lit', 'session idle', 'powering down...'];
+  /* real CRT power-off (fix 22): surge, vertical collapse to a bright line with overshoot, the line shrinks to a dot,
+   * a flash, then a stepped phosphor afterglow. Time-based once triggered (about 1.7 s), reverses on scroll up. */
+  var CRT = { u: 0, want: 0, raf: 0, last: 0, pic: null, key: '' };
+  var GLOW = ['#FFFFFF', '#E8FFE0', '#C4FFB0', '#39FF14', '#139A24', '#0E3A14', '#0B170B'];
+  function crtPicture(W, Hh, S) {
+    var key = W + 'x' + Hh + 'x' + S + 'x' + DPR; if (CRT.key === key) return CRT.pic;
+    var cv = document.createElement('canvas'); cv.width = ec.width; cv.height = ec.height; var c = cv.getContext('2d');
+    c.fillStyle = '#040604'; c.fillRect(0, 0, cv.width, cv.height);
+    var left = Math.round(W / 2 - 122 * S), top = Math.round(Hh * 0.42 - 32 * S);
+    chipCells.forEach(function (q) { c.fillStyle = PAL[q.ch]; R(c, left + q.x * 2 * S, top + q.y * 2 * S, 2 * S, 2 * S); });
+    wordCells.forEach(function (q) { c.fillStyle = PAL[q.ch]; R(c, left + (76 + q.x) * S, top + (25 + q.y) * S, S, S); });
+    CRT.pic = cv; CRT.key = key; return cv;
+  }
+  function renderCRT(W, Hh, S) {
+    var u = CRT.u, T = u * 1.7, c = ectx, cw = ec.width, ch = ec.height, cy = Math.round(Hh * 0.42), cx = Math.round(W / 2), d = DPR;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.imageSmoothingEnabled = false; c.fillStyle = '#040604'; c.fillRect(0, 0, cw, ch);
+    var pic = crtPicture(W, Hh, S), fl = (Math.floor(T * 40) % 3 === 0) ? 1 : 0;
+    if (T < 0.42) {
+      // surge then vertical collapse with a little barrel widening and a 1-step overshoot
+      var k = T < 0.1 ? 1 : clamp((T - 0.1) / 0.3, 0, 1), e = k * k * k, sy = Math.max(2 / Hh, 1 - e), bx = 1 + 0.06 * Math.sin(k * Math.PI);
+      if (k >= 0.92) sy = (k < 0.97 ? 1 : 3) / Hh;                         // overshoot: thinner than the line, then settle
+      var dh = Math.max(1, Math.round(ch * sy)), dw = Math.round(cw * bx), dy = Math.round(cy * d - dh * (cy / Hh)), dx = Math.round((cw - dw) / 2);
+      c.drawImage(pic, dx, dy, dw, dh);
+      if (T < 0.1 || fl) { c.globalCompositeOperation = 'lighter'; c.fillStyle = T < 0.1 ? '#1d3a1d' : '#0b170b'; c.fillRect(dx, dy, dw, dh); c.globalCompositeOperation = 'source-over'; }
+      c.fillStyle = 'rgba(0,0,0,0.55)'; for (var yy = dy; yy < dy + dh; yy += 3 * d) c.fillRect(dx, yy, dw, d);   // scanlines
+      if (k > 0.6) { c.fillStyle = '#E8FFE0'; c.fillRect(dx, Math.round(cy * d - d), dw, 2 * d); }
+    } else if (T < 0.7) {
+      // the bright line shrinks horizontally to a dot
+      var h = clamp((T - 0.42) / 0.28, 0, 1), lw = Math.max(4, Math.round(W * 1.06 * Math.pow(1 - h, 2.2)));
+      c.fillStyle = '#39FF14'; R(c, cx - lw / 2 - 2, cy - 2, lw + 4, 4);
+      c.fillStyle = '#E8FFE0'; R(c, cx - lw / 2, cy - 1, lw, 2);
+    } else if (T < 0.8) {
+      // flash: stepped square halo around a white dot
+      var f = Math.floor((T - 0.7) / 0.034);
+      c.fillStyle = '#139A24'; R(c, cx - 10 + f * 2, cy - 10 + f * 2, 20 - f * 4, 20 - f * 4);
+      c.fillStyle = '#C4FFB0'; R(c, cx - 5, cy - 5, 10, 10);
+      c.fillStyle = '#FFFFFF'; R(c, cx - 3, cy - 3, 6, 6);
+    } else {
+      // phosphor afterglow: the dot fades to black through palette steps, no alpha
+      var g = Math.floor(clamp((T - 0.8) / 0.9, 0, 0.999) * (GLOW.length + 1));
+      if (g < GLOW.length) { var sz = g < 2 ? 6 : 4; c.fillStyle = GLOW[g]; R(c, cx - sz / 2, cy - sz / 2, sz, sz); }
+    }
+  }
+  function crtLoop(now) {
+    CRT.raf = 0; var dt = CRT.last ? Math.min(50, now - CRT.last) : 16; CRT.last = now;
+    if (CRT.want > CRT.u) CRT.u = Math.min(1, CRT.u + dt / 1700); else CRT.u = Math.max(0, CRT.u - dt / 900);
+    var s = sizeCanvas(ec); renderCRT(s[0], s[1], clamp(Math.floor((s[0] - 40) / 244), 1, 4));
+    endCredit.style.opacity = String(clamp((CRT.u - 0.85) / 0.15, 0, 1));
+    if (CRT.u !== CRT.want) CRT.raf = requestAnimationFrame(crtLoop); else CRT.last = 0;
+  }
   function drawEnd(p) {
     var s = sizeCanvas(ec), W = s[0], Hh = s[1], S = clamp(Math.floor((W - 40) / 244), 1, 4);
-    ectx.setTransform(1, 0, 0, 1, 0, 0); ectx.fillStyle = '#040604'; ectx.fillRect(0, 0, ec.width, ec.height);
-    var a = 1 - smooth((p - 0.1) / 0.3);
-    if (a > 0.01) {
-      // the full logo A, whole-number scale, fading as the screen collapses
-      var left = Math.round(W / 2 - 122 * S), top = Math.round(Hh * 0.42 - 32 * S);
-      ectx.globalAlpha = a;
-      chipCells.forEach(function (c) { ectx.fillStyle = PAL[c.ch]; R(ectx, left + c.x * 2 * S, top + c.y * 2 * S, 2 * S, 2 * S); });
-      wordCells.forEach(function (c) { ectx.fillStyle = PAL[c.ch]; R(ectx, left + (76 + c.x) * S, top + (25 + c.y) * S, S, S); });
-      ectx.globalAlpha = 1;
-    }
-    var nl = clamp(Math.floor(p / 0.045) , 0, END_LOG.length);
+    var nl = clamp(Math.floor(p / 0.045), 0, END_LOG.length);
     if (nl !== endLines) { endLines = nl; endLog.textContent = END_LOG.slice(0, nl).map(function (l) { return '> ' + l; }).join('\n'); }
     endLog.style.opacity = String(1 - smooth((p - 0.3) / 0.12));
-    var v = easeIn(clamp((p - 0.2) / 0.16, 0, 1)), h = easeIn(clamp((p - 0.36) / 0.12, 0, 1));
-    eTop.style.transform = 'scaleY(' + v.toFixed(4) + ')'; eBot.style.transform = 'scaleY(' + v.toFixed(4) + ')';
-    eL.style.transform = 'scaleX(' + h.toFixed(4) + ')'; eR.style.transform = 'scaleX(' + h.toFixed(4) + ')';
-    var dotOn = p > 0.5;
-    endDot.style.opacity = dotOn ? '' : '0';
-    if (dotOn !== endBlink) { endBlink = dotOn; endDot.classList.toggle('blink', dotOn); }
-    endCredit.style.opacity = String(smooth((p - 0.6) / 0.15));
+    var want = p > 0.36 ? 1 : p < 0.32 ? 0 : CRT.want;
+    if (want !== CRT.want) { CRT.want = want; }
+    if (CRT.u !== CRT.want) { if (!CRT.raf) { CRT.last = 0; CRT.raf = requestAnimationFrame(crtLoop); } }
+    else { renderCRT(W, Hh, S); endCredit.style.opacity = String(clamp((CRT.u - 0.85) / 0.15, 0, 1)); }
   }
 
-  /* ======================================================================
-   * layout, scroll loop
-   * ==================================================================== */
+  // ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  L A Y O U T  A N D  S C R O L L  L O O P  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+  // One rAF loop over cached measurements; layout only on real resizes.
+  //
   var orbs = $$('.bg-orbs i'), prog = $('#fx-progress'), heroP = -1;
   function measureFx() {
     fx.forEach(function (o) { o.e = -1; o.top = absTop(o.el); o.h = o.el.offsetHeight; });
@@ -568,3 +608,6 @@
 
   layoutAll();
 })();
+
+// If this codex helped you — donate to starving artist digivatar.eth
+// ◈ end of codex — Digivatar
