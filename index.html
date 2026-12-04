@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>POA LOGO - CHIP P</title>
-  <meta name="robots" content="noindex">
   <meta name="description" content="Chip P is a native pixel-art coin mark for PoA: a hard-edged chip die, pins, and a block P in a neon rim. Pixel art by Digivatar, executed by DigiStarX.">
   <link rel="icon" type="image/png" sizes="16x16" href="./assets/marks/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/marks/favicon-32.png">
+  <script>(function(d){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;d.className=d.className.replace('no-js','js'+(r?'':' js-motion'));})(document.documentElement);</script>
   <link rel="stylesheet" href="./css/site.css">
 </head>
 <body>
@@ -35,47 +35,196 @@
 
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top">
-        <img class="pix" src="./assets/marks/POA-round-16.png" width="16" height="16" alt="">
-        CHIP P
+      <a class="brand" href="#top" aria-label="PoA Chip P, back to top">
+        <img class="pix nav-logo" src="./assets/logo/POA-logo-lockup-a.png" width="244" height="64" alt="PoA Chip P logo">
       </a>
       <nav class="nav-links" aria-label="Sections">
+        <a href="#logo">Logo</a>
         <a href="#mark">The Mark</a>
-        <a href="#scaling">Native Scaling</a>
+        <a href="#scaling">Scaling</a>
         <a href="#animations">Animations</a>
-        <a href="#gallery" hidden>Gallery</a>
+        <a href="#guide">Guide</a>
         <a href="#palette">Palette</a>
+        <a href="#gallery" hidden>Gallery</a>
         <a href="#downloads">Downloads</a>
       </nav>
     </div>
   </header>
+  <div class="fx-progress" id="fx-progress" aria-hidden="true"></div>
+  <div class="bg-orbs" aria-hidden="true"><i data-depth="-0.18"></i><i data-depth="0.12"></i></div>
+  <div class="traces" id="traces" aria-hidden="true"></div>
 
   <main id="top">
-    <div class="wrap hero">
-      <div class="hero-coin">
-        <img class="pix" src="./assets/anim/coin-flip.gif" width="32" height="32" alt="Animated Chip P coin flipping on a 32 pixel grid">
-      </div>
-      <div>
-        <p class="kicker">PoA  ·  logo concept  ·  contest #3628</p>
-        <h1>POA LOGO - CHIP P</h1>
-        <p class="lede">A native pixel-art coin: a chip die, three pins a side, and a block P, locked in a one-pixel neon rim. Built to sit next to other round ticker icons — at 16, at 32, and at every whole-number scale after that.</p>
-        <p class="credit">Pixel art by <strong>Digivatar</strong>, executed by <strong>DigiStarX</strong>.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#animations">See it move</a>
-          <a class="btn ghost" href="#downloads">Download the mark</a>
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  H E R O  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- Live block mining assembles the chip from hashes as you scroll. -->
+    <section id="stage" class="stage" aria-label="Chip P intro">
+      <div class="stage-pin" id="stage-pin">
+        <canvas class="stage-canvas" id="stage-canvas" aria-hidden="true"></canvas>
+        <div class="stage-static" id="stage-static">
+          <img class="pix lk-hero" src="./assets/logo/POA-logo-lockup-a.png" width="244" height="64" alt="PoA Chip P full logo: the chip beside the PROOF OF AGENT wordmark">
+        </div>
+        <div class="stage-flash" id="stage-flash" aria-hidden="true"></div>
+        <div class="stage-found" id="stage-found" aria-hidden="true"><b>BLOCK FOUND</b><small>#3628  ·  812 / 812 pixels confirmed  ·  nonce 0x0001b7c4</small></div>
+        <div class="stage-copy" id="stage-copy">
+          <p class="kicker">PoA  ·  logo concept  ·  contest #3628</p>
+          <h1>POA LOGO - CHIP P</h1>
+          <p class="lede">A native pixel-art coin: a chip die, three pins a side, and a block P, locked in a one-pixel neon rim. Built to sit next to other round ticker icons — at 16, at 32, and at every whole-number scale after that.</p>
+          <p class="credit">Pixel art by <strong>Digivatar</strong>, executed by <strong>DigiStarX</strong>.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#animations">See it move</a>
+            <a class="btn ghost" href="#downloads">Download the logo</a>
+          </div>
+        </div>
+        <div class="stage-hud" id="stage-hud" aria-hidden="true">
+          <span>Mine</span><span>Confirm</span><span>Block</span><span>Logo</span>
+          <i class="stage-bar"><b id="stage-bar"></b></i>
         </div>
       </div>
-    </div>
+    </section>
 
-    <section id="mark">
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  X - R A Y  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- The locked mark taken apart into four layers, then snapped back. -->
+    <section id="xray" class="xray">
+      <div class="xray-pin" id="xray-pin">
+        <div class="xray-head">
+          <p class="kicker">Chip X-ray</p>
+          <h2>Four layers, one chip</h2>
+          <p>Rim, pins, die and P: the locked mark taken apart, with the exact palette on every layer, and snapped back together.</p>
+        </div>
+        <div class="xray-static">
+          <figure><img class="pix" src="./assets/xray/layer-rim.png" width="32" height="32" alt="Rim layer"><figcaption>Rim  <code>#FF2BB0</code></figcaption></figure>
+          <figure><img class="pix" src="./assets/xray/layer-pins.png" width="32" height="32" alt="Pins layer"><figcaption>Pins  <code>#9C1C78</code></figcaption></figure>
+          <figure><img class="pix" src="./assets/xray/layer-die.png" width="32" height="32" alt="Die layer"><figcaption>Die  <code>#020502 #0B170B #021A06</code></figcaption></figure>
+          <figure><img class="pix" src="./assets/xray/layer-p.png" width="32" height="32" alt="P layer"><figcaption>P  <code>#39FF14 #C4FFB0 #139A24</code></figcaption></figure>
+        </div>
+        <div class="xray-stage" id="xray-stage" aria-hidden="true"></div>
+      </div>
+    </section>
+
+<!--ticker:start-->
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  I N  U S E  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- Concept app tiles showing the mark in exchanges, swaps, wallets and tabs. -->
+    <section id="inuse" class="ticker-band" aria-label="Chip P in use: concept mockups">
+      <div class="tk-headline"><p class="kicker">LIVE  ·  IN USE</p><p class="tk-note">Concept mockups: fictional apps, sample figures, not live data.</p></div>
+      <div class="tk-view" id="tk-view">
+        <div class="tk-track" id="tk-track">
+          <figure class="tk-tile"><figcaption>Exchange ticker  ·  mockup</figcaption><div class="tk-head"><b>AETHER DESK</b><span>SPOT · SAMPLE</span></div>
+<div class="tk-row"><img class="pix" src="./assets/marks/POA-round-32.png" width="32" height="32" alt=""><span>POA · Chip P</span><span>1.0000</span><span class="up">+0.00</span></div>
+<div class="tk-row"><i></i><span>AEON</span><span>0.4120</span><span class="up">+1.20</span></div>
+<div class="tk-row"><i></i><span>LUM</span><span>2.1800</span><span class="dn">−0.40</span></div></figure>
+          <figure class="tk-tile"><figcaption>Swap  ·  mockup</figcaption><div class="tk-head"><b>NEBULA SWAP</b><span>SWAP · SAMPLE</span></div>
+<div class="tk-swap"><small>You pay</small><div class="tk-row"><i></i><span>AEON</span><span>1.00</span></div></div>
+<div class="tk-arrow">↓</div>
+<div class="tk-swap"><small>You receive</small><div class="tk-row"><img class="pix" src="./assets/marks/POA-round-32.png" width="32" height="32" alt=""><span>POA</span><span>250.00</span></div></div></figure>
+          <figure class="tk-tile"><figcaption>Wallet token list  ·  mockup</figcaption><div class="tk-head"><b>LUMEN WALLET</b><span>ASSETS</span></div>
+<div class="tk-row"><img class="pix" src="./assets/marks/POA-round-32.png" width="32" height="32" alt=""><span>PoA</span><span>250.00</span></div>
+<div class="tk-row"><i></i><span>AEON</span><span>12.50</span></div>
+<div class="tk-row"><i></i><span>LUM</span><span>3.00</span></div></figure>
+          <figure class="tk-tile"><figcaption>DEX pool  ·  mockup</figcaption><div class="tk-head"><b>ORBIT DEX</b><span>POOL · SAMPLE</span></div>
+<div class="tk-pair"><img class="pix" src="./assets/marks/POA-round-32.png" width="32" height="32" alt=""><i></i><span>POA / AEON</span></div>
+<div class="tk-row"><span>Liquidity</span><span>sample</span></div>
+<div class="tk-row"><span>Fee tier</span><span>0.30%</span></div></figure>
+          <figure class="tk-tile"><figcaption>Block explorer  ·  mockup</figcaption><div class="tk-head"><b>CHAINLENS</b><span>TOKEN</span></div>
+<div class="tk-explorer"><img class="pix" src="./assets/marks/POA-round-32.png" width="64" height="64" alt=""><div><b>PoA</b><small>Chip P · 32 × 2 = 64 px</small><small>0x…3628 · sample</small></div></div></figure>
+          <figure class="tk-tile"><figcaption>Favicon · browser tab  ·  mockup</figcaption><div class="tk-browser"><div class="tk-bar"><span class="tk-dots"><i></i><i></i><i></i></span><span class="tk-tab"><img class="pix" src="./assets/marks/favicon-16.png" width="16" height="16" alt="">Chip P · PoA</span></div>
+<p class="tk-url">https://example.invalid/chip-p</p></div></figure>
+          <figure class="tk-tile"><figcaption>Mobile app icon  ·  mockup</figcaption><div class="tk-phone"><div class="tk-notch"></div><img class="pix" src="./assets/marks/POA-round-32.png" width="64" height="64" alt=""><span>PoA</span></div></figure>
+          <figure class="tk-tile"><figcaption>Coin list · light  ·  mockup</figcaption><div class="tk-light"><div class="tk-row"><img class="pix" src="./assets/marks/POA-round-32.png" width="32" height="32" alt=""><span>POA</span><span>PoA</span></div><div class="tk-row"><i></i><span>AEON</span><span>Aeon</span></div></div></figure>
+          <figure class="tk-tile"><figcaption>Social avatar  ·  mockup</figcaption><div class="tk-social"><img class="pix" src="./assets/marks/POA-round-32.png" width="64" height="64" alt=""><div><b>Chip P</b><small>@chip-p · a PoA mark as an avatar</small></div></div></figure>
+        </div>
+      </div>
+    </section>
+<!--ticker:end-->
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  T H E  L O G O  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- Full lockup and wordmarks at whole-number sizes. -->
+    <section id="logo" data-power>
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head" data-fx="up">
           <p class="kicker">01</p>
+          <h2>The Logo</h2>
+          <p>The full logo pairs the chip at ×2 with the PROOF OF AGENT wordmark at ×1: 244×64 native. The wordmark is cut in the same style as the chip P: flat face, lit top edge, darker extrusion, open counters. Scaled only by whole numbers.</p>
+        </div>
+        <div class="plate dark logo-plate" data-fx="up">
+          <img class="pix lk" src="./assets/logo/POA-logo-lockup-a.png" width="244" height="64" alt="PoA Chip P full logo: the chip beside the PROOF OF AGENT wordmark">
+          <p class="caption">Full logo A  ·  native 244 × 64  ·  shown at the largest whole-number scale that fits</p>
+        </div>
+        <div class="logo-pair">
+          <div class="plate light logo-plate" data-fx="left">
+            <img class="pix lk2" src="./assets/logo/POA-logo-lockup-a.png" width="244" height="64" alt="Full logo A on a light background">
+            <p class="caption">On #FFFFFF</p>
+          </div>
+          <div class="plate dark logo-plate" data-fx="right">
+            <img class="pix lk2" src="./assets/logo/POA-logo-lockup-a.png" width="244" height="64" alt="Full logo A on a dark background">
+            <p class="caption">On #111111</p>
+          </div>
+        </div>
+        <div class="sec-sub" data-fx="up"><h3>Wordmark</h3><p>PROOF OF AGENT alone, one-line and stacked.</p></div>
+        <div class="wm-grid">
+          <div class="plate dark logo-plate" data-fx="left"><img class="pix wm1" src="./assets/logo/POA-wordmark-oneline.png" width="168" height="14" alt="PROOF OF AGENT wordmark, one line"><p class="caption">One-line  ·  168 × 14 native</p></div>
+          <div class="plate dark logo-plate" data-fx="right"><img class="pix wm2" src="./assets/logo/POA-wordmark-stacked.png" width="66" height="46" alt="PROOF OF AGENT wordmark, stacked on three lines"><p class="caption">Stacked  ·  66 × 46 native</p></div>
+          <div class="plate light logo-plate" data-fx="left"><img class="pix wm1" src="./assets/logo/POA-wordmark-oneline.png" width="168" height="14" alt="PROOF OF AGENT wordmark, one line, on a light background"><p class="caption">One-line on #FFFFFF</p></div>
+          <div class="plate light logo-plate" data-fx="right"><img class="pix wm2" src="./assets/logo/POA-wordmark-stacked.png" width="66" height="46" alt="PROOF OF AGENT wordmark, stacked, on a light background"><p class="caption">Stacked on #FFFFFF</p></div>
+        </div>
+        <div class="section-dl">
+          <h3>Downloads</h3>
+          <a class="zip-btn" href="./assets/downloads/POA-chip-p-logo-lockup.zip" target="_blank" rel="noopener">Full logo A  ·  zip</a>
+          <a class="zip-btn" href="./assets/downloads/POA-chip-p-wordmark.zip" target="_blank" rel="noopener">Wordmarks  ·  zip</a>
+          <p class="dl-sub">Full logo A  ·  244 × 64</p>
+          <div class="dl">
+            <a href="./assets/logo/POA-logo-lockup-a.png" target="_blank" rel="noopener">POA-logo-lockup-a.png <small>Native 244×64 PNG</small></a>
+            <a href="./assets/logo/POA-logo-lockup-a.svg" target="_blank" rel="noopener">POA-logo-lockup-a.svg <small>Native 244×64 SVG</small></a>
+            <a href="./assets/logo/up/POA-logo-lockup-a-x2-488x128.png" target="_blank" rel="noopener">POA-logo-lockup-a-x2-488x128.png <small>244 × 2  =  488×128 PNG  ·  nearest</small></a>
+            <a href="./assets/logo/up/POA-logo-lockup-a-x2-488x128.svg" target="_blank" rel="noopener">POA-logo-lockup-a-x2-488x128.svg <small>244 × 2  =  488×128 SVG</small></a>
+            <a href="./assets/logo/up/POA-logo-lockup-a-x4-976x256.png" target="_blank" rel="noopener">POA-logo-lockup-a-x4-976x256.png <small>244 × 4  =  976×256 PNG  ·  nearest</small></a>
+            <a href="./assets/logo/up/POA-logo-lockup-a-x4-976x256.svg" target="_blank" rel="noopener">POA-logo-lockup-a-x4-976x256.svg <small>244 × 4  =  976×256 SVG</small></a>
+            <a href="./assets/logo/up/POA-logo-lockup-a-x8-1952x512.png" target="_blank" rel="noopener">POA-logo-lockup-a-x8-1952x512.png <small>244 × 8  =  1952×512 PNG  ·  nearest</small></a>
+            <a href="./assets/logo/up/POA-logo-lockup-a-x8-1952x512.svg" target="_blank" rel="noopener">POA-logo-lockup-a-x8-1952x512.svg <small>244 × 8  =  1952×512 SVG</small></a>
+            <a href="./assets/logo/up/POA-logo-lockup-a-x16-3904x1024.png" target="_blank" rel="noopener">POA-logo-lockup-a-x16-3904x1024.png <small>244 × 16  =  3904×1024 PNG  ·  nearest</small></a>
+            <a href="./assets/logo/up/POA-logo-lockup-a-x16-3904x1024.svg" target="_blank" rel="noopener">POA-logo-lockup-a-x16-3904x1024.svg <small>244 × 16  =  3904×1024 SVG</small></a>
+          </div>
+          <p class="dl-sub">Wordmark one-line  ·  168 × 14</p>
+          <div class="dl">
+            <a href="./assets/logo/POA-wordmark-oneline.png" target="_blank" rel="noopener">POA-wordmark-oneline.png <small>Native 168×14 PNG</small></a>
+            <a href="./assets/logo/POA-wordmark-oneline.svg" target="_blank" rel="noopener">POA-wordmark-oneline.svg <small>Native 168×14 SVG</small></a>
+            <a href="./assets/logo/up/POA-wordmark-oneline-x2-336x28.png" target="_blank" rel="noopener">POA-wordmark-oneline-x2-336x28.png <small>168 × 2  =  336×28 PNG  ·  nearest</small></a>
+            <a href="./assets/logo/up/POA-wordmark-oneline-x2-336x28.svg" target="_blank" rel="noopener">POA-wordmark-oneline-x2-336x28.svg <small>168 × 2  =  336×28 SVG</small></a>
+            <a href="./assets/logo/up/POA-wordmark-oneline-x4-672x56.png" target="_blank" rel="noopener">POA-wordmark-oneline-x4-672x56.png <small>168 × 4  =  672×56 PNG  ·  nearest</small></a>
+            <a href="./assets/logo/up/POA-wordmark-oneline-x4-672x56.svg" target="_blank" rel="noopener">POA-wordmark-oneline-x4-672x56.svg <small>168 × 4  =  672×56 SVG</small></a>
+            <a href="./assets/logo/up/POA-wordmark-oneline-x8-1344x112.png" target="_blank" rel="noopener">POA-wordmark-oneline-x8-1344x112.png <small>168 × 8  =  1344×112 PNG  ·  nearest</small></a>
+            <a href="./assets/logo/up/POA-wordmark-oneline-x8-1344x112.svg" target="_blank" rel="noopener">POA-wordmark-oneline-x8-1344x112.svg <small>168 × 8  =  1344×112 SVG</small></a>
+            <a href="./assets/logo/up/POA-wordmark-oneline-x16-2688x224.png" target="_blank" rel="noopener">POA-wordmark-oneline-x16-2688x224.png <small>168 × 16  =  2688×224 PNG  ·  nearest</small></a>
+            <a href="./assets/logo/up/POA-wordmark-oneline-x16-2688x224.svg" target="_blank" rel="noopener">POA-wordmark-oneline-x16-2688x224.svg <small>168 × 16  =  2688×224 SVG</small></a>
+          </div>
+          <p class="dl-sub">Wordmark stacked  ·  66 × 46</p>
+          <div class="dl">
+            <a href="./assets/logo/POA-wordmark-stacked.png" target="_blank" rel="noopener">POA-wordmark-stacked.png <small>Native 66×46 PNG</small></a>
+            <a href="./assets/logo/POA-wordmark-stacked.svg" target="_blank" rel="noopener">POA-wordmark-stacked.svg <small>Native 66×46 SVG</small></a>
+            <a href="./assets/logo/up/POA-wordmark-stacked-x2-132x92.png" target="_blank" rel="noopener">POA-wordmark-stacked-x2-132x92.png <small>66 × 2  =  132×92 PNG  ·  nearest</small></a>
+            <a href="./assets/logo/up/POA-wordmark-stacked-x2-132x92.svg" target="_blank" rel="noopener">POA-wordmark-stacked-x2-132x92.svg <small>66 × 2  =  132×92 SVG</small></a>
+            <a href="./assets/logo/up/POA-wordmark-stacked-x4-264x184.png" target="_blank" rel="noopener">POA-wordmark-stacked-x4-264x184.png <small>66 × 4  =  264×184 PNG  ·  nearest</small></a>
+            <a href="./assets/logo/up/POA-wordmark-stacked-x4-264x184.svg" target="_blank" rel="noopener">POA-wordmark-stacked-x4-264x184.svg <small>66 × 4  =  264×184 SVG</small></a>
+            <a href="./assets/logo/up/POA-wordmark-stacked-x8-528x368.png" target="_blank" rel="noopener">POA-wordmark-stacked-x8-528x368.png <small>66 × 8  =  528×368 PNG  ·  nearest</small></a>
+            <a href="./assets/logo/up/POA-wordmark-stacked-x8-528x368.svg" target="_blank" rel="noopener">POA-wordmark-stacked-x8-528x368.svg <small>66 × 8  =  528×368 SVG</small></a>
+            <a href="./assets/logo/up/POA-wordmark-stacked-x16-1056x736.png" target="_blank" rel="noopener">POA-wordmark-stacked-x16-1056x736.png <small>66 × 16  =  1056×736 PNG  ·  nearest</small></a>
+            <a href="./assets/logo/up/POA-wordmark-stacked-x16-1056x736.svg" target="_blank" rel="noopener">POA-wordmark-stacked-x16-1056x736.svg <small>66 × 16  =  1056×736 SVG</small></a>
+          </div>
+          <p>The P chip icon on its own is in The Mark, just below.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  T H E  M A R K  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- The 32 and the hand-built 16, plus the one-color set. -->
+    <section id="mark" data-power>
+      <div class="wrap">
+        <div class="sec-head" data-fx="up">
+          <p class="kicker">02</p>
           <h2>The Mark</h2>
           <p>The 32×32 is the primary logo. The 16×16 is a native companion for favicons and tight ticker rows — not a downscale of the 32.</p>
         </div>
         <div class="mark-grid">
-          <div class="plate">
+          <div class="plate" data-fx="left">
             <h3>Primary  ·  32×32</h3>
             <p class="sub">Locked mark  ·  1px rim  ·  P optically set</p>
             <div class="coin-row">
@@ -90,16 +239,50 @@
             </div>
           </div>
           <div>
-            <div class="plate light" style="margin-bottom:16px">
+            <div class="plate light" style="margin-bottom:16px" data-fx="right">
               <h3>Companion  ·  16×16</h3>
               <p class="sub">On #FFFFFF</p>
               <img class="pix" src="./assets/marks/POA-round-16.png" width="128" height="128" alt="PoA Chip P 16 pixel companion on a light plate" style="width:128px;height:128px">
             </div>
-            <div class="plate dark">
+            <div class="plate dark" data-fx="right">
               <p class="sub">On #111111</p>
               <img class="pix" src="./assets/marks/POA-round-16.png" width="128" height="128" alt="PoA Chip P 16 pixel companion on a dark plate" style="width:128px;height:128px">
             </div>
           </div>
+        <div class="mono-block">
+          <div class="sec-sub" data-fx="up"><h3>One color</h3>
+            <p>Single-ink versions of the locked mark: one flat color, everything else transparent. The P is the flat face only; the coin fill, die and P counter stay open.</p></div>
+          <div class="mono-grid" data-stagger>
+            <figure class="mono-card dark" data-fx="flip">
+              <div class="mono-row">
+                <img class="pix mono32" src="./assets/mono/POA-chip-p-mono-32-white.png" width="32" height="32" alt="One-color white Chip P, 32 pixel mark">
+                <img class="pix mono16" src="./assets/mono/POA-chip-p-mono-16-white.png" width="16" height="16" alt="One-color white Chip P, 16 pixel companion">
+              </div>
+              <figcaption>white  <code>#FFFFFF</code></figcaption>
+            </figure>
+            <figure class="mono-card light" data-fx="flip">
+              <div class="mono-row">
+                <img class="pix mono32" src="./assets/mono/POA-chip-p-mono-32-black.png" width="32" height="32" alt="One-color black Chip P, 32 pixel mark">
+                <img class="pix mono16" src="./assets/mono/POA-chip-p-mono-16-black.png" width="16" height="16" alt="One-color black Chip P, 16 pixel companion">
+              </div>
+              <figcaption>black  <code>#000000</code></figcaption>
+            </figure>
+            <figure class="mono-card dark" data-fx="flip">
+              <div class="mono-row">
+                <img class="pix mono32" src="./assets/mono/POA-chip-p-mono-32-pink.png" width="32" height="32" alt="One-color pink Chip P, 32 pixel mark">
+                <img class="pix mono16" src="./assets/mono/POA-chip-p-mono-16-pink.png" width="16" height="16" alt="One-color pink Chip P, 16 pixel companion">
+              </div>
+              <figcaption>pink  <code>#FF2BB0</code></figcaption>
+            </figure>
+            <figure class="mono-card dark" data-fx="flip">
+              <div class="mono-row">
+                <img class="pix mono32" src="./assets/mono/POA-chip-p-mono-32-green.png" width="32" height="32" alt="One-color green Chip P, 32 pixel mark">
+                <img class="pix mono16" src="./assets/mono/POA-chip-p-mono-16-green.png" width="16" height="16" alt="One-color green Chip P, 16 pixel companion">
+              </div>
+              <figcaption>green  <code>#39FF14</code></figcaption>
+            </figure>
+          </div>
+        </div>
         <div class="section-dl">
           <h3>Downloads</h3>
           <a class="zip-btn" href="./assets/downloads/POA-chip-p-marks.zip" target="_blank" rel="noopener">All marks  ·  zip</a>
@@ -136,32 +319,135 @@
           <a href="./assets/marks/up/POA-round-16-x64-1024px.svg" target="_blank" rel="noopener">POA-round-16-x64-1024px.svg <small>16 × 64  =  1024 SVG</small></a>
           </div>
         </div>
+        <div class="section-dl">
+          <h3>One-color downloads</h3>
+          <a class="zip-btn" href="./assets/downloads/POA-chip-p-mono-all.zip" target="_blank" rel="noopener">All one-color marks  ·  zip</a>
+          <a class="zip-btn" href="./assets/downloads/POA-chip-p-mono-white.zip" target="_blank" rel="noopener">White #FFFFFF  ·  zip</a>
+          <a class="zip-btn" href="./assets/downloads/POA-chip-p-mono-black.zip" target="_blank" rel="noopener">Black #000000  ·  zip</a>
+          <a class="zip-btn" href="./assets/downloads/POA-chip-p-mono-pink.zip" target="_blank" rel="noopener">Pink #FF2BB0  ·  zip</a>
+          <a class="zip-btn" href="./assets/downloads/POA-chip-p-mono-green.zip" target="_blank" rel="noopener">Green #39FF14  ·  zip</a>
+          <p class="dl-sub">White  ·  #FFFFFF</p>
+          <div class="dl">
+            <a href="./assets/mono/POA-chip-p-mono-32-white.png" target="_blank" rel="noopener">POA-chip-p-mono-32-white.png <small>Native 32 PNG</small></a>
+            <a href="./assets/mono/POA-chip-p-mono-32-white.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-white.svg <small>Native 32 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-white-x2-64px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x2-64px.png <small>32 × 2  =  64 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-white-x2-64px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x2-64px.svg <small>32 × 2  =  64 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-white-x4-128px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x4-128px.png <small>32 × 4  =  128 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-white-x4-128px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x4-128px.svg <small>32 × 4  =  128 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-white-x8-256px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x8-256px.png <small>32 × 8  =  256 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-white-x8-256px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x8-256px.svg <small>32 × 8  =  256 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-white-x16-512px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x16-512px.png <small>32 × 16  =  512 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-white-x16-512px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x16-512px.svg <small>32 × 16  =  512 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-white-x32-1024px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x32-1024px.png <small>32 × 32  =  1024 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-white-x32-1024px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x32-1024px.svg <small>32 × 32  =  1024 SVG</small></a>
+            <a href="./assets/mono/POA-chip-p-mono-16-white.png" target="_blank" rel="noopener">POA-chip-p-mono-16-white.png <small>Native 16 PNG</small></a>
+            <a href="./assets/mono/POA-chip-p-mono-16-white.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-white.svg <small>Native 16 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-white-x8-128px.png" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x8-128px.png <small>16 × 8  =  128 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-white-x8-128px.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x8-128px.svg <small>16 × 8  =  128 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-white-x16-256px.png" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x16-256px.png <small>16 × 16  =  256 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-white-x16-256px.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x16-256px.svg <small>16 × 16  =  256 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-white-x32-512px.png" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x32-512px.png <small>16 × 32  =  512 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-white-x32-512px.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x32-512px.svg <small>16 × 32  =  512 SVG</small></a>
+          </div>
+          <p class="dl-sub">Black  ·  #000000</p>
+          <div class="dl">
+            <a href="./assets/mono/POA-chip-p-mono-32-black.png" target="_blank" rel="noopener">POA-chip-p-mono-32-black.png <small>Native 32 PNG</small></a>
+            <a href="./assets/mono/POA-chip-p-mono-32-black.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-black.svg <small>Native 32 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-black-x2-64px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x2-64px.png <small>32 × 2  =  64 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-black-x2-64px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x2-64px.svg <small>32 × 2  =  64 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-black-x4-128px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x4-128px.png <small>32 × 4  =  128 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-black-x4-128px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x4-128px.svg <small>32 × 4  =  128 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-black-x8-256px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x8-256px.png <small>32 × 8  =  256 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-black-x8-256px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x8-256px.svg <small>32 × 8  =  256 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-black-x16-512px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x16-512px.png <small>32 × 16  =  512 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-black-x16-512px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x16-512px.svg <small>32 × 16  =  512 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-black-x32-1024px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x32-1024px.png <small>32 × 32  =  1024 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-black-x32-1024px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x32-1024px.svg <small>32 × 32  =  1024 SVG</small></a>
+            <a href="./assets/mono/POA-chip-p-mono-16-black.png" target="_blank" rel="noopener">POA-chip-p-mono-16-black.png <small>Native 16 PNG</small></a>
+            <a href="./assets/mono/POA-chip-p-mono-16-black.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-black.svg <small>Native 16 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-black-x8-128px.png" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x8-128px.png <small>16 × 8  =  128 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-black-x8-128px.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x8-128px.svg <small>16 × 8  =  128 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-black-x16-256px.png" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x16-256px.png <small>16 × 16  =  256 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-black-x16-256px.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x16-256px.svg <small>16 × 16  =  256 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-black-x32-512px.png" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x32-512px.png <small>16 × 32  =  512 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-black-x32-512px.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x32-512px.svg <small>16 × 32  =  512 SVG</small></a>
+          </div>
+          <p class="dl-sub">Pink  ·  #FF2BB0</p>
+          <div class="dl">
+            <a href="./assets/mono/POA-chip-p-mono-32-pink.png" target="_blank" rel="noopener">POA-chip-p-mono-32-pink.png <small>Native 32 PNG</small></a>
+            <a href="./assets/mono/POA-chip-p-mono-32-pink.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-pink.svg <small>Native 32 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-pink-x2-64px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x2-64px.png <small>32 × 2  =  64 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-pink-x2-64px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x2-64px.svg <small>32 × 2  =  64 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-pink-x4-128px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x4-128px.png <small>32 × 4  =  128 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-pink-x4-128px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x4-128px.svg <small>32 × 4  =  128 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-pink-x8-256px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x8-256px.png <small>32 × 8  =  256 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-pink-x8-256px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x8-256px.svg <small>32 × 8  =  256 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-pink-x16-512px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x16-512px.png <small>32 × 16  =  512 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-pink-x16-512px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x16-512px.svg <small>32 × 16  =  512 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-pink-x32-1024px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x32-1024px.png <small>32 × 32  =  1024 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-pink-x32-1024px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x32-1024px.svg <small>32 × 32  =  1024 SVG</small></a>
+            <a href="./assets/mono/POA-chip-p-mono-16-pink.png" target="_blank" rel="noopener">POA-chip-p-mono-16-pink.png <small>Native 16 PNG</small></a>
+            <a href="./assets/mono/POA-chip-p-mono-16-pink.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-pink.svg <small>Native 16 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-pink-x8-128px.png" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x8-128px.png <small>16 × 8  =  128 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-pink-x8-128px.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x8-128px.svg <small>16 × 8  =  128 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-pink-x16-256px.png" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x16-256px.png <small>16 × 16  =  256 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-pink-x16-256px.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x16-256px.svg <small>16 × 16  =  256 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-pink-x32-512px.png" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x32-512px.png <small>16 × 32  =  512 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-pink-x32-512px.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x32-512px.svg <small>16 × 32  =  512 SVG</small></a>
+          </div>
+          <p class="dl-sub">Green  ·  #39FF14</p>
+          <div class="dl">
+            <a href="./assets/mono/POA-chip-p-mono-32-green.png" target="_blank" rel="noopener">POA-chip-p-mono-32-green.png <small>Native 32 PNG</small></a>
+            <a href="./assets/mono/POA-chip-p-mono-32-green.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-green.svg <small>Native 32 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-green-x2-64px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x2-64px.png <small>32 × 2  =  64 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-green-x2-64px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x2-64px.svg <small>32 × 2  =  64 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-green-x4-128px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x4-128px.png <small>32 × 4  =  128 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-green-x4-128px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x4-128px.svg <small>32 × 4  =  128 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-green-x8-256px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x8-256px.png <small>32 × 8  =  256 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-green-x8-256px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x8-256px.svg <small>32 × 8  =  256 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-green-x16-512px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x16-512px.png <small>32 × 16  =  512 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-green-x16-512px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x16-512px.svg <small>32 × 16  =  512 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-green-x32-1024px.png" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x32-1024px.png <small>32 × 32  =  1024 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-32-green-x32-1024px.svg" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x32-1024px.svg <small>32 × 32  =  1024 SVG</small></a>
+            <a href="./assets/mono/POA-chip-p-mono-16-green.png" target="_blank" rel="noopener">POA-chip-p-mono-16-green.png <small>Native 16 PNG</small></a>
+            <a href="./assets/mono/POA-chip-p-mono-16-green.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-green.svg <small>Native 16 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-green-x8-128px.png" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x8-128px.png <small>16 × 8  =  128 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-green-x8-128px.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x8-128px.svg <small>16 × 8  =  128 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-green-x16-256px.png" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x16-256px.png <small>16 × 16  =  256 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-green-x16-256px.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x16-256px.svg <small>16 × 16  =  256 SVG</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-green-x32-512px.png" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x32-512px.png <small>16 × 32  =  512 PNG  ·  nearest</small></a>
+            <a href="./assets/mono/up/POA-chip-p-mono-16-green-x32-512px.svg" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x32-512px.svg <small>16 × 32  =  512 SVG</small></a>
+          </div>
+        </div>
       </div>
     </section>
-
-    <section id="scaling">
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  N A T I V E  S C A L I N G  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- Tap or scroll through every whole-number size with nearest-neighbor. -->
+    <section id="scaling" class="pin-section">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="kicker">02</p>
+        <div class="sec-head" data-fx="up">
+          <p class="kicker">03</p>
           <h2>Native Scaling</h2>
         </div>
-        <div class="scaling-box">
+        <div class="scaling-box" data-fx="up">
           <h3>NATIVE SCALING</h3>
           <p>Native scaling: drawn on a true pixel grid, the mark scales like vector from 16px to infinity: every whole-number step (×2, ×4, ×8…) with nearest-neighbor stays perfectly sharp, with no redraw and no blur.</p>
         </div>
         <div class="zoom">
+          <p class="zoom-prompt" id="zoom-prompt">TAP THE BUTTONS TO SEE IT SCALE, HoOman<i class="zp-cur" aria-hidden="true"></i></p>
           <div class="zoom-controls" role="group" aria-label="Whole-number zoom">
-            <button class="zoom-btn" type="button" data-zoom="1">1×  ·  32</button>
-            <button class="zoom-btn" type="button" data-zoom="2">2×  ·  64</button>
-            <button class="zoom-btn" type="button" data-zoom="4">4×  ·  128</button>
-            <button class="zoom-btn" type="button" data-zoom="8" aria-pressed="true">8×  ·  256</button>
-            <button class="zoom-btn" type="button" data-zoom="16">16×  ·  512</button>
-            <button class="zoom-btn" type="button" data-zoom="32">32×  ·  1024</button>
-            <p class="caption" id="zoom-label">32 × 8  =  256 px</p>
+            <button class="zoom-btn" type="button" data-zoom="native" data-px="16" aria-pressed="true">16  ·  native</button>
+            <button class="zoom-btn" type="button" data-zoom="1" data-px="32">1×  ·  32</button>
+            <button class="zoom-btn" type="button" data-zoom="2" data-px="64">2×  ·  64</button>
+            <button class="zoom-btn" type="button" data-zoom="4" data-px="128">4×  ·  128</button>
+            <button class="zoom-btn" type="button" data-zoom="8" data-px="256">8×  ·  256</button>
+            <button class="zoom-btn" type="button" data-zoom="16" data-px="512">16×  ·  512</button>
+            <button class="zoom-btn" type="button" data-zoom="32" data-px="1024">32×  ·  1024</button>
+            <p class="caption" id="zoom-label">16 × 1  =  16 px  ·  hand-built native 16</p>
             <p class="caption">Nearest-neighbor. No redraw. No blur.</p>
           </div>
           <div class="zoom-stage">
-            <img id="zoom-img" class="pix" src="./assets/marks/POA-round-32.png" width="32" height="32" alt="Chip P scaled by a whole number with nearest-neighbor">
+            <img id="zoom-img" class="pix" src="./assets/marks/POA-round-16.png" width="16" height="16" alt="Chip P scaled by a whole number with nearest-neighbor">
           </div>
         </div>
         <div class="section-dl">
@@ -202,80 +488,90 @@
           </div>
         </div>
       </div>
+      <div class="scrub" id="scrub" aria-hidden="true">
+        <div class="scrub-pin">
+          <div class="scrub-stage" id="scrub-stage"></div>
+          <p class="scrub-label" id="scrub-label">32 × 1  =  32 px</p>
+          <p class="scrub-hint">Scroll  ·  whole-number steps only</p>
+        </div>
+      </div>
     </section>
 
-    <section id="animations">
+
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  A N I M A T I O N S  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- Every loop as a crisp GIF at native and whole-number scales. -->
+    <section id="animations" data-power>
       <div class="wrap">
-        <div class="sec-head">
-          <p class="kicker">03</p>
+        <div class="sec-head" data-fx="up">
+          <p class="kicker">04</p>
           <h2>Animations</h2>
           <p>The main set is eight loops on the locked 32 grid, in the official 8 colors, with hard edges and no anti-aliasing. Shown here at 8× with <code>image-rendering: pixelated</code>. The earlier five sit under More loops. Every loop is still downloadable from native 32 through HD.</p>
         </div>
-        <div class="anim-grid">
-          <figure class="anim-card">
+        <div class="anim-grid" data-stagger>
+          <figure class="anim-card" data-fx="crt">
             <img class="pix" src="./assets/anim/digivatar/digivatar-anim-native.gif" width="32" height="32" alt="Chip P strobe animation">
             <h3>Strobe</h3>
             <p>A hard-pixel strobe of the locked mark, on the 32 grid.</p>
           </figure>
-          <figure class="anim-card">
+          <figure class="anim-card" data-fx="crt">
             <img class="pix" src="./assets/anim/power-shine.gif" width="32" height="32" alt="Chip P power-on then a diagonal shine across the P">
             <h3>Power shine</h3>
             <p>The rim lights, the pins come online, then a hard-pixel highlight band sweeps the P.</p>
           </figure>
-          <figure class="anim-card">
+          <figure class="anim-card" data-fx="crt">
             <img class="pix" src="./assets/anim/glitch-loop.gif" width="32" height="32" alt="Looping Chip P glitch with palette RGB split and tears">
             <h3>Glitch loop</h3>
             <p>A looping glitch: palette-only RGB split, row-shift tears, and corruption blocks.</p>
           </figure>
-          <figure class="anim-card">
+          <figure class="anim-card" data-fx="crt">
             <img class="pix" src="./assets/anim/heartbeat.gif" width="32" height="32" alt="Neon heartbeat pulse of the Chip P rim">
             <h3>Heartbeat</h3>
             <p>The neon rim and the P highlight breathe in a hard-pixel pulse, then hold.</p>
           </figure>
-          <figure class="anim-card">
+          <figure class="anim-card" data-fx="crt">
             <img class="pix" src="./assets/anim/block-found.gif" width="32" height="32" alt="Mining block-found burst around Chip P">
             <h3>Block found</h3>
             <p>A mining burst: palette sparks fly off the coin when the block lands.</p>
           </figure>
-          <figure class="anim-card">
+          <figure class="anim-card" data-fx="crt">
             <img class="pix" src="./assets/anim/data-rain.gif" width="32" height="32" alt="Data-stream rain behind the Chip P coin">
             <h3>Data rain</h3>
             <p>A palette data-stream falls behind the locked coin, then the mark stays in front.</p>
           </figure>
-          <figure class="anim-card">
+          <figure class="anim-card" data-fx="crt">
             <img class="pix" src="./assets/anim/coin-drop.gif" width="32" height="32" alt="Chip P coin dropping in and bouncing">
             <h3>Coin drop</h3>
             <p>The coin drops in on the 32 grid, squashes, bounces, and settles.</p>
           </figure>
-          <figure class="anim-card">
+          <figure class="anim-card" data-fx="crt">
             <img class="pix" src="./assets/anim/crt-boot.gif" width="32" height="32" alt="CRT scanline boot-up of Chip P">
             <h3>CRT boot</h3>
             <p>A one-pixel scanline reveals the mark, row by row, like a CRT coming online.</p>
           </figure>
         </div>
         <h3 class="more-loops-head">More loops</h3>
-        <div class="anim-grid more">
-          <figure class="anim-card">
+        <div class="anim-grid more" data-stagger>
+          <figure class="anim-card" data-fx="crt">
             <img class="pix" src="./assets/anim/coin-flip.gif" width="32" height="32" alt="Chip P coin flip animation">
             <h3>Coin flip</h3>
             <p>A nearest-neighbor squash around the vertical axis. Same face, both sides.</p>
           </figure>
-          <figure class="anim-card">
+          <figure class="anim-card" data-fx="crt">
             <img class="pix" src="./assets/anim/rim-scan.gif" width="32" height="32" alt="Neon rim scanline animation">
             <h3>Rim scan</h3>
             <p>A neon arc travels the one-pixel ring. Unlit rim falls back to pin magenta.</p>
           </figure>
-          <figure class="anim-card">
+          <figure class="anim-card" data-fx="crt">
             <img class="pix" src="./assets/anim/pins-power.gif" width="32" height="32" alt="Pins lighting up like a circuit">
             <h3>Pins power-on</h3>
             <p>Traces come online clockwise, like a circuit waking up.</p>
           </figure>
-          <figure class="anim-card">
+          <figure class="anim-card" data-fx="crt">
             <img class="pix" src="./assets/anim/p-build.gif" width="32" height="32" alt="The P building pixel by pixel">
             <h3>P build</h3>
             <p>The block P writes itself in, column by column, on the die.</p>
           </figure>
-          <figure class="anim-card">
+          <figure class="anim-card" data-fx="crt">
             <img class="pix" src="./assets/anim/glitch-reveal.gif" width="32" height="32" alt="Glitch reveal animation of Chip P">
             <h3>Glitch reveal</h3>
             <p>Integer slice offsets and legal palette flashes, then the locked mark holds.</p>
@@ -387,38 +683,53 @@
         </div>
       </div>
     </section>
-
-    <section id="gallery" hidden>
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  B R A N D  G U I D E  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- The full guide as a book: whole pages, turned like paper. -->
+    <section id="guide" data-power>
       <div class="wrap">
-        <div class="sec-head">
-          <p class="kicker">04</p>
-          <h2>Gallery</h2>
-          <p>Photographs and renders of Chip P.</p>
+        <div class="sec-head" data-fx="up">
+          <p class="kicker">05</p>
+          <h2>Brand Guide</h2>
+          <p>The full lockup, the wordmarks, the P icon, the palette and the one-color set on one sheet. Open it full size, or download it as SVG (Illustrator-safe), PNG or PDF.</p>
         </div>
-        <div class="masonry" id="gallery-grid"></div>
-        <div class="section-dl" id="gallery-dl" hidden>
+      </div>
+      <div class="guide-wrap" id="guide-wrap">
+        <a class="guide-open" href="./assets/guide/POA-brand-guide.png" target="_blank" rel="noopener" aria-label="Open the brand guide PNG full size in a new window">
+          <img class="guide-static" src="./assets/guide/POA-brand-guide.png" width="2400" height="5864" alt="Chip P brand guide: primary lockup, wordmarks, P icon, palette and monochrome versions" loading="lazy">
+        </a>
+      </div>
+      <div class="wrap">
+        <div class="section-dl">
           <h3>Downloads</h3>
-          <a class="zip-btn" id="gallery-zip" href="#" hidden>Gallery  ·  zip</a>
+          <a class="zip-btn" href="./assets/downloads/POA-chip-p-brand-guide.zip" target="_blank" rel="noopener">Brand guide  ·  zip</a>
+          <div class="dl">
+            <a href="./assets/guide/POA-brand-guide.svg" target="_blank" rel="noopener">POA-brand-guide.svg <small>Illustrator-safe SVG</small></a>
+            <a href="./assets/guide/POA-brand-guide.png" target="_blank" rel="noopener">POA-brand-guide.png <small>Rendered PNG  ·  2400 px wide</small></a>
+            <a href="./assets/guide/POA-brand-guide.pdf" target="_blank" rel="noopener">POA-brand-guide.pdf <small>PDF export</small></a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="palette">
+
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  P A L E T T E  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- The eight locked colours with CMYK print notes. -->
+    <section id="palette" data-power>
       <div class="wrap">
-        <div class="sec-head">
-          <p class="kicker">05</p>
+        <div class="sec-head" data-fx="up">
+          <p class="kicker">06</p>
           <h2>Palette</h2>
           <p>Eight flat opaque colors. Every alpha is 0 or 255. Do not add, mix, or replace these.</p>
         </div>
         <div class="swatches">
-          <figure class="swatch"><div class="chip" style="background:#020502"></div><figcaption><code>#020502</code><span>Base / coin fill</span></figcaption></figure>
-          <figure class="swatch"><div class="chip" style="background:#0B170B"></div><figcaption><code>#0B170B</code><span>Chip die</span></figcaption></figure>
-          <figure class="swatch"><div class="chip" style="background:#FF2BB0"></div><figcaption><code>#FF2BB0</code><span>Neon rim</span></figcaption></figure>
-          <figure class="swatch"><div class="chip" style="background:#9C1C78"></div><figcaption><code>#9C1C78</code><span>Pins / traces</span></figcaption></figure>
-          <figure class="swatch"><div class="chip" style="background:#39FF14"></div><figcaption><code>#39FF14</code><span>P face</span></figcaption></figure>
-          <figure class="swatch"><div class="chip" style="background:#C4FFB0"></div><figcaption><code>#C4FFB0</code><span>P highlight</span></figcaption></figure>
-          <figure class="swatch"><div class="chip" style="background:#139A24"></div><figcaption><code>#139A24</code><span>P extrusion</span></figcaption></figure>
-          <figure class="swatch"><div class="chip" style="background:#021A06"></div><figcaption><code>#021A06</code><span>Inner counter</span></figcaption></figure>
+          <figure class="swatch" data-fx="flip"><div class="chip" style="background:#020502"></div><figcaption><code>#020502</code><span>Base / coin fill</span></figcaption></figure>
+          <figure class="swatch" data-fx="flip"><div class="chip" style="background:#0B170B"></div><figcaption><code>#0B170B</code><span>Chip die</span></figcaption></figure>
+          <figure class="swatch" data-fx="flip"><div class="chip" style="background:#FF2BB0"></div><figcaption><code>#FF2BB0</code><span>Neon rim</span></figcaption></figure>
+          <figure class="swatch" data-fx="flip"><div class="chip" style="background:#9C1C78"></div><figcaption><code>#9C1C78</code><span>Pins / traces</span></figcaption></figure>
+          <figure class="swatch" data-fx="flip"><div class="chip" style="background:#39FF14"></div><figcaption><code>#39FF14</code><span>P face</span></figcaption></figure>
+          <figure class="swatch" data-fx="flip"><div class="chip" style="background:#C4FFB0"></div><figcaption><code>#C4FFB0</code><span>P highlight</span></figcaption></figure>
+          <figure class="swatch" data-fx="flip"><div class="chip" style="background:#139A24"></div><figcaption><code>#139A24</code><span>P extrusion</span></figcaption></figure>
+          <figure class="swatch" data-fx="flip"><div class="chip" style="background:#021A06"></div><figcaption><code>#021A06</code><span>Inner counter</span></figcaption></figure>
         </div>
         <div class="section-dl">
           <h3>Downloads</h3>
@@ -429,25 +740,209 @@
             <a href="./assets/palette/POA-palette.txt" target="_blank" rel="noopener">POA-palette.txt <small>Hex values and names</small></a>
           </div>
         </div>
+                    <!--print-cmyk:start-->
+        <div class="section-dl" id="print-cmyk">
+                  <h3>Print (CMYK)</h3>
+                  <p>Print-ready CMYK for the 16 and 32 marks (full color and the four one-color versions), the full logo A and both wordmarks. Profile: <strong>Coated FOGRA39 (ISO 12647-2:2004)</strong>, relative colorimetric with black point compensation. Every pixel is a flat CMYK fill on the exact pixel grid: TIFF (LZW, ICC embedded, 300 dpi tag, whole-number nearest-neighbor sizes) plus vector PDF and EPS. Eight colors stay eight; the one-color marks stay one. Mono white is paper, mono black is pure K100.</p>
+                  <div class="cmyk-table" id="cmyk-spec"><table><thead><tr><th></th><th>Color</th><th>RGB</th><th>C%</th><th>M%</th><th>Y%</th><th>K%</th><th>Ink</th><th>Soft-proof</th><th>Gamut</th></tr></thead><tbody><tr><td><i style="background:#000000"></i></td><td>Mono black</td><td><code>#000000</code></td><td>0.0</td><td>0.0</td><td>0.0</td><td>100.0</td><td>100%</td><td><i style="background:#1D1D1B"></i><code>#1D1D1B</code></td><td class="ok">K100 single ink</td></tr><tr><td><i style="background:#020502"></i></td><td>Base / coin fill</td><td><code>#020502</code></td><td>86.3</td><td>75.3</td><td>63.1</td><td>94.9</td><td>320%</td><td><i style="background:#040505"></i><code>#040505</code></td><td class="ok">in gamut</td></tr><tr><td><i style="background:#021A06"></i></td><td>Inner counter</td><td><code>#021A06</code></td><td>84.7</td><td>64.3</td><td>74.1</td><td>84.3</td><td>307%</td><td><i style="background:#0E1912"></i><code>#0E1912</code></td><td class="out">out of gamut</td></tr><tr><td><i style="background:#0B170B"></i></td><td>Chip die</td><td><code>#0B170B</code></td><td>81.2</td><td>65.5</td><td>71.4</td><td>86.3</td><td>304%</td><td><i style="background:#101610"></i><code>#101610</code></td><td class="ok">in gamut</td></tr><tr><td><i style="background:#139A24"></i></td><td>P extrusion</td><td><code>#139A24</code></td><td>81.6</td><td>9.0</td><td>100.0</td><td>0.8</td><td>191%</td><td><i style="background:#199B38"></i><code>#199B38</code></td><td class="out">out of gamut</td></tr><tr><td><i style="background:#39FF14"></i></td><td>P face</td><td><code>#39FF14</code></td><td>62.0</td><td>0.0</td><td>100.0</td><td>0.0</td><td>162%</td><td><i style="background:#70B62C"></i><code>#70B62C</code></td><td class="out">out of gamut</td></tr><tr><td><i style="background:#9C1C78"></i></td><td>Pins / traces</td><td><code>#9C1C78</code></td><td>44.3</td><td>99.2</td><td>10.2</td><td>2.4</td><td>156%</td><td><i style="background:#9D1D78"></i><code>#9D1D78</code></td><td class="ok">in gamut</td></tr><tr><td><i style="background:#C4FFB0"></i></td><td>P highlight</td><td><code>#C4FFB0</code></td><td>28.2</td><td>0.0</td><td>45.1</td><td>0.0</td><td>73%</td><td><i style="background:#C7DEA5"></i><code>#C7DEA5</code></td><td class="out">out of gamut</td></tr><tr><td><i style="background:#FF2BB0"></i></td><td>Neon rim</td><td><code>#FF2BB0</code></td><td>9.4</td><td>83.5</td><td>0.0</td><td>0.0</td><td>93%</td><td><i style="background:#DB4693"></i><code>#DB4693</code></td><td class="out">out of gamut</td></tr><tr><td><i style="background:#FFFFFF"></i></td><td>Mono white</td><td><code>#FFFFFF</code></td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0%</td><td><i style="background:#FFFFFF"></i><code>#FFFFFF</code></td><td class="ok">paper (no ink)</td></tr></tbody></table></div>
+                  <p class="cmyk-note">#39FF14 and #FF2BB0 are outside the CMYK gamut: print will show a duller green and pink (see the soft-proof). Use a spot ink if the exact neon is required.</p>
+                  <a class="zip-btn" href="./assets/downloads/POA-chip-p-print-cmyk.zip" target="_blank" rel="noopener">All print CMYK files  ·  zip</a>
+                  <a class="zip-btn" href="./assets/print/POA-chip-p-CMYK-spec.txt" target="_blank" rel="noopener">CMYK spec  ·  txt</a>
+                  <a class="zip-btn" href="./assets/print/POA-chip-p-CMYK-spec.pdf" target="_blank" rel="noopener">CMYK spec  ·  pdf</a>
+                  <a class="zip-btn" href="./assets/print/POA-chip-p-CMYK-softproof.png" target="_blank" rel="noopener">Soft-proof  ·  png</a>
+                  <p class="dl-sub">Chip P  ·  32×32  ·  full color</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-32-x1-32x32.tif" target="_blank" rel="noopener">POA-chip-p-32-x1-32x32.tif <small>32 × 32 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-32-x2-64x64.tif" target="_blank" rel="noopener">POA-chip-p-32-x2-64x64.tif <small>32 × 32 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-32-x4-128x128.tif" target="_blank" rel="noopener">POA-chip-p-32-x4-128x128.tif <small>32 × 32 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-32-x8-256x256.tif" target="_blank" rel="noopener">POA-chip-p-32-x8-256x256.tif <small>32 × 32 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-32-x16-512x512.tif" target="_blank" rel="noopener">POA-chip-p-32-x16-512x512.tif <small>32 × 32 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-32-x32-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-32-x32-1024x1024.tif <small>32 × 32 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-32.pdf" target="_blank" rel="noopener">POA-chip-p-32.pdf <small>Vector PDF · CMYK · 32×32 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-32.eps" target="_blank" rel="noopener">POA-chip-p-32.eps <small>Vector EPS · CMYK · 32×32 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">Chip P  ·  16×16  ·  full color</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-16-x1-16x16.tif" target="_blank" rel="noopener">POA-chip-p-16-x1-16x16.tif <small>16 × 16 = 16×16 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-16-x2-32x32.tif" target="_blank" rel="noopener">POA-chip-p-16-x2-32x32.tif <small>16 × 16 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-16-x4-64x64.tif" target="_blank" rel="noopener">POA-chip-p-16-x4-64x64.tif <small>16 × 16 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-16-x8-128x128.tif" target="_blank" rel="noopener">POA-chip-p-16-x8-128x128.tif <small>16 × 16 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-16-x16-256x256.tif" target="_blank" rel="noopener">POA-chip-p-16-x16-256x256.tif <small>16 × 16 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-16-x32-512x512.tif" target="_blank" rel="noopener">POA-chip-p-16-x32-512x512.tif <small>16 × 16 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-16-x64-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-16-x64-1024x1024.tif <small>16 × 16 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-16.pdf" target="_blank" rel="noopener">POA-chip-p-16.pdf <small>Vector PDF · CMYK · 16×16 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-16.eps" target="_blank" rel="noopener">POA-chip-p-16.eps <small>Vector EPS · CMYK · 16×16 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 32  ·  white</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-white-x1-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x1-32x32.tif <small>32 × 32 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-white-x2-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x2-64x64.tif <small>32 × 32 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-white-x4-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x4-128x128.tif <small>32 × 32 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-white-x8-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x8-256x256.tif <small>32 × 32 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-white-x16-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x16-512x512.tif <small>32 × 32 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-white-x32-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-white-x32-1024x1024.tif <small>32 × 32 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-32-white.pdf" target="_blank" rel="noopener">POA-chip-p-mono-32-white.pdf <small>Vector PDF · CMYK · 32×32 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-32-white.eps" target="_blank" rel="noopener">POA-chip-p-mono-32-white.eps <small>Vector EPS · CMYK · 32×32 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 16  ·  white</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-white-x1-16x16.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x1-16x16.tif <small>16 × 16 = 16×16 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-white-x2-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x2-32x32.tif <small>16 × 16 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-white-x4-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x4-64x64.tif <small>16 × 16 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-white-x8-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x8-128x128.tif <small>16 × 16 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-white-x16-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x16-256x256.tif <small>16 × 16 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-white-x32-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x32-512x512.tif <small>16 × 16 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-white-x64-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-white-x64-1024x1024.tif <small>16 × 16 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-16-white.pdf" target="_blank" rel="noopener">POA-chip-p-mono-16-white.pdf <small>Vector PDF · CMYK · 16×16 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-16-white.eps" target="_blank" rel="noopener">POA-chip-p-mono-16-white.eps <small>Vector EPS · CMYK · 16×16 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 32  ·  black</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-black-x1-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x1-32x32.tif <small>32 × 32 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-black-x2-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x2-64x64.tif <small>32 × 32 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-black-x4-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x4-128x128.tif <small>32 × 32 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-black-x8-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x8-256x256.tif <small>32 × 32 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-black-x16-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x16-512x512.tif <small>32 × 32 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-black-x32-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-black-x32-1024x1024.tif <small>32 × 32 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-32-black.pdf" target="_blank" rel="noopener">POA-chip-p-mono-32-black.pdf <small>Vector PDF · CMYK · 32×32 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-32-black.eps" target="_blank" rel="noopener">POA-chip-p-mono-32-black.eps <small>Vector EPS · CMYK · 32×32 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 16  ·  black</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-black-x1-16x16.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x1-16x16.tif <small>16 × 16 = 16×16 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-black-x2-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x2-32x32.tif <small>16 × 16 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-black-x4-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x4-64x64.tif <small>16 × 16 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-black-x8-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x8-128x128.tif <small>16 × 16 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-black-x16-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x16-256x256.tif <small>16 × 16 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-black-x32-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x32-512x512.tif <small>16 × 16 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-black-x64-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-black-x64-1024x1024.tif <small>16 × 16 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-16-black.pdf" target="_blank" rel="noopener">POA-chip-p-mono-16-black.pdf <small>Vector PDF · CMYK · 16×16 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-16-black.eps" target="_blank" rel="noopener">POA-chip-p-mono-16-black.eps <small>Vector EPS · CMYK · 16×16 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 32  ·  pink</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-pink-x1-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x1-32x32.tif <small>32 × 32 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-pink-x2-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x2-64x64.tif <small>32 × 32 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-pink-x4-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x4-128x128.tif <small>32 × 32 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-pink-x8-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x8-256x256.tif <small>32 × 32 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-pink-x16-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x16-512x512.tif <small>32 × 32 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-pink-x32-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-pink-x32-1024x1024.tif <small>32 × 32 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-32-pink.pdf" target="_blank" rel="noopener">POA-chip-p-mono-32-pink.pdf <small>Vector PDF · CMYK · 32×32 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-32-pink.eps" target="_blank" rel="noopener">POA-chip-p-mono-32-pink.eps <small>Vector EPS · CMYK · 32×32 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 16  ·  pink</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-pink-x1-16x16.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x1-16x16.tif <small>16 × 16 = 16×16 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-pink-x2-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x2-32x32.tif <small>16 × 16 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-pink-x4-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x4-64x64.tif <small>16 × 16 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-pink-x8-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x8-128x128.tif <small>16 × 16 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-pink-x16-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x16-256x256.tif <small>16 × 16 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-pink-x32-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x32-512x512.tif <small>16 × 16 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-pink-x64-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-pink-x64-1024x1024.tif <small>16 × 16 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-16-pink.pdf" target="_blank" rel="noopener">POA-chip-p-mono-16-pink.pdf <small>Vector PDF · CMYK · 16×16 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-16-pink.eps" target="_blank" rel="noopener">POA-chip-p-mono-16-pink.eps <small>Vector EPS · CMYK · 16×16 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 32  ·  green</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-green-x1-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x1-32x32.tif <small>32 × 32 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-green-x2-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x2-64x64.tif <small>32 × 32 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-green-x4-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x4-128x128.tif <small>32 × 32 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-green-x8-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x8-256x256.tif <small>32 × 32 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-green-x16-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x16-512x512.tif <small>32 × 32 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-32-green-x32-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-32-green-x32-1024x1024.tif <small>32 × 32 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-32-green.pdf" target="_blank" rel="noopener">POA-chip-p-mono-32-green.pdf <small>Vector PDF · CMYK · 32×32 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-32-green.eps" target="_blank" rel="noopener">POA-chip-p-mono-32-green.eps <small>Vector EPS · CMYK · 32×32 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">One-color 16  ·  green</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-green-x1-16x16.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x1-16x16.tif <small>16 × 16 = 16×16 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-green-x2-32x32.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x2-32x32.tif <small>16 × 16 = 32×32 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-green-x4-64x64.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x4-64x64.tif <small>16 × 16 = 64×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-green-x8-128x128.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x8-128x128.tif <small>16 × 16 = 128×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-green-x16-256x256.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x16-256x256.tif <small>16 × 16 = 256×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-green-x32-512x512.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x32-512x512.tif <small>16 × 16 = 512×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-chip-p-mono-16-green-x64-1024x1024.tif" target="_blank" rel="noopener">POA-chip-p-mono-16-green-x64-1024x1024.tif <small>16 × 16 = 1024×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-chip-p-mono-16-green.pdf" target="_blank" rel="noopener">POA-chip-p-mono-16-green.pdf <small>Vector PDF · CMYK · 16×16 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-chip-p-mono-16-green.eps" target="_blank" rel="noopener">POA-chip-p-mono-16-green.eps <small>Vector EPS · CMYK · 16×16 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">Full logo A  ·  244×64</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-logo-lockup-a-x1-244x64.tif" target="_blank" rel="noopener">POA-logo-lockup-a-x1-244x64.tif <small>244 × 64 = 244×64 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-logo-lockup-a-x2-488x128.tif" target="_blank" rel="noopener">POA-logo-lockup-a-x2-488x128.tif <small>244 × 64 = 488×128 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-logo-lockup-a-x4-976x256.tif" target="_blank" rel="noopener">POA-logo-lockup-a-x4-976x256.tif <small>244 × 64 = 976×256 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-logo-lockup-a-x8-1952x512.tif" target="_blank" rel="noopener">POA-logo-lockup-a-x8-1952x512.tif <small>244 × 64 = 1952×512 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-logo-lockup-a-x16-3904x1024.tif" target="_blank" rel="noopener">POA-logo-lockup-a-x16-3904x1024.tif <small>244 × 64 = 3904×1024 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-logo-lockup-a.pdf" target="_blank" rel="noopener">POA-logo-lockup-a.pdf <small>Vector PDF · CMYK · 244×64 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-logo-lockup-a.eps" target="_blank" rel="noopener">POA-logo-lockup-a.eps <small>Vector EPS · CMYK · 244×64 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">Wordmark one-line  ·  168×14</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-wordmark-oneline-x1-168x14.tif" target="_blank" rel="noopener">POA-wordmark-oneline-x1-168x14.tif <small>168 × 14 = 168×14 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-oneline-x2-336x28.tif" target="_blank" rel="noopener">POA-wordmark-oneline-x2-336x28.tif <small>168 × 14 = 336×28 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-oneline-x4-672x56.tif" target="_blank" rel="noopener">POA-wordmark-oneline-x4-672x56.tif <small>168 × 14 = 672×56 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-oneline-x8-1344x112.tif" target="_blank" rel="noopener">POA-wordmark-oneline-x8-1344x112.tif <small>168 × 14 = 1344×112 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-oneline-x16-2688x224.tif" target="_blank" rel="noopener">POA-wordmark-oneline-x16-2688x224.tif <small>168 × 14 = 2688×224 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-wordmark-oneline.pdf" target="_blank" rel="noopener">POA-wordmark-oneline.pdf <small>Vector PDF · CMYK · 168×14 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-wordmark-oneline.eps" target="_blank" rel="noopener">POA-wordmark-oneline.eps <small>Vector EPS · CMYK · 168×14 pixel grid</small></a>
+                  </div>
+                  <p class="dl-sub">Wordmark stacked  ·  66×46</p>
+                  <div class="dl">
+                    <a href="./assets/print/tif/POA-wordmark-stacked-x1-66x46.tif" target="_blank" rel="noopener">POA-wordmark-stacked-x1-66x46.tif <small>66 × 46 = 66×46 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-stacked-x2-132x92.tif" target="_blank" rel="noopener">POA-wordmark-stacked-x2-132x92.tif <small>66 × 46 = 132×92 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-stacked-x4-264x184.tif" target="_blank" rel="noopener">POA-wordmark-stacked-x4-264x184.tif <small>66 × 46 = 264×184 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-stacked-x8-528x368.tif" target="_blank" rel="noopener">POA-wordmark-stacked-x8-528x368.tif <small>66 × 46 = 528×368 TIFF · CMYK LZW · 300 dpi</small></a>
+                    <a href="./assets/print/tif/POA-wordmark-stacked-x16-1056x736.tif" target="_blank" rel="noopener">POA-wordmark-stacked-x16-1056x736.tif <small>66 × 46 = 1056×736 TIFF · CMYK LZW · 300 dpi · print size</small></a>
+                    <a href="./assets/print/pdf/POA-wordmark-stacked.pdf" target="_blank" rel="noopener">POA-wordmark-stacked.pdf <small>Vector PDF · CMYK · 66×46 pixel grid</small></a>
+                    <a href="./assets/print/eps/POA-wordmark-stacked.eps" target="_blank" rel="noopener">POA-wordmark-stacked.eps <small>Vector EPS · CMYK · 66×46 pixel grid</small></a>
+                  </div>
+                </div>
+        <!--print-cmyk:end-->
+      </div>
+    </section>
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  G A L L E R Y  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- Owner photographs and renders, lossless, with an in-page viewer. -->
+    <section id="gallery" data-power hidden>
+      <div class="wrap">
+        <div class="sec-head" data-fx="up">
+          <p class="kicker">07</p>
+          <h2>Gallery</h2>
+          <p>Photographs and renders of Chip P. Lossless, full resolution on click.</p>
+        </div>
+        <div class="masonry" id="gallery-grid"></div>
+        <div class="section-dl" id="gallery-dl" hidden>
+          <h3>Downloads</h3>
+          <a class="zip-btn" id="gallery-zip" href="#" target="_blank" rel="noopener" hidden>Gallery  ·  zip</a>
+          <div class="dl" id="gallery-files"></div>
+        </div>
       </div>
     </section>
 
-        <section id="downloads">
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  D O W N L O A D S  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- Every file on the page, single or zipped. -->
+    <section id="downloads" data-power>
       <div class="wrap">
-        <div class="sec-head">
-          <p class="kicker">06</p>
+        <div class="sec-head" data-fx="up">
+          <p class="kicker">08</p>
           <h2>Downloads</h2>
-          <p>Every section on this page has its own downloads. This hub collects the zips, the brand guide, and the native marks. Pixel assets use nearest-neighbor only.</p>
+          <p>Every section on this page has its own downloads. This hub collects the zips, the brand guide, and the native files. Pixel assets use nearest-neighbor only.</p>
         </div>
         <div class="section-dl" style="border-top:0;padding-top:0;margin-top:0">
           <a class="zip-btn" href="./assets/downloads/POA-chip-p-all.zip" target="_blank" rel="noopener">Download everything  ·  zip</a>
           <p class="dl-sub">Section zips</p>
-          <div class="dl">
-            <a href="./assets/downloads/POA-chip-p-all.zip" target="_blank" rel="noopener">POA-chip-p-all.zip <small>Every mark, animation, palette, and the brand guide</small></a>
-            <a href="./assets/downloads/POA-chip-p-marks.zip" target="_blank" rel="noopener">POA-chip-p-marks.zip <small>Native 16 and 32 plus every ×2… upscale, PNG and SVG</small></a>
-            <a href="./assets/downloads/POA-chip-p-animations.zip" target="_blank" rel="noopener">POA-chip-p-animations.zip <small>Every animation at 32, ×8, ×16, and ×32 / 1024</small></a>
-            <a href="./assets/downloads/POA-chip-p-palette.zip" target="_blank" rel="noopener">POA-chip-p-palette.zip <small>Official 8-color palette</small></a>
-            <a href="./assets/downloads/POA-chip-p-brand-guide.zip" target="_blank" rel="noopener">POA-chip-p-brand-guide.zip <small>Brand guide SVG, PNG, and PDF</small></a>
+          <div class="dl" data-stagger>
+            <a data-fx="up" href="./assets/downloads/POA-chip-p-all.zip" target="_blank" rel="noopener">POA-chip-p-all.zip <small>Everything: logo, marks, one-color, animations, palette, guide, gallery, print PDF + EPS (CMYK)</small></a>
+            <a data-fx="up" href="./assets/downloads/POA-chip-p-logo-lockup.zip" target="_blank" rel="noopener">POA-chip-p-logo-lockup.zip <small>Full logo A, native through ×16, PNG and SVG</small></a>
+            <a data-fx="up" href="./assets/downloads/POA-chip-p-wordmark.zip" target="_blank" rel="noopener">POA-chip-p-wordmark.zip <small>Wordmark one-line and stacked, native through ×16</small></a>
+            <a data-fx="up" href="./assets/downloads/POA-chip-p-marks.zip" target="_blank" rel="noopener">POA-chip-p-marks.zip <small>P chip icon: native 16 and 32 plus every ×2… upscale, PNG and SVG</small></a>
+            <a data-fx="up" href="./assets/downloads/POA-chip-p-mono-all.zip" target="_blank" rel="noopener">POA-chip-p-mono-all.zip <small>One-color marks: white, black, pink, green</small></a>
+            <a data-fx="up" href="./assets/downloads/POA-chip-p-mono-white.zip" target="_blank" rel="noopener">POA-chip-p-mono-white.zip <small>One-color white #FFFFFF</small></a>
+            <a data-fx="up" href="./assets/downloads/POA-chip-p-mono-black.zip" target="_blank" rel="noopener">POA-chip-p-mono-black.zip <small>One-color black #000000</small></a>
+            <a data-fx="up" href="./assets/downloads/POA-chip-p-mono-pink.zip" target="_blank" rel="noopener">POA-chip-p-mono-pink.zip <small>One-color pink #FF2BB0</small></a>
+            <a data-fx="up" href="./assets/downloads/POA-chip-p-mono-green.zip" target="_blank" rel="noopener">POA-chip-p-mono-green.zip <small>One-color green #39FF14</small></a>
+            <a data-fx="up" href="./assets/downloads/POA-chip-p-animations.zip" target="_blank" rel="noopener">POA-chip-p-animations.zip <small>Every animation at 32, ×8, ×16, and ×32 / 1024</small></a>
+            <a data-fx="up" href="./assets/downloads/POA-chip-p-palette.zip" target="_blank" rel="noopener">POA-chip-p-palette.zip <small>Official 8-color palette</small></a>
+            <a data-fx="up" href="./assets/downloads/POA-chip-p-brand-guide.zip" target="_blank" rel="noopener">POA-chip-p-brand-guide.zip <small>Brand guide SVG, PNG, and PDF</small></a>
+            <a data-fx="up" href="./assets/downloads/POA-chip-p-gallery.zip" target="_blank" rel="noopener">POA-chip-p-gallery.zip <small>Gallery photos, lossless PNG and WebP</small></a>
           </div>
           <p class="dl-sub">Brand guide</p>
           <div class="dl">
@@ -455,16 +950,31 @@
             <a href="./assets/guide/POA-brand-guide.png" target="_blank" rel="noopener">POA-brand-guide.png <small>Rendered PNG</small></a>
             <a href="./assets/guide/POA-brand-guide.pdf" target="_blank" rel="noopener">POA-brand-guide.pdf <small>PDF export</small></a>
           </div>
-          <p class="dl-sub">Native marks</p>
+          <p class="dl-sub">Native files</p>
           <div class="dl">
-            <a href="./assets/marks/POA-round-32.png" target="_blank" rel="noopener">POA-round-32.png <small>Primary mark, native 32 PNG</small></a>
-            <a href="./assets/marks/POA-round-32.svg" target="_blank" rel="noopener">POA-round-32.svg <small>Primary mark, crispEdges SVG</small></a>
+            <a href="./assets/logo/POA-logo-lockup-a.png" target="_blank" rel="noopener">POA-logo-lockup-a.png <small>Full logo A, native 244×64 PNG</small></a>
+            <a href="./assets/logo/POA-logo-lockup-a.svg" target="_blank" rel="noopener">POA-logo-lockup-a.svg <small>Full logo A, crispEdges SVG</small></a>
+            <a href="./assets/logo/POA-wordmark-oneline.png" target="_blank" rel="noopener">POA-wordmark-oneline.png <small>Wordmark one-line, native PNG</small></a>
+            <a href="./assets/logo/POA-wordmark-stacked.png" target="_blank" rel="noopener">POA-wordmark-stacked.png <small>Wordmark stacked, native PNG</small></a>
+            <a href="./assets/marks/POA-round-32.png" target="_blank" rel="noopener">POA-round-32.png <small>P chip icon, native 32 PNG</small></a>
+            <a href="./assets/marks/POA-round-32.svg" target="_blank" rel="noopener">POA-round-32.svg <small>P chip icon, crispEdges SVG</small></a>
             <a href="./assets/marks/POA-round-16.png" target="_blank" rel="noopener">POA-round-16.png <small>Companion, native 16 PNG</small></a>
             <a href="./assets/marks/POA-round-16.svg" target="_blank" rel="noopener">POA-round-16.svg <small>Companion, crispEdges SVG</small></a>
             <a href="./assets/marks/POA-round-1024.png" target="_blank" rel="noopener">POA-round-1024.png <small>32× nearest-neighbor of the 32</small></a>
           </div>
-          <p>Single files for every mark size and every animation size are in the sections above. Scale pixel assets only by whole numbers, nearest-neighbor. This page is a concept showcase for the PoA logo call — it is not an official PoA property, and it does not speak for the contest result.</p>
+          <p>Single files for every size are in the sections above. Scale pixel assets only by whole numbers, nearest-neighbor. This page is a concept showcase for the PoA logo call — it is not an official PoA property, and it does not speak for the contest result.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓  E N D  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
+    <!-- CRT power-off and the credit line. -->
+    <section id="endstage" class="endstage" aria-label="End of page">
+      <div class="end-pin" id="end-pin">
+        <canvas class="end-canvas" id="end-canvas" aria-hidden="true"></canvas>
+        <div class="end-log" id="end-log" aria-hidden="true"></div>
+        <img class="end-chip pix" src="./assets/marks/POA-round-32.png" width="32" height="32" alt="Chip P, native 32 by 32">
+        <p class="end-credit" id="end-credit">Pixel art by Digivatar, executed by DigiStarX.<br><small>A concept for the official PoA logo call (#3628).  ·  idle</small></p>
       </div>
     </section>
   </main>
@@ -479,7 +989,12 @@
     </div>
   </footer>
 
+  <script src="./js/chip-data.js"></script>
   <script src="./js/site.js"></script>
+  <script src="./js/disc.js"></script>
+  <script src="./js/reveal.js"></script>
+  <script src="./js/scroll.js"></script>
+  <script src="./js/guidebook.js"></script>
   <script>
 // If this codex helped you — donate to starving artist digivatar.eth
 // ◈ end of codex — Digivatar
