@@ -26,9 +26,16 @@
   var smooth = function (t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
   function hs(a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
   function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-  var DPR = Math.max(1, window.devicePixelRatio || 1);
+  var DPR = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
   var PAL = D.pal, ROWS = D.rows, WORD = D.word;
   var vw = innerWidth, vh = innerHeight;
+  // stable viewport height: the CSS --vh (100svh) measured once per layout, so URL-bar show/hide never shifts progress
+  var vhProbe = document.createElement('div'); vhProbe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:var(--vh);visibility:hidden;pointer-events:none';
+  document.body.appendChild(vhProbe);
+  function measureVh() { return vhProbe.offsetHeight || innerHeight; }
+  // absolute document top from the layout tree (ignores transforms, so no need to clear them)
+  function absTop(el) { var t = 0; while (el) { t += el.offsetTop || 0; el = el.offsetParent; } return t; }
+  var sy = scrollY, lastT = 0;   // smoothed scroll position
 
   // ---- cell lists from the locked map and the wordmark ----
   var chipCells = [], wordCells = [];
@@ -48,7 +55,8 @@
     if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
     return [w, h];
   }
-  function secProgress(el) { var r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - vh), 0, 1); }
+  function cacheSec(el) { el._t = absTop(el); el._h = el.offsetHeight; }
+  function secProgress(el) { return clamp((sy - el._t) / Math.max(1, el._h - vh), 0, 1); }
 
   /* ======================================================================
    * 1) HERO: live block mining
@@ -69,6 +77,7 @@
     H.cols = H.W >= 900 ? 2 : 1;
     H.hexLen = H.W >= 900 ? 48 : H.W >= 520 ? 24 : 14;
     found.style.top = (H.cy + 16 * H.K + 28) + 'px';
+    H.navH = parseInt(getComputedStyle(root).getPropertyValue('--nav-h')) || 72;
   }
   function hashLine(i) {
     var c = hashCache[i]; if (c) return c;
@@ -103,7 +112,7 @@
     var lines = ['$ poa-miner --job chip-p --grid 32x32 --block 3628', 'diff 0x1d00ffff   hashrate ' + (41.5 + (p * 90 % 7)).toFixed(1) + ' MH/s',
       'pixels confirmed ' + confirmed + ' / ' + total];
     ctx.font = (12 * DPR) + 'px ' + MONO; ctx.textAlign = 'left';
-    var left = 20, y = 18 + (parseInt(getComputedStyle(root).getPropertyValue('--nav-h')) || 72);
+    var left = 20, y = 18 + (H.navH || 72);
     var n = Math.floor(t * 46), shown = 0;
     lines.forEach(function (l, k) {
       var take = clamp(n - shown, 0, l.length); shown += l.length;
@@ -168,7 +177,6 @@
     copy.style.opacity = String(cp);
     copy.style.transform = 'translate3d(0,' + Math.round((1 - cp) * 26) + 'px,0)';
     copy.style.pointerEvents = cp > 0.6 ? 'auto' : 'none';
-    hint.style.opacity = String(1 - clamp(p / 0.04, 0, 1)); hint.style.visibility = p > 0.04 ? 'hidden' : 'visible';
     var step = p < 0.3 ? 0 : p < 0.575 ? 1 : p < 0.7 ? 2 : 3;
     hudSpans.forEach(function (s, i) { s.style.opacity = i === step ? '1' : '0.4'; });
     bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
@@ -194,6 +202,20 @@
     var ln = document.createElement('div'); ln.className = 'xr-line'; xs.appendChild(ln); L.line = ln;
   });
   var X = {};
+  // each label ends on a real pixel of its own layer: P = right edge of the P face, Rim = right rim,
+  // Pins = a left pin, Die = the die fill under the P (left side). Picked from the locked map.
+  XL.forEach(function (L) {
+    var cells = chipCells.filter(function (c) { return L.chars.indexOf(c.ch) >= 0; }), best = null, sc;
+    cells.forEach(function (c) {
+      if (L.key === 'p') sc = (c.ch === 'f' ? 100 : 0) + c.x - Math.abs(c.y - 14) * 0.6;
+      else if (L.key === 'rim') sc = c.x - Math.abs(c.y - 16) * 2;
+      else if (L.key === 'pins') sc = -c.x - Math.abs(c.y - 16) * 0.8;
+      else sc = (c.ch === 'c' ? 100 : 0) - Math.abs(c.x - 9) * 2 - Math.abs(c.y - 21) * 2;
+      if (!best || sc > best.s) best = { s: sc, c: c };
+    });
+    L.tc = best.c;
+    var dot = document.createElement('i'); dot.className = 'xr-dot'; dot.style.background = L.col || L.hex[0]; xs.appendChild(dot); L.dot = dot;
+  });
   function layoutX() {
     X.W = xs.clientWidth; X.H = xs.clientHeight;
     X.K = clamp(Math.floor(Math.min(X.W * 0.46, X.H * 0.36) / 32), 4, 8);
@@ -204,9 +226,18 @@
       c.style.left = -side / 2 + 'px'; c.style.top = -side / 2 + 'px';
       var g = c.getContext('2d');
       for (var y = 0; y < 32; y++) for (var x = 0; x < 32; x++) { var ch = ROWS[y][x]; if (L.chars.indexOf(ch) >= 0) { g.fillStyle = PAL[ch]; g.fillRect(x * X.K, y * X.K, X.K, X.K); } }
+      L.tag.style.left = '0px'; L.tag.style.top = '0px'; L.line.style.left = '0px'; L.line.style.top = '0px';
     });
     xrig.style.top = X.cy + 'px';
     XL.forEach(function (L) { L.tw = L.tag.offsetWidth; L.th = L.tag.offsetHeight; });
+  }
+  // the exact CSS projection: layer translateZ(z) inside rig rotateX(a) rotateZ(b), stage perspective 1500px @ 50% 46%
+  function projX(px, py, pz, a, b) {
+    var cb = Math.cos(b), sb = Math.sin(b), ca = Math.cos(a), sa = Math.sin(a);
+    var x1 = px * cb - py * sb, y1 = px * sb + py * cb;
+    var y2 = y1 * ca - pz * sa, z2 = y1 * sa + pz * ca;
+    var ox = X.W / 2, oy = X.cy, Px = X.W / 2, Py = X.H * 0.46, k = 1500 / (1500 - z2);
+    return [Px + (ox + x1 - Px) * k, Py + (oy + y2 - Py) * k];
   }
   function drawX(p) {
     var ex;
@@ -217,23 +248,31 @@
     else ex = 0;
     var tilt = clamp(ex, 0, 1), sc = X.sc, ZS = 140 * X.K / 7;
     var tl = tilt > 0.002 || ex < 0; if (tl !== X.tl) { X.tl = tl; xrig.classList.toggle('tilted', tl); }
-    xrig.style.transform = 'rotateX(' + (60 * tilt).toFixed(2) + 'deg) rotateZ(' + (-38 * tilt).toFixed(2) + 'deg) scale(' + sc + ')';
-    var half = 16 * X.K; var tiltRad = 60 * Math.PI / 180;
+    var A = 60 * tilt, B = -38 * tilt;
+    xrig.style.transform = 'rotateX(' + A.toFixed(2) + 'deg) rotateZ(' + B.toFixed(2) + 'deg) scale(' + sc + ')';
+    var half = 16 * X.K, small = X.W < 700, ar = A * Math.PI / 180, br = B * Math.PI / 180;
+    var used = { '-1': [], '1': [] };
     XL.forEach(function (L, i) {
       var z = L.z * ZS * ex;
       L.el.style.transform = 'translateZ(' + z.toFixed(1) + 'px)';
-      var ay = X.cy - z * sc * Math.cos(60 * Math.PI / 180) * tilt;
       var show = smooth((p - (0.3 + i * 0.045)) / 0.06) * (1 - smooth((p - (0.72 + (3 - i) * 0.012)) / 0.04));
-      var reach = half + (X.W < 700 ? 18 : 56);
-      var x0 = L.side > 0 ? reach : -reach - L.tw;
+      // target pixel centre on this layer, projected
+      var pt = projX((L.tc.x + 0.5) * X.K - half, (L.tc.y + 0.5) * X.K - half, z, ar, br);
+      var reach = half + (small ? 14 : 70);
+      var tx = L.side > 0 ? X.W / 2 + reach : X.W / 2 - reach - L.tw;
+      tx = clamp(tx, 6, X.W - L.tw - 6);
+      var ty = clamp(pt[1] - 9, 70, X.H - L.th - 10);
+      used[L.side].forEach(function (u) { if (Math.abs(u - ty) < L.th + 6) ty = u + (ty >= u ? 1 : -1) * (L.th + 6); });
+      used[L.side].push(ty);
       L.tag.style.opacity = String(show);
-      L.tag.style.transform = 'translate3d(' + Math.round(x0 + (1 - show) * 14 * L.side) + 'px,' + Math.round(ay - L.th / 2 - X.cy + X.cy - X.H * 0.0) + 'px,0)';
-      L.tag.style.top = '0px'; L.tag.style.left = '50%';
-      L.line.style.opacity = String(show * 0.7);
-      var lx = L.side > 0 ? 0 : -reach;
-      L.line.style.top = '0px'; L.line.style.left = '50%';
+      L.tag.style.transform = 'translate3d(' + Math.round(tx + (1 - show) * 14 * L.side) + 'px,' + Math.round(ty) + 'px,0)';
+      // leader: from the tag edge (name row) to the pixel
+      var x0 = L.side > 0 ? tx - 6 : tx + L.tw + 6, y0 = ty + 8, dx = pt[0] - x0, dy = pt[1] - y0, len = Math.sqrt(dx * dx + dy * dy), ang = Math.atan2(dy, dx);
+      L.line.style.opacity = String(show * 0.85);
       L.line.style.width = '1px';
-      L.line.style.transform = 'translate3d(' + lx + 'px,' + Math.round(ay) + 'px,0) scaleX(' + Math.max(1, reach * show).toFixed(1) + ')';
+      L.line.style.transform = 'translate3d(' + x0.toFixed(1) + 'px,' + y0.toFixed(1) + 'px,0) rotate(' + ang.toFixed(4) + 'rad) scaleX(' + Math.max(1, len * show).toFixed(1) + ')';
+      L.dot.style.opacity = String(show > 0.98 ? 1 : 0);
+      L.dot.style.transform = 'translate3d(' + Math.round(pt[0] - 2) + 'px,' + Math.round(pt[1] - 2) + 'px,0)';
     });
   }
 
@@ -300,34 +339,41 @@
   /* ---- gallery: dealt from above onto the masonry grid, slam + column parallax ---- */
   var deal = { items: [], grid: $('#gallery-grid') };
   function layoutDeal() {
+    var old = {}; deal.items.forEach(function (o) { old[o.i] = o; });
     deal.items = $$('.masonry-item[data-deal]').map(function (el, i) {
-      el.style.transform = 'none'; el.style.zIndex = '';
-      return { el: el, i: i, e: -1, ang: ((i * 37) % 19) - 9, k: '' };
+      var o = old[i] && old[i].el === el ? old[i] : { el: el, i: i, e: -1, ang: ((i * 37) % 19) - 9, k: '', tmax: 0, done: false };
+      return o;
     });
     if (!deal.items.length) return;
-    var gr = deal.grid.getBoundingClientRect(), colW = gr.width / Math.max(1, Math.round(gr.width / Math.max(200, deal.items[0].el.getBoundingClientRect().width)));
+    deal.gtop = absTop(deal.grid);
     deal.items.forEach(function (o) {
-      var r = o.el.getBoundingClientRect();
-      o.cx = r.left + r.width / 2; o.cy = r.top + scrollY + r.height / 2; o.top = r.top + scrollY;
-      o.col = Math.round((r.left - gr.left) / colW);
-      o.kp = [0, 0.04, 0.08][o.col % 3];
+      o.top = absTop(o.el); o.cx = absLeft(o.el) + o.el.offsetWidth / 2; o.cy = o.top + o.el.offsetHeight / 2;
     });
   }
+  function absLeft(el) { var t = 0; while (el) { t += el.offsetLeft || 0; el = el.offsetParent; } return t; }
   function drawDeal(y) {
     if (!deal.items.length) return;
+    if (deal.gtop > y + vh) {                                   // scrolled back above the gallery: reset, ready to drop again
+      if (!deal.reset) { deal.reset = true; deal.items.forEach(function (o) { o.tmax = 0; o.done = false; o.k = 'r'; o.el.style.opacity = '0'; o.el.style.transform = 'none'; }); }
+      return;
+    }
+    deal.reset = false;
     deal.items.forEach(function (o) {
-      if (o.top > y + vh * 1.3 || o.top < y - vh * 2.5) { if (o.top > y + vh * 1.3 && o.e !== 0) { o.e = 0; o.k = ''; o.el.style.opacity = '0'; } if (o.top < y - vh * 2.5 && o.k !== 'far') { o.k = 'far'; o.e = 1; o.el.style.opacity = '1'; o.el.style.transform = 'none'; } return; }
-      var t = clamp((y + vh * 0.98 - o.top) / (vh * 0.55), 0, 1), e = Math.round(easeOut(t) * 300) / 300;
-      var par = clamp((o.cy - (y + vh / 2)) * o.kp, -60, 60), key = e + '|' + Math.round(par) + (e < 1 ? '|' + Math.round(y / 4) : '');
-      if (key === o.k) return; o.k = key; o.e = e;
+      if (o.done) { if (o.k !== 'done') { o.k = 'done'; var s0 = o.el.style; s0.transform = 'none'; s0.opacity = '1'; s0.zIndex = ''; } return; }
+      var t = clamp((y + vh * 0.98 - o.top) / (vh * 0.5), 0, 1);
+      if (t > o.tmax) o.tmax = t;                               // progress only moves forward: an image never flies back out
+      var e = Math.round(easeOut(o.tmax) * 300) / 300;
+      if (e >= 1) { o.done = true; return drawDeal.one(o); }
+      var key = e + '|' + (e > 0 ? Math.round(y / 4) : 0); if (key === o.k) return; o.k = key;
       var k = 1 - e, s = o.el.style;
-      if (e >= 1) { s.transform = 'translate3d(0,' + Math.round(par) + 'px,0)'; s.opacity = '1'; s.zIndex = ''; return; }
+      if (e <= 0) { s.opacity = '0'; s.transform = 'none'; return; }
       var dx = vw / 2 - o.cx, dy = (y + vh * 0.12) - o.cy, slam = e > 0.7 ? Math.sin((e - 0.7) / 0.3 * Math.PI) * 0.1 : 0;
-      s.opacity = String(clamp(t * 6, 0, 1));
-      s.transform = 'perspective(1400px) translate3d(' + (k * dx).toFixed(1) + 'px,' + (k * dy - Math.sin(Math.PI * e) * 60 + par).toFixed(1) + 'px,' + (slam * 200).toFixed(0) + 'px) rotate(' + (k * o.ang).toFixed(2) + 'deg) rotateY(' + (180 * k).toFixed(1) + 'deg) scale(' + (1 + k * 0.25 + slam).toFixed(3) + ')';
+      s.opacity = String(clamp(e * 6, 0, 1));
+      s.transform = 'perspective(1400px) translate3d(' + Math.round(k * dx) + 'px,' + Math.round(k * dy - Math.sin(Math.PI * e) * 60) + 'px,' + Math.round(slam * 200) + 'px) rotate(' + (k * o.ang).toFixed(2) + 'deg) rotateY(' + (180 * k).toFixed(1) + 'deg) scale(' + (1 + k * 0.25 + slam).toFixed(3) + ')';
       s.zIndex = String(10 + o.i);
     });
   }
+  drawDeal.one = function (o) { o.k = 'done'; var s0 = o.el.style; s0.transform = 'none'; s0.opacity = '1'; s0.zIndex = ''; };
 
   /* ---- brand guide: panel-by-panel unfold ---- */
   var gFold = $('#guide-fold'), gSegs = $$('.fold-seg'), GG = {};
@@ -409,7 +455,7 @@
     }
     powerSecs.forEach(function (s) {
       if (s.hidden) return;
-      var top = s.getBoundingClientRect().top + scrollY, on = headY >= top + 24;
+      var top = s._absTop || 0, on = headY >= top + 24;
       if (on !== s._on) { s._on = on; s.classList.toggle('powered', on); }
     });
   }
@@ -449,13 +495,19 @@
    * ==================================================================== */
   var orbs = $$('.bg-orbs i'), prog = $('#fx-progress'), heroP = -1;
   function measureFx() {
-    fx.forEach(function (o) { o.el.style.transform = 'none'; o.e = -1; });
-    fx.forEach(function (o) { var r = o.el.getBoundingClientRect(); o.top = r.top + scrollY; o.h = r.height; });
+    fx.forEach(function (o) { o.e = -1; o.top = absTop(o.el); o.h = o.el.offsetHeight; });
   }
   var ticking = false;
-  function tick() {
+  var docH = 1;
+  function tick(now) {
     ticking = false;
-    var y = scrollY, dh = Math.max(1, document.documentElement.scrollHeight - vh);
+    // single rAF loop: ease the drawn scroll position toward the real one (smooth on touch, reversible, no jumps)
+    var target = scrollY, dt = lastT ? Math.min(64, now - lastT) : 16; lastT = now;
+    var d = target - sy;
+    if (Math.abs(d) > vh * 2) sy = target;                    // far jumps (anchor links): no long slide
+    else sy += d * (1 - Math.pow(1 - 0.32, dt / 16.67));
+    if (Math.abs(target - sy) < 0.4) { sy = target; lastT = 0; } else schedule();
+    var y = sy, dh = Math.max(1, docH - vh);
     prog.style.transform = 'scaleX(' + (y / dh).toFixed(4) + ')';
     var p = secProgress(stage);
     if (p !== heroP) { heroP = p; drawHero(p); }
@@ -469,19 +521,35 @@
       if (o.strobe && !o.strobed && o.e >= 1) { o.strobed = true; o.el.classList.add('strobe-arrive'); (function (el) { setTimeout(function () { el.classList.remove('strobe-arrive'); }, 1300); })(o.el); }
     }
     drawDeal(y); drawTraces(y);
-    if (window.POA_REVEAL) window.POA_REVEAL.tick();
+    if (window.POA_REVEAL) window.POA_REVEAL.tick(y);
     orbs.forEach(function (el, k) { el.style.transform = 'translate3d(0,' + Math.round(y * (k ? 0.12 : -0.18)) + 'px,0)'; });
     drawEnd(secProgress(endEl));
   }
   function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(tick); } }
+  var lastW = innerWidth, lastH = innerHeight;
+  function measureAll() {
+    docH = document.documentElement.scrollHeight;
+    cacheSec(stage); cacheSec(xray); cacheSec(endEl);
+    measureFx(); layoutDeal(); powerSecs.forEach(function (s) { s._absTop = absTop(s); });
+    if (window.POA_REVEAL && window.POA_REVEAL.measure) window.POA_REVEAL.measure();
+  }
   function layoutAll() {
-    vw = innerWidth; vh = innerHeight; DPR = Math.max(1, window.devicePixelRatio || 1);
+    vw = innerWidth; vh = measureVh(); window.POA_VH = vh; DPR = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
     layoutHero(); layoutX(); heroP = -1;
     if (window.POA_REVEAL) window.POA_REVEAL.layout();
-    measureFx(); layoutDeal(); buildTraces(); schedule();
+    measureAll(); buildTraces(); schedule();
+    document.dispatchEvent(new CustomEvent('poa:layout'));
   }
+  window.POA_LAYOUT = layoutAll;
   var rt = 0;
-  addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layoutAll, 120); }, { passive: true });
+  addEventListener('resize', function () {
+    // mobile URL bar show/hide changes only the height a little: ignore it (no re-layout, no jumps)
+    if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 200) return;
+    lastW = innerWidth; lastH = innerHeight;
+    clearTimeout(rt); rt = setTimeout(layoutAll, 150);
+  }, { passive: true });
+  // document height changes (images, fonts): re-measure caches only, nothing moves
+  if ('ResizeObserver' in window) { var mt = 0; new ResizeObserver(function () { if (document.documentElement.scrollHeight === docH) return; clearTimeout(mt); mt = setTimeout(function () { measureAll(); if (vw > 820) buildTraces(); schedule(); }, 120); }).observe(document.body); }
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('load', function () { layoutAll(); setTimeout(layoutAll, 900); });
   document.addEventListener('poa:gallery', function () { setTimeout(layoutAll, 60); setTimeout(layoutAll, 700); });

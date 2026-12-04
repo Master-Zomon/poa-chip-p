@@ -231,6 +231,29 @@
       ]
     },
     {
+      "id": "poa-embroidered-cap",
+      "caption": "POA embroidered cap",
+      "alt": "POA embroidered cap",
+      "src": "./assets/gallery/poa-embroidered-cap-1152px.webp",
+      "src_png": "./assets/gallery/poa-embroidered-cap-1152px.png",
+      "full": "./assets/gallery/poa-embroidered-cap-1152px.webp",
+      "full_png": "./assets/gallery/poa-embroidered-cap-1152px.png",
+      "width": 1152,
+      "height": 864,
+      "sizes": [
+        {
+          "label": "1152x864",
+          "webp": "./assets/gallery/poa-embroidered-cap-1152px.webp",
+          "png": "./assets/gallery/poa-embroidered-cap-1152px.png"
+        }
+      ],
+      "original_name": "POA embroidered cap.jpg",
+      "original_size": [
+        1152,
+        864
+      ]
+    },
+    {
       "id": "pink-quarter-zip-with-pixel-p-logo",
       "caption": "Pink quarter-zip with pixel P logo",
       "alt": "Pink quarter-zip with pixel P logo",

@@ -19,8 +19,18 @@
   var smooth = function (t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
   var hs = function (a, b) { var x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
   function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-  var DPR = Math.max(1, window.devicePixelRatio || 1), vw = innerWidth, vh = innerHeight;
+  var DPR = Math.min(2, Math.max(1, window.devicePixelRatio || 1)), vw = innerWidth, vh = window.POA_VH || innerHeight, SY = scrollY;
+  var MOBILE = window.matchMedia('(max-width: 820px)').matches;
+  // x where content may start, right of the desktop trace lines (+10px); mirrored on the right for symmetry
+  function railX() { if (vw <= 820) return 0; var wrapW = Math.min(1120, vw - 40), gx = Math.max(10, Math.round((vw - wrapW) / 2 - 40)); return gx + 31 + 12; }
+  function absTop(el) { var t = 0; while (el) { t += el.offsetTop || 0; el = el.offsetParent; } return t; }
   var PAL = D.pal, ROWS = D.rows, WORD = D.word;
+  // the locked 32 as an SVG of merged rects with crispEdges: vector-sharp at any whole-number size, even rotated
+  window.POA_CHIPSVG = function (px) {
+    var r = '', y, x;
+    for (y = 0; y < 32; y++) { x = 0; while (x < 32) { var ch = ROWS[y][x]; if (ch === '.') { x++; continue; } var x0 = x; while (x < 32 && ROWS[y][x] === ch) x++; r += '<rect x="' + x0 + '" y="' + y + '" width="' + (x - x0) + '" height="1" fill="' + PAL[ch] + '"/>'; } }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="' + px + '" height="' + px + '" shape-rendering="crispEdges" aria-hidden="true">' + r + '</svg>';
+  };
   var MONO = 'ui-monospace, "DejaVu Sans Mono", "Liberation Mono", Consolas, monospace';
   var bayer = (function () { function up(m) { var n = m.length, o = [], q = [[0, 2], [3, 1]]; for (var y = 0; y < 2 * n; y++) { o[y] = []; for (var x = 0; x < 2 * n; x++) o[y][x] = 4 * m[y % n][x % n] + q[Math.floor(y / n)][Math.floor(x / n)]; } return o; } return up(up([[0, 2], [3, 1]])); })();
 
@@ -141,41 +151,44 @@
     };
   }
 
-  /* ===== 03 NATIVE SCALING: fly into a pixel, emerge one whole size up ===== */
-  var ZM = makeStage('scaling', 'zoom', 6, '<p class="sig-cap zm-lab" id="zm-lab">32 × 1  =  32 px</p><p class="sig-cap zm-hint">Scroll  ·  fly into a pixel  ·  whole-number steps only</p>' + titleHTML('03', 'NATIVE SCALING'));
+  /* ===== 03 NATIVE SCALING: desktop = grow through every whole-number step, then one flight into a pixel and back.
+     Mobile = no scroll-jacking; the tap buttons in the section drive it (see fixes.js). ===== */
+  var ZM = MOBILE ? null : makeStage('scaling', 'zoom', 3.4, '<p class="sig-cap zm-lab" id="zm-lab">32 × 1  =  32 px</p><p class="sig-cap zm-hint">Scroll  ·  every whole-number step, then into a single pixel</p>' + titleHTML('03', 'NATIVE SCALING'));
   if (ZM) {
-    canvasFor(ZM); ZM.steps = [1, 2, 4, 8, 16]; ZM.tg = []; ZM.lab = '';
-    var rz = rng(3203), pick = ['h', 'r', 'f', 'p', 'e', 'h'];
+    canvasFor(ZM); ZM.steps = [1, 2, 4, 8, 16]; ZM.lab = '';
     ZM.layout = function () {
       var W = ZM.pin.clientWidth, H = ZM.pin.clientHeight;
-      ZM.steps = [1, 2, 4, 8, 16, 32].filter(function (n) { return n * 32 <= Math.min(W - 24, H * 0.72); });
+      ZM.steps = [1, 2, 4, 8, 16, 32].filter(function (n) { return n * 32 <= Math.min(W - 24, H * 0.62); });
       if (ZM.steps.length < 2) ZM.steps = [1, 2];
-      ZM.sec.style.setProperty('--n', ((ZM.steps.length - 1) * 1.15 + 1.1).toFixed(2));
-      ZM.tg = ZM.steps.map(function (_, k) { var pool = M32.cells.filter(function (q) { return q.ch === pick[k % pick.length] && q.x > 6 && q.x < 26 && q.y > 6 && q.y < 26; }); if (!pool.length) pool = M32.cells; return pool[Math.floor(rz() * pool.length)]; });
+      var pool = M32.cells.filter(function (q) { return q.ch === 'h'; }); ZM.tg = pool[Math.floor(pool.length / 2)] || M32.cells[0];
     };
     ZM.draw = function (p) {
-      var s = sizeCanvas(ZM.cv), W = s[0], H = s[1], c = ZM.cx, T = ZM.steps.length - 1;
+      var s = sizeCanvas(ZM.cv), W = s[0], H = s[1], c = ZM.cx, st = ZM.steps, n = st.length, top = st[n - 1];
       clearCv(ZM, '#040604');
-      var u = clamp(p * (T + 0.45) - 0.2, 0, T), k = Math.min(T - 1, Math.floor(u)), tau = u >= T ? 1 : u - k;
-      var a = 0.22, b = 0.58, cs0 = ZM.steps[k], cs1 = ZM.steps[k + 1], sc, fx = 16, fy = 16, tg = ZM.tg[k], tx = tg.x + 0.5, ty = tg.y + 0.5, phase = 0, t;
-      var Smax = Math.max(W, H) * 1.7;
-      if (u >= T) { sc = ZM.steps[T]; }
-      else if (tau < a) sc = cs0;
-      else if (tau < b) { phase = 1; t = easeInOut((tau - a) / (b - a)); sc = Math.exp(lerp(Math.log(cs0), Math.log(Smax), t)); fx = lerp(16, tx, t); fy = lerp(16, ty, t); }
-      else { phase = 2; t = easeInOut((tau - b) / (1 - b)); sc = Math.exp(lerp(Math.log(Smax), Math.log(cs1), t)); fx = lerp(tx, 16, t); fy = lerp(ty, 16, t); }
-      var cx = Math.round(W / 2), cy = Math.round(H * 0.47), i, q;
-      if (phase === 0) { c.fillStyle = '#1C2A1C'; R(c, cx - 16 * sc - 1, cy - 16 * sc - 1, 32 * sc + 2, 32 * sc + 2); c.fillStyle = '#050805'; R(c, cx - 16 * sc, cy - 16 * sc, 32 * sc, 32 * sc); }
+      var GROW = 0.62, sc, fx = 16, fy = 16, lab, rest = false, u, tg = ZM.tg, tx = tg.x + 0.5, ty = tg.y + 0.5, Smax = Math.max(W, H) * 1.6;
+      if (p < GROW) {
+        u = clamp(p / GROW, 0, 1) * (n - 1); var j = Math.min(n - 2, Math.floor(u)), f = u - j;
+        if (u >= n - 1) { sc = top; rest = true; }
+        else if (f < 0.4) { sc = st[j]; rest = true; }
+        else { var t = easeInOut((f - 0.4) / 0.6); sc = Math.exp(lerp(Math.log(st[j]), Math.log(st[j + 1]), t)); }
+        lab = rest ? '32 × ' + sc + '  =  ' + (32 * sc) + ' px   ·   nearest-neighbor, whole numbers only' : '×' + st[j] + '  →  ×' + st[j + 1];
+      } else {
+        var q = clamp((p - GROW) / (0.97 - GROW), 0, 1);
+        if (q < 0.5) { var t1 = easeInOut(q / 0.5); sc = Math.exp(lerp(Math.log(top), Math.log(Smax), t1)); fx = lerp(16, tx, t1); fy = lerp(16, ty, t1); lab = 'flying into one pixel  (' + tg.x + ', ' + tg.y + ')'; }
+        else { var t2 = easeInOut((q - 0.5) / 0.5); sc = Math.exp(lerp(Math.log(Smax), Math.log(top), t2)); fx = lerp(tx, 16, t2); fy = lerp(ty, 16, t2); lab = t2 >= 1 ? '32 × ' + top + '  =  ' + (32 * top) + ' px   ·   still one hard pixel' : 'one pixel is still one flat square'; }
+        if (q <= 0 || q >= 1) rest = true;
+      }
+      if (rest) sc = Math.round(sc);
+      var cx = Math.round(W / 2), cy = Math.round(H * 0.5), i, qq;
+      if (sc * 32 < Math.max(W, H)) { c.fillStyle = '#1C2A1C'; R(c, cx - 16 * sc - 1, cy - 16 * sc - 1, 32 * sc + 2, 32 * sc + 2); c.fillStyle = '#050805'; R(c, cx - 16 * sc, cy - 16 * sc, 32 * sc, 32 * sc); }
       else { c.fillStyle = '#050805'; c.fillRect(0, 0, ZM.cv.width, ZM.cv.height); }
       for (i = 0; i < M32.cells.length; i++) {
-        q = M32.cells[i]; var x = cx + (q.x - fx) * sc, y = cy + (q.y - fy) * sc;
+        qq = M32.cells[i]; var x = cx + (qq.x - fx) * sc, y = cy + (qq.y - fy) * sc;
         if (x > W || y > H || x + sc < 0 || y + sc < 0) continue;
-        c.fillStyle = q.col; R(c, x, y, sc, sc);
+        c.fillStyle = qq.col; R(c, x, y, sc, sc);
       }
-      if (phase === 1 && t < 0.92 || phase === 2 && t > 0.1 && false) { var rx = cx + (tx - 0.5 - fx) * sc, ry = cy + (ty - 0.5 - fy) * sc, rs = Math.max(sc, 6), pad = Math.round(6 + 10 * (1 - t)); c.fillStyle = '#FF2BB0'; R(c, rx - pad, ry - pad, rs + 2 * pad, 2); R(c, rx - pad, ry + rs + pad - 2, rs + 2 * pad, 2); R(c, rx - pad, ry - pad, 2, rs + 2 * pad); R(c, rx + rs + pad - 2, ry - pad, 2, rs + 2 * pad); }
-      var cur = phase === 2 ? cs1 : (u >= T ? ZM.steps[T] : cs0), lab = '32 × ' + cur + '  =  ' + (32 * cur) + ' px   ·   nearest-neighbor, whole numbers only';
-      if (phase === 1) lab = 'flying into pixel (' + tg.x + ', ' + tg.y + ')   ×' + cs0 + ' → ×' + cs1;
       if (lab !== ZM.lab) { ZM.lab = lab; $('#zm-lab', ZM.pin).textContent = lab; }
-      setTitle(ZM, (p - 0.0) / 0.05 + 0.4); if (phase) ZM.title.style.opacity = '0';
+      setTitle(ZM, p / 0.05 + 0.4); ZM.title.style.opacity = sc * 32 > H * 0.8 ? '0' : '1';
     };
   }
 
@@ -196,10 +209,10 @@
       }); CW.built = true;
     };
     CW.layout = function () {
-      var W = CW.pin.clientWidth, H = CW.pin.clientHeight, cols = clamp(Math.floor(W / 190), 3, 6), rows = W < 700 ? 5 : 3;
+      var W0 = CW.pin.clientWidth, H = CW.pin.clientHeight, rx = railX(), W = W0 - 2 * rx, cols = clamp(Math.floor(W / 190), 3, 6), rows = W < 700 ? 5 : 3;
       var top = (W < 700 ? 170 : 220), mw = Math.floor(Math.min((W - 28) / cols - 10, ((H - top - 30) / rows - 10) / 0.88));
       CW.cols = cols; CW.rows = rows; CW.mw = mw; CW.mh = Math.round(mw * 0.88); CW.b = Math.max(4, Math.round(mw * 0.07)); CW.chin = Math.round(mw * 0.08);
-      CW.gx = Math.round((W - cols * (mw + 10) + 10) / 2); CW.gy = top; CW.built = false;
+      CW.gx = Math.round(rx + (W - cols * (mw + 10) + 10) / 2); CW.gy = top; CW.built = false;
     };
     CW.draw = function (p) {
       var s = sizeCanvas(CW.cv), W = s[0], H = s[1], c = CW.cx; if (!CW.built) CW.build();
@@ -233,26 +246,43 @@
   var BK = makeStage('guide', 'book', 4.4, '<div class="bk-scene" id="bk-scene"></div><div class="bk-bar"><span class="bk-ttl">05  ·  BRAND GUIDE</span><span class="bk-count" id="bk-count">PAGE 1 / 4</span><a class="zip-btn" href="./assets/guide/POA-brand-guide.png" target="_blank" rel="noopener">Open full size</a></div>');
   if (BK) {
     BK.leaves = []; var scene = $('#bk-scene', BK.pin), GU = './assets/guide/POA-brand-guide.png';
+    var cover = mk('div', 'bk-cover', '<span>POA  ·  CHIP P</span><b>BRAND GUIDE</b><small>scroll to turn the pages</small>'); scene.appendChild(cover);
+    var spine = mk('i', 'bk-spine'); scene.appendChild(spine);
     for (var li = 0; li < 4; li++) {
-      var lf = mk('div', 'lf'), fr = mk('div', 'lf-f'), bkf = mk('div', 'lf-b', '<span>PAGE ' + (li + 1) + '</span>'), sh = mk('i', 'lf-sh');
-      fr.appendChild(sh); lf.appendChild(fr); lf.appendChild(bkf); scene.appendChild(lf); BK.leaves.push({ el: lf, fr: fr, sh: sh, a: -1 });
+      var lf = mk('div', 'lf'), fr = mk('div', 'lf-f'), bkf = mk('div', 'lf-b'), sh = mk('i', 'lf-sh'), sb = mk('i', 'lf-sh');
+      fr.appendChild(sh); bkf.appendChild(sb); lf.appendChild(fr); lf.appendChild(bkf); scene.appendChild(lf); BK.leaves.push({ el: lf, fr: fr, bk: bkf, sh: sh, sb: sb, a: -1 });
     }
     BK.layout = function () {
-      var W = BK.pin.clientWidth, H = BK.pin.clientHeight, avail = Math.min(1200, W - 24), n, Wd = 300;
-      [2, 3, 4, 5, 6, 8].some(function (k) { Wd = 2400 / k; return Wd <= avail; });
+      var W = BK.pin.clientWidth, H = BK.pin.clientHeight, spread = W > 820, Wd = 300, ks = spread ? [4, 5, 6, 8, 12] : [8, 12, 16];
+      var availW = spread ? Math.min(1200, W - 2 * Math.max(24, railX())) / 2 : W - 40, availH = H - 170;
+      ks.some(function (k) { Wd = 2400 / k; return Wd <= availW && Wd * 5864 / 2400 / 4 <= availH; });
       var T = Math.round(Wd * 5864 / 2400), st = [0, 1, 2, 3, 4].map(function (k) { return Math.round(T * k / 4); }), hmax = st[1] - st[0];
-      BK.Wd = Wd; BK.top = Math.round(Math.max(vh * 0.12, (H - hmax) / 2 - 8)); scene.style.width = Wd + 'px'; scene.style.height = hmax + 'px'; scene.style.top = BK.top + 'px'; scene.style.marginLeft = -Wd / 2 + 'px';
-      BK.leaves.forEach(function (l, i) { var h = st[i + 1] - st[i]; l.el.style.width = Wd + 'px'; l.el.style.height = h + 'px'; l.fr.style.backgroundImage = 'url(' + GU + ')'; l.fr.style.backgroundSize = Wd + 'px auto'; l.fr.style.backgroundPosition = '0 ' + (-st[i]) + 'px'; l.a = -1; });
-    };
-    BK.draw = function (p, en) {
-      var ei = easeOut(clamp(p / 0.1, 0, 1)), pg = 1;
-      scene.style.transform = 'translate3d(0,' + Math.round((1 - ei) * vh * 0.4) + 'px,0) rotateX(' + ((1 - ei) * 38).toFixed(2) + 'deg)'; scene.style.opacity = String(clamp(en * 3 * 0 + 0.2 + ei, 0, 1));
+      BK.spread = spread; BK.Wd = Wd; BK.top = Math.round(Math.max(vh * 0.14, (H - hmax) / 2 - 10));
+      var sw = spread ? 2 * Wd : Wd; scene.style.width = sw + 'px'; scene.style.height = hmax + 'px'; scene.style.top = BK.top + 'px'; scene.style.marginLeft = Math.round(-sw / 2) + 'px';
+      cover.style.display = spread ? '' : 'none'; cover.style.width = Wd + 'px'; spine.style.display = spread ? '' : 'none'; spine.style.left = (Wd - 2) + 'px';
       BK.leaves.forEach(function (l, i) {
-        var f = i < 3 ? easeInOut(clamp((p - (0.12 + i * 0.23)) / 0.2, 0, 1)) : 0, ang = Math.round(f * 1800) / 10;
-        if (f > 0.5) pg = Math.max(pg, i + 2);
-        if (ang !== l.a) { l.a = ang; l.el.style.transform = 'rotateX(' + ang + 'deg)'; l.el.style.zIndex = String(f > 0.5 ? 10 + i : 20 - i); l.sh.style.opacity = String(Math.sin(f * Math.PI) * 0.7); }
+        var h = st[i + 1] - st[i]; l.el.style.width = Wd + 'px'; l.el.style.height = h + 'px'; l.el.style.left = (spread ? Wd : 0) + 'px';
+        var bg = 'url(' + GU + ')', pos = '0 ' + (-st[i]) + 'px';
+        l.fr.style.backgroundImage = bg; l.fr.style.backgroundSize = Wd + 'px auto'; l.fr.style.backgroundPosition = pos;
+        if (spread) { l.bk.style.backgroundImage = bg; l.bk.style.backgroundSize = Wd + 'px auto'; l.bk.style.backgroundPosition = pos; l.bk.classList.add('img'); }
+        else { l.bk.style.backgroundImage = ''; l.bk.classList.remove('img'); }
+        l.a = -1;
       });
-      var t = 'PAGE ' + Math.min(4, pg) + ' / 4'; if (BK.ct !== t) { BK.ct = t; $('#bk-count', BK.pin).textContent = t; }
+    };
+    BK.draw = function (p) {
+      var ei = easeOut(clamp(p / 0.1, 0, 1)), pg = 1;
+      scene.style.transform = 'translate3d(0,' + Math.round((1 - ei) * vh * 0.35) + 'px,0) rotateX(' + ((1 - ei) * 30).toFixed(2) + 'deg)'; scene.style.opacity = String(clamp(0.2 + ei, 0, 1));
+      BK.leaves.forEach(function (l, i) {
+        var f = i < 3 ? easeInOut(clamp((p - (0.14 + i * 0.25)) / 0.2, 0, 1)) : 0, ang = -Math.round(f * 1800) / 10;
+        if (f > 0.5) pg = Math.max(pg, i + 2);
+        if (ang === l.a) return; l.a = ang;
+        // a page turning over the left spine: rotateY around the page's left edge, right page lands on the left
+        l.el.style.transform = 'rotateY(' + ang + 'deg)';
+        l.el.style.zIndex = String(f > 0 && f < 1 ? 40 : f >= 1 ? 10 + i : 20 - i);
+        l.el.style.opacity = (!BK.spread && f > 0.62) ? String(clamp(1 - (f - 0.62) / 0.2, 0, 1)) : '1';
+        var shade = Math.sin(f * Math.PI); l.sh.style.opacity = String(shade * 0.75); l.sb.style.opacity = String(shade * 0.55);
+      });
+      var t = BK.spread ? 'PAGES ' + Math.max(1, pg - 1) + '–' + pg + ' / 4' : 'PAGE ' + Math.min(4, pg) + ' / 4'; if (pg === 1 && BK.spread) t = 'PAGE 1 / 4'; if (BK.ct !== t) { BK.ct = t; $('#bk-count', BK.pin).textContent = t; }
     };
   }
 
@@ -264,7 +294,7 @@
     $$('.swatch', pgrid).forEach(function (el) {
       el.removeAttribute('data-fx'); var chip = $('.chip', el), col = chip.style.background || chip.style.backgroundColor, code = $('code', el), slot = mk('div', 'slot'), pour = mk('i', 'pour');
       pour.style.background = col; chip.style.background = '#050805'; chip.appendChild(pour); el.parentNode.insertBefore(slot, el); slot.appendChild(el);
-      PL.sw.push({ el: el, pour: pour, code: code, full: code.textContent, span: $('span', el), tn: -1, a: -1 });
+      PL.sw.push({ el: el, chip: chip, col: col, pour: pour, code: code, full: code.textContent, span: $('span', el), tn: -1, a: -1 });
     });
     PL.draw = function (p) {
       $('#pal-prog', PL.pin).style.transform = 'scaleX(' + p.toFixed(3) + ')';
@@ -274,6 +304,7 @@
         if (key === o.k) return; o.k = key;
         o.el.style.transform = u >= 1 ? 'none' : 'perspective(900px) translate3d(0,' + ((1 - ins) * -vh * 0.7).toFixed(1) + 'px,0) rotateX(' + ((1 - ins) * 55).toFixed(1) + 'deg)';
         o.el.style.opacity = String(clamp(u * 8, 0, 1)); o.pour.style.transform = 'scaleY(' + pf.toFixed(3) + ')';
+        o.chip.style.backgroundColor = pf >= 1 ? o.col : '#050805';   // static fill once poured (fallback if the pour layer cannot paint)
         var n = Math.round(tf * o.full.length); if (n !== o.tn) { o.tn = n; o.code.textContent = o.full.slice(0, n) + (n < o.full.length && n > 0 ? '_' : ''); } o.span.style.opacity = String(tf);
       });
     };
@@ -283,9 +314,10 @@
   var DK = null;
   function buildDeck() {
     if (DK || !$('#gallery-grid .masonry-item')) return;
+    $$('#gallery-grid .card-back').forEach(function (b) { b.innerHTML = window.POA_CHIPSVG(96); });
     var all = $$('#gallery-grid .masonry-item img'), imgs = [], nn = Math.min(7, all.length), q; for (q = 0; q < nn; q++) imgs.push(all[Math.round(q * (all.length - 1) / Math.max(1, nn - 1))]);
     DK = makeStage('gallery', 'deck', 3.4, titleHTML('07', 'GALLERY', 'Photographs and renders of Chip P') + '<div class="dk-flash" id="dk-flash"></div>');
-    DK.cards = imgs.map(function (im, i) { var c = mk('div', 'dk-card', '<div class="dk-face"><img alt="" src="' + im.getAttribute('src') + '"></div><div class="dk-back"><img class="pix" alt="" src="./assets/marks/POA-round-32.png" width="32" height="32"></div>'); DK.pin.appendChild(c); return { el: c, k: '' }; });
+    DK.cards = imgs.map(function (im, i) { var c = mk('div', 'dk-card', '<div class="dk-face"><img alt="" src="' + im.getAttribute('src') + '"></div><div class="dk-back">' + window.POA_CHIPSVG(MOBILE ? 96 : 128) + '</div>'); DK.pin.appendChild(c); return { el: c, k: '' }; });
     DK.draw = function (p) {
       var n = DK.cards.length, mid = (n - 1) / 2, small = vw < 700, spreadX = small ? 40 : Math.min(150, (vw - 300) / (n + 1)), ang = small ? 9 : 12;
       var enter = easeOut(clamp(p / 0.16, 0, 1)), sp = easeInOut(clamp((p - 0.16) / 0.3, 0, 1)), sl = clamp((p - 0.84) / 0.16, 0, 1), shake = (p > 0.94 && p < 0.985) ? Math.round((hs(Math.floor(p * 300), 2) - 0.5) * 14) : 0;
@@ -311,38 +343,54 @@
     canvasFor(VT); VT.door = []; VT.cascaded = false;
     VT.layout = function () {
       var W = VT.pin.clientWidth, H = VT.pin.clientHeight, U = clamp(Math.floor(Math.min(W * 0.92, H * 0.62) / 46), 4, 14); VT.U = U; VT.cxp = Math.round(W / 2); VT.cyp = Math.round(H * 0.47); VT.door = [];
-      for (var gy = 0; gy < 46; gy++) for (var gx = 0; gx < 46; gx++) { var dx = gx + 0.5 - 23, dy = gy + 0.5 - 23, r = Math.sqrt(dx * dx + dy * dy); if (r > 22.5) continue; var col = r >= 21.2 ? '#FF2BB0' : r >= 19.6 ? '#9C1C78' : (r >= 15.2 && r < 16.6) ? '#139A24' : '#0B170B'; VT.door.push({ x: gx, y: gy, col: col, side: gx < 23 ? -1 : 1 }); }
+      for (var gy = 0; gy < 46; gy++) for (var gx = 0; gx < 46; gx++) { var dx = gx + 0.5 - 23, dy = gy + 0.5 - 23, r = Math.sqrt(dx * dx + dy * dy); if (r > 22.5) continue; var col = r >= 21.2 ? '#FF2BB0' : r >= 19.6 ? '#9C1C78' : (r >= 15.5 && r < 16.5) ? '#139A24' : '#0B170B'; VT.door.push({ x: gx, y: gy, col: col, side: gx < 23 ? -1 : 1 }); }
       var core = $('#vault-core', VT.pin); core.style.width = 44 * U + 'px'; core.style.height = 44 * U + 'px'; core.style.left = VT.cxp - 22 * U + 'px'; core.style.top = VT.cyp - 22 * U + 'px';
     };
     VT.draw = function (p) {
       var s = sizeCanvas(VT.cv), W = s[0], H = s[1], c = VT.cx, U = VT.U, cx = VT.cxp, cy = VT.cyp, i, ox = cx - 23 * U, oy = cy - 23 * U; clearCv(VT);
       var build = clamp(p / 0.12, 0, 1), open = easeInOut(clamp((p - 0.52) / 0.3, 0, 1)), slide = Math.round(open * (W / 2 + 4 * U));
       var jit = (p > 0.12 && p < 0.5) ? Math.round((hs(Math.floor(p * 70), 1) - 0.5) * U * 0.7) : 0;
-      // pins and traces into the core
-      var np = 10, pinsOn = clamp((p - 0.6) / 0.32, 0, 1), side, k;
+      // circuit: 1-cell traces from edge pins into the core; signals are single pixels with a 1-cell gap, on the door's own grid
+      var np = 10, pinsOn = clamp((p - 0.58) / 0.3, 0, 1), side, k, gc = Math.floor(W / U), mid = Math.floor(gc / 2);
       for (side = -1; side <= 1; side += 2) for (k = 0; k < np; k++) {
-        var py = H * 0.1 + k * (H * 0.8 / (np - 1)), on = pinsOn * (np + 3) - k * 1; var lit = clamp(on, 0, 1), px = side < 0 ? 0 : W - 4 * U;
-        c.fillStyle = lit > 0 ? '#39FF14' : '#9C1C78'; R(c, px, py, 4 * U, U);
-        var tx0 = side < 0 ? 4 * U : cx + 17 * U, tx1 = side < 0 ? cx - 17 * U : W - 4 * U, len = (tx1 - tx0) * clamp(lit - 0.1, 0, 1);
-        c.fillStyle = lit > 0.1 ? '#39FF14' : '#1C2A1C'; var ly = Math.round(py / U) * U; if (side < 0) R(c, tx0, ly, Math.max(U * 0.5, (tx1 - tx0) * (lit > 0.1 ? clamp(lit - 0.1, 0, 1) : 0) || 0), Math.max(1, Math.floor(U / 3)) + 0); else R(c, tx1 - len, ly, len, Math.max(1, Math.floor(U / 3)));
+        var row = Math.round((H * 0.1 + k * (H * 0.8 / (np - 1))) / U), lit = clamp(pinsOn * (np + 3) - k, 0, 1);
+        var c0 = side < 0 ? 0 : gc - 2, c1 = side < 0 ? Math.floor((cx - 17 * U) / U) : Math.ceil((cx + 17 * U) / U), ca = side < 0 ? 2 : c1, cb = side < 0 ? c1 : gc - 2;
+        c.fillStyle = lit > 0 ? '#39FF14' : '#9C1C78'; R(c, c0 * U, row * U, 2 * U, U);                       // pin: 2 x 1 cells
+        if (cb <= ca) continue;
+        c.fillStyle = lit > 0.05 ? '#0E3A14' : '#132016'; R(c, ca * U, row * U, (cb - ca) * U, U);           // trace: one cell high
+        if (lit <= 0.05) continue;
+        var len = cb - ca, head = Math.floor((p * 260 + k * 7) % (len + 8)), j;
+        for (j = 0; j < 3; j++) {                                                                       // packet: pixel, gap, pixel, gap, pixel
+          var pos = head - j * 2; if (pos < 0 || pos >= len) continue;
+          var cell = side < 0 ? ca + pos : cb - 1 - pos;
+          c.fillStyle = j === 0 ? '#C4FFB0' : '#39FF14'; R(c, cell * U, row * U, U, U);
+        }
       }
       // door
-      var dimBolt = [];
       for (i = 0; i < VT.door.length; i++) {
         var q = VT.door[i], thr = (bayer[q.y % 8][q.x % 8] + hs(q.x, q.y) * 14) / 78; if (build - thr < 0) continue;
         var xx = ox + q.x * U + q.side * slide + jit; c.fillStyle = (build - thr < 0.08) ? '#C4FFB0' : q.col; R(c, xx, oy + q.y * U, U, U);
       }
       if (build > 0.95) {
-        for (var j = 0; j < 12; j++) {
-          var ang = j / 12 * Math.PI * 2 + 0.26, bf = clamp((p - 0.2 - j * 0.018) / 0.12, 0, 1), rr = 18.2 - 6 * easeOut(bf), bx = 23 + rr * Math.cos(ang) - 1.5, by = 23 + rr * Math.sin(ang) - 1.5, sd = Math.cos(ang) < 0 ? -1 : 1;
-          var bxx = ox + Math.round(bx) * U + sd * slide + jit, byy = oy + Math.round(by) * U;
-          c.fillStyle = bf >= 1 ? '#139A24' : '#39FF14'; R(c, bxx, byy, 3 * U, 3 * U); c.fillStyle = bf >= 1 ? '#0B170B' : '#C4FFB0'; R(c, bxx, byy, U, U);
+        // bolts: three single pixels with 1-cell gaps on the radius, retracting toward the hub
+        for (var jb = 0; jb < 12; jb++) {
+          var ang = jb / 12 * Math.PI * 2 + 0.26, bf = clamp((p - 0.2 - jb * 0.018) / 0.12, 0, 1), r0 = 19 - 5 * easeOut(bf), sd = Math.cos(ang) < 0 ? -1 : 1;
+          for (var bp = 0; bp < 3; bp++) {
+            var rr = r0 - bp * 2, bx = Math.floor(23 + rr * Math.cos(ang)), by = Math.floor(23 + rr * Math.sin(ang));
+            c.fillStyle = bf >= 1 ? '#139A24' : (bp === 0 ? '#C4FFB0' : '#39FF14'); R(c, ox + bx * U + sd * slide + jit, oy + by * U, U, U);
+          }
         }
         if (open < 0.05) {
-          var th = easeInOut(clamp((p - 0.12) / 0.38, 0, 1)) * Math.PI * 2.5, kk, rr2;
-          for (kk = 0; kk < 4; kk++) { var a2 = th + kk * Math.PI / 2; for (rr2 = 1.5; rr2 <= 12.5; rr2 += 0.4) { var wx = Math.floor(23 + rr2 * Math.cos(a2)), wy = Math.floor(23 + rr2 * Math.sin(a2)); c.fillStyle = '#39FF14'; R(c, ox + wx * U + jit, oy + wy * U, 2 * U, 2 * U); }
-            var kx = Math.floor(23 + 13.5 * Math.cos(a2)) - 1, ky = Math.floor(23 + 13.5 * Math.sin(a2)) - 1; c.fillStyle = '#C4FFB0'; R(c, ox + kx * U + jit, oy + ky * U, 3 * U, 3 * U); }
-          c.fillStyle = '#C4FFB0'; R(c, ox + 20 * U + jit, oy + 20 * U, 6 * U, 6 * U); c.fillStyle = '#021A06'; R(c, ox + 22 * U + jit, oy + 22 * U, 2 * U, 2 * U);
+          // wheel: four spokes of single pixels with 1-cell gaps, a 1-cell hub ring
+          var th = easeInOut(clamp((p - 0.12) / 0.38, 0, 1)) * Math.PI * 2.5, kk;
+          for (kk = 0; kk < 4; kk++) {
+            var a2 = th + kk * Math.PI / 2, seen = {}, cells = [], rr2;
+            for (rr2 = 3.5; rr2 <= 13; rr2 += 0.25) { var wx = Math.floor(23 + rr2 * Math.cos(a2)), wy = Math.floor(23 + rr2 * Math.sin(a2)), key2 = wx + ',' + wy; if (!seen[key2]) { seen[key2] = 1; cells.push([wx, wy]); } }
+            cells.forEach(function (cc, n) { if (n % 2) return; c.fillStyle = n === cells.length - 1 || n === cells.length - 2 ? '#C4FFB0' : '#39FF14'; R(c, ox + cc[0] * U + jit, oy + cc[1] * U, U, U); });
+          }
+          c.fillStyle = '#C4FFB0';
+          for (var hx2 = 21; hx2 <= 25; hx2++) for (var hy2 = 21; hy2 <= 25; hy2++) { if (hx2 > 21 && hx2 < 25 && hy2 > 21 && hy2 < 25) continue; R(c, ox + hx2 * U + jit, oy + hy2 * U, U, U); }
+          c.fillStyle = '#39FF14'; R(c, ox + 23 * U + jit, oy + 23 * U, U, U);
         }
       }
       var core = $('#vault-core', VT.pin), ce = smooth((open - 0.15) / 0.6); core.style.opacity = String(ce); core.style.transform = 'scale(' + (0.92 + 0.08 * ce).toFixed(3) + ')'; core.style.pointerEvents = ce > 0.8 ? 'auto' : 'none';
@@ -371,32 +419,45 @@
       for (k = 0; k < 9; k++) { var by = Math.floor(hs(k, o.seed) * (H - 12)), bh = 4 + Math.floor(hs(k, f) * 14), off = (hs(k, f + 7) - 0.5) * W * 0.5 * amp, w = W * (0.2 + hs(k, 4) * 0.5), x0 = hs(k, 8) * (W - w) + off;
         c.fillStyle = k % 3 === 0 ? '#FF2BB0' : k % 3 === 1 ? '#39FF14' : '#C4FFB0'; c.globalAlpha = 0.25 + 0.6 * amp; R(c, x0, by, w, bh); c.globalAlpha = 1; c.fillStyle = 'rgba(0,0,0,.6)'; R(c, x0 + w, by, 6, bh); }
     } else {
-      var hx = t * W, ym = Math.round(H / 2 / 4) * 4, step = Math.floor(W / 7); c.fillStyle = '#1C2A1C'; R(c, 0, ym, W, 3);
-      c.fillStyle = '#39FF14'; var cur = 0, cy0 = ym; for (k = 0; k < 8; k++) { var nxp = Math.min(hx, (k + 1) * step), ny2 = ym + ((k % 2) ? -1 : 1) * (k % 3 === 0 ? 0 : 22); if (nxp > cur) R(c, cur, cy0, nxp - cur, 3); if (hx > (k + 1) * step) { R(c, (k + 1) * step, Math.min(cy0, ny2), 3, Math.abs(ny2 - cy0) + 3); cur = (k + 1) * step; cy0 = ny2; c.fillStyle = '#C4FFB0'; R(c, cur - 4, cy0 - 3, 11, 9); c.fillStyle = '#39FF14'; } }
-      c.fillStyle = '#FF2BB0'; R(c, hx - 5, cy0 - 3, 10, 9);
+      var G = 3, cols = Math.floor(W / G), rows = [Math.floor(H / G / 2) - 4, Math.floor(H / G / 2), Math.floor(H / G / 2) + 4], ri, cc2;
+      for (ri = 0; ri < rows.length; ri++) {
+        var ry = rows[ri] * G, lim = Math.floor(t * 1.25 * cols) - ri * 6;
+        c.fillStyle = '#132016'; R(c, 0, ry, W, G);                                   // dim 1-cell trace
+        if (lim > 0) { c.fillStyle = ri === 1 ? '#0E3A14' : '#2A0F22'; R(c, 0, ry, Math.min(cols, lim) * G, G); }
+        for (var sg = 0; sg < 4; sg++) {                                               // single pixels, 1-cell gaps, marching right
+          var hd = lim - sg * 2; if (hd < 0 || hd >= cols) continue;
+          c.fillStyle = sg === 0 ? '#C4FFB0' : (ri === 1 ? '#39FF14' : '#FF2BB0'); R(c, hd * G, ry, G, G);
+        }
+      }
     }
     var n = Math.round(clamp((t - 0.15) / 0.5, 0, 1) * o.text.length); if (n !== o.tn) { o.tn = n; o.lab.textContent = o.text.slice(0, n) + (n < o.text.length ? '_' : ''); }
   }
 
   /* ===== layout + tick (driven by scroll.js) ===== */
-  function layoutAll() {
-    vw = innerWidth; vh = innerHeight; DPR = Math.max(1, window.devicePixelRatio || 1);
-    ST.forEach(function (o) { if (o.layout) o.layout(); o.lp = -1; });
-    SEAMS.forEach(function (o) { o.lp = -1; });
+  function measure() {
+    ST.forEach(function (o) { o.top = absTop(o.sec); o.h = o.sec.offsetHeight; });
+    SEAMS.forEach(function (o) { o.top = absTop(o.el); o.h = o.el.offsetHeight; });
   }
-  function tick() {
-    var i, o, r;
+  function layoutAll() {
+    vw = innerWidth; vh = window.POA_VH || innerHeight; DPR = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    ST.forEach(function (o) { if (o.layout) o.layout(); o.lp = -1; o.lk = ''; });
+    SEAMS.forEach(function (o) { o.lp = -1; o.lk = ''; });
+    measure();
+  }
+  function tick(y) {
+    if (y === undefined) y = scrollY; SY = y;
+    var i, o;
     for (i = 0; i < ST.length; i++) {
-      o = ST[i]; r = o.sec.getBoundingClientRect();
-      if (r.bottom < -80 || r.top > vh + 80) continue;
-      var p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1), en = clamp((vh - r.top) / vh, 0, 1), key = p.toFixed(4) + '|' + en.toFixed(3);
+      o = ST[i]; if (o.top === undefined) continue; var top = o.top - y;
+      if (top + o.h < -80 || top > vh + 80) continue;
+      var p = clamp(-top / Math.max(1, o.h - vh), 0, 1), en = clamp((vh - top) / vh, 0, 1), key = p.toFixed(4) + '|' + en.toFixed(3);
       if (key === o.lk && o.lp !== -1) continue; o.lk = key; o.lp = p; if (o.draw) o.draw(p, en);
     }
     for (i = 0; i < SEAMS.length; i++) {
-      o = SEAMS[i]; r = o.el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue;
-      var t = clamp((vh - r.top) / (vh + r.height), 0, 1), kk = t.toFixed(3); if (kk === o.lk) continue; o.lk = kk; drawSeam(o, t);
+      o = SEAMS[i]; if (o.top === undefined) continue; var st = o.top - y; if (st + o.h < 0 || st > vh) continue;
+      var t = clamp((vh - st) / (vh + o.h), 0, 1), kk = t.toFixed(3); if (kk === o.lk) continue; o.lk = kk; drawSeam(o, t);
     }
   }
-  window.POA_REVEAL = { layout: layoutAll, tick: tick };
+  window.POA_REVEAL = { layout: layoutAll, tick: tick, measure: measure };
   layoutAll();
 })();
